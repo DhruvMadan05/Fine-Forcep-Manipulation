@@ -15,23 +15,12 @@ arms:
     source_model: psm
     root_body: "base link"
     namespace: /ambf/env/psm1/
-    world_offset: {x: 0.0, y: 0.0, z: 0.0}
+    world_offset: {x: 0.25, y: 0.0, z: -0.65}
 
   - name: psm2
     source_model: psm
     root_body: "base link"
     namespace: /ambf/env/psm2/
-    world_offset: {x: 0.0, y: -0.15, z: 0.0}
-    yaw_offset_deg: 180.0
+    world_offset: {x: -0.25, y: 0.0, z: -0.65}
 
-  - name: mtm1
-    source_model: mtm
-    root_body: "Top Panel"
-    namespace: /ambf/env/mtm1/
-    world_offset: {x: 0.0, y: 0.0, z: 0.0}
-
-  - name: mtm2
-    source_model: mtm
-    root_body: "Top Panel"
-    namespace: /ambf/env/mtm2/
-    world_offset: {x: 0.0, y: 1.0, z: 0.0}
+  
