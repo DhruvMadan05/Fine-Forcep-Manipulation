@@ -443,12 +443,15 @@ def write_all(out_dir, name, cfg, poses, info, r, idx, holes, prob, history, sea
             "home_pose": {"arm_gap_mm": round(info["home"]["gap_m"] * 1000, 1),
                           "closest_parts": info["home"]["parts"],
                           "arm_hits_bracket_or_table": info["home"]["hits_scene"]},
+            "arm_body_above_table_mm": {
+                a: {"min": round(info["table_clearance"][a][0] * 1000, 1),
+                    "part": info["table_clearance"][a][1]} for a in ARMS},
         },
         "search": search_info,
         "settings": {k: cfg["two_psm"][k] for k in ("receive_standoff_m", "arm_clearance_m",
                                                    "table_half_size_m", "max_tilt_deg",
                                                    "insertion_headroom_m", "home_insertion_m",
-                                                   "approach_check_m",
+                                                   "approach_check_m", "table_clearance_m",
                                                    "home_clearance_required")}
         | {k: cfg[k] for k in ("approach_cone_deg", "min_insertion_m", "joint_limit_margin_rad")},
     }
@@ -546,6 +549,15 @@ def write_readme(out_dir, s, outcomes, holes, cats, history, any_feasible):
     else:
         lines += [f"Parked at the home pose (every joint 0) the arms are {hp['arm_gap_mm']:.0f} mm "
                   "apart and clear of the bracket and table.", ""]
+    tc = cov["arm_body_above_table_mm"]
+    low = min(ARMS, key=lambda a: tc[a]["min"])
+    lines += [f"The bulky parts of the arms (everything but the tool) pass as low as "
+              f"**{tc[low]['min']:.0f} mm above the table** ({low} {tc[low]['part'].replace('_', ' ')}; "
+              f"the other arm {tc[[a for a in ARMS if a != low][0]]['min']:.0f} mm)"
+              + (f", against a required {s['settings']['table_clearance_m'] * 1000:.0f} mm"
+                 if s["settings"].get("table_clearance_m") else "")
+              + ". This is what sets how far the arms can be turned off their computed angle: "
+                "a few degrees about the RCM moves a part 400 mm away by tens of mm.", ""]
     lines += ["### Where to put the arms", "",
               "Positions are of each arm's remote centre of motion (RCM, the fixed pivot the "
               "tool passes through), in the bracket's frame - the frame the bracket STL is "

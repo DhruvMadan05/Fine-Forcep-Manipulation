@@ -119,7 +119,8 @@ class ArmModel:
         for name, (a, b, r) in caps.items():
             if name not in NEAR_FIELD:
                 far_hit |= segment_hits_boxes(a, b, self.prob.bmin, self.prob.bmax, r)
-        far_hit |= capsule_below(caps, self.prob.base_z,
+        # optional extra clearance between the bulky links and the table top
+        far_hit |= capsule_below(caps, self.prob.base_z + self.cfg["two_psm"].get("table_clearance_m", 0.0),
                                  names=[n for n in caps if n not in NEAR_FIELD],
                                  half_size=self.cfg["two_psm"]["table_half_size_m"])
         a, b, r = caps["cannula"]
@@ -290,6 +291,26 @@ def search(cfg, targets_doc, model, init, log):
 # ----------------------------------------------------------------------------
 # Full evaluation of one pair of placements
 # ----------------------------------------------------------------------------
+def body_table_clearance(res, base_z, half_size, samples=21):
+    """Lowest height (m) of any bulky link above the table top, over every pose
+    the arm uses (first placement in `res`), counting only parts over the table.
+    Returns (height, part name)."""
+    ok = res["ok"][0]
+    best = (np.inf, "")
+    s = np.linspace(0, 1, samples)[:, None, None]
+    for n, (A, B, r) in res["caps"].items():
+        if n in NEAR_FIELD or not ok.any():
+            continue
+        A, B = A[0][ok], B[0][ok]
+        pts = A[None] + s * (B - A)[None]
+        over = (np.abs(pts[..., 0]) <= half_size + r) & (np.abs(pts[..., 1]) <= half_size + r)
+        if over.any():
+            z = float((pts[..., 2] - r - base_z)[over].min())
+            if z < best[0]:
+                best = (z, n)
+    return best
+
+
 def evaluate_pair(cfg, targets_doc, model, poses):
     cfg2 = cfg["two_psm"]
     targets, idx, holes = build_targets(targets_doc, cfg2["receive_standoff_m"], 1,
@@ -299,6 +320,8 @@ def evaluate_pair(cfg, targets_doc, model, poses):
     home = home_check(model, cfg, arm.prob, r["psm1"]["params"], r["psm2"]["params"])
     score, info = pair_holes(r["psm1"], r["psm2"], idx, cfg2, home)
     info["home"] = {"gap_m": float(home[0][0]), "parts": str(home[1][0]), "hits_scene": bool(home[2][0])}
+    info["table_clearance"] = {a: body_table_clearance(r[a], arm.prob.base_z, cfg2["table_half_size_m"])
+                               for a in ARMS}
     return float(score[0]), info, r, idx, holes, arm.prob
 
 

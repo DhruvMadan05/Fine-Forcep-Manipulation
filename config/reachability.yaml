@@ -64,6 +64,9 @@ two_psm:
   # (m) centred on the bracket; arm links must stay above it. Links past the
   # edge may hang lower - the robot stands beside the table.
   table_half_size_m: 0.30
+  # Keep the arm bodies (everything but the tool and cannula) this far above
+  # the table top. 0 = only touching it fails.
+  table_clearance_m: 0.0
   # Each arm must also reach a point this far back from its target along
   # the hole axis (same approach cone, clear of the bracket), so it can come
   # in straight along the axis rather than sliding along the plate. 0 = off.
