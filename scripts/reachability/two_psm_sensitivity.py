@@ -81,6 +81,13 @@ def main():
         r1, r2 = arm.evaluate(p1, 60), arm.evaluate(p2, 60)
         home = home_check(model, cfg, arm.prob, p1, p2)
         _, info = pair_holes(r1, r2, idx, cfg2, home)
+        # which arm, if any, can no longer reach anything because its body
+        # (base, column, ...) now hits the table or bracket
+        lost = []
+        for a, r in zip(ARMS, (r1, r2)):
+            body = (r["reason"] == "arm_body_collision").sum(axis=1)
+            lost.append(np.where((r["ok"].sum(axis=1) == 0) & (body > 0), a, ""))
+        info["body_hit"] = np.array(["+".join(x for x in pair if x) for pair in zip(*lost)])
         return info, home
 
     t0 = time.time()
@@ -96,7 +103,8 @@ def main():
                              "holes_threadable": int(info["any"][i].sum()),
                              "hole_fraction": round(float(info["hole_frac"][i]), 4),
                              "corner_fraction": round(float(info["corner_frac"][i]), 4),
-                             "home_gap_mm": round(float(home[0][i]) * 1000, 1)})
+                             "home_gap_mm": round(float(home[0][i]) * 1000, 1),
+                             "arm_body_hits_scene": info["body_hit"][i]})
             if (kind, size) == TYPICAL:
                 per_hole = info["any"].mean(axis=0)
             fr = info["hole_frac"]
@@ -187,13 +195,25 @@ def readme(out_dir, name, rows, base, n_holes, per_hole, samples):
              "main analysis.", "",
              f"Exact placement: **{base * n_holes:.0f} of {n_holes} holes** "
              f"({base * 100:.0f}%).", "",
-             "| error | median holes threadable | worst 10% of placements |",
-             "|---|---:|---:|"]
+             "| error | median holes threadable | worst 10% of placements | "
+             "placements where an arm body hits the table or bracket |",
+             "|---|---:|---:|---:|"]
+
+    def body(kind, size):
+        v = [r for r in rows if r["kind"] == kind and r["size"] == size]
+        n = sum(1 for r in v if r.get("arm_body_hits_scene"))
+        return f"{n}/{len(v)}"
+
     for s, m, lo in zip(POS_MM, pm, pl):
-        lines.append(f"| moved {s} mm | {m:.0f}% | {lo:.0f}% or fewer |")
+        lines.append(f"| moved {s} mm | {m:.0f}% | {lo:.0f}% | {body('pos', s)} |")
     for s, m, lo in zip(ANG_DEG, am, al):
-        lines.append(f"| turned {s}° | {m:.0f}% | {lo:.0f}% or fewer |")
-    lines += ["", "![coverage vs error](coverage_vs_error.png)", ""]
+        lines.append(f"| turned {s}° | {m:.0f}% | {lo:.0f}% | {body('ang', s)} |")
+    lines += ["", "*Worst 10%*: one in ten disturbed placements threads this share of holes or "
+              "fewer. Losses tend to be all or nothing: when an arm's base, column or carriage "
+              "ends up touching the table or the bracket, that arm can't be used at all, which "
+              "the last column counts. The margin that protects against this is the "
+              "*bulky parts above the table* figure in the main README.", "",
+              "![coverage vs error](coverage_vs_error.png)", ""]
     if per_hole is not None:
         lines += ["![fragile holes](fragile_holes.png)", "",
                   f"Each hole coloured by how often it still works when both arms are "
