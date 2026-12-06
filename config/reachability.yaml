@@ -58,6 +58,14 @@ search:
 # table, and the two arms keep `arm_clearance_m` apart (whole-arm capsule
 # model in arm_geometry.py).
 two_psm:
+  # What to thread. config/task1_targets.yaml: through the bracket's holes
+  # (plate between the two jaws). config/task1_eye_targets.yaml: through the
+  # needle eyes of eye hooks standing in the holes - the real Task 1 (written
+  # by extract_eye_targets.py, at the sim's bracket scale).
+  targets_file: config/task1_targets.yaml
+  # Approach cone for the receiving jaw, which only has to catch the thread
+  # end; null = approach_cone_deg like the inserting jaw.
+  receive_cone_deg: null
   # Receiving jaw tip sits this far outside the outer face, on the hole axis.
   receive_standoff_m: 0.002
   # The bracket stands on a table, modelled as a square of this half-size

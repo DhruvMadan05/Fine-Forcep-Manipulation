@@ -178,7 +178,8 @@ class PSMKinematics:
         """Batched IK for jaw-tip position + jaw axis within a cone.
 
         tip, approach: (N, 3) in base frame (approach = desired jaw axis).
-        The jaw axis only has to lie within cone_deg of approach; at each
+        The jaw axis only has to lie within cone_deg (scalar, or one value
+        per target) of approach; at each
         iteration the target axis is the point of the cone closest to the
         current jaw axis (so the solver uses the slack to reduce wrist bend).
         Roll about the jaw axis is free. Joint limits enforced by projection.
@@ -192,7 +193,8 @@ class PSMKinematics:
         tip = np.atleast_2d(tip).astype(float)
         a = np.atleast_2d(approach).astype(float)
         a = a / np.linalg.norm(a, axis=1, keepdims=True)
-        cone = np.deg2rad(cone_deg)
+        # one cone for every target, or one per target
+        cone = np.broadcast_to(np.deg2rad(np.asarray(cone_deg, dtype=float)), (len(a),))
         limits = self.limits if limits is None else np.asarray(limits, dtype=float)
         lo, hi = limits[:, 0], limits[:, 1]
         if seeds is None:
@@ -268,6 +270,7 @@ def _project_into_cone(axis, a, cone):
     perp = axis - c[:, None] * a
     n = np.linalg.norm(perp, axis=1, keepdims=True)
     perp = np.where(n > 1e-9, perp / np.maximum(n, 1e-12), _any_perp(a))
+    cone = np.broadcast_to(cone, (len(a),))[:, None]
     edge = np.cos(cone) * a + np.sin(cone) * perp
     return np.where(inside[:, None], axis, edge)
 

@@ -453,6 +453,8 @@ def write_all(out_dir, name, cfg, poses, info, r, idx, holes, prob, history, sea
                                                    "insertion_headroom_m", "home_insertion_m",
                                                    "approach_check_m", "table_clearance_m",
                                                    "home_clearance_required")}
+        | {k: cfg["two_psm"].get(k, d) for k, d in (("targets_file", "config/task1_targets.yaml"),
+                                                    ("receive_cone_deg", None))}
         | {k: cfg[k] for k in ("approach_cone_deg", "min_insertion_m", "joint_limit_margin_rad")},
     }
     (out_dir / "placement.yaml").write_text(yaml.safe_dump(summary, sort_keys=False))

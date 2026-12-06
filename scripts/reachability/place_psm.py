@@ -109,6 +109,9 @@ class PlacementProblem:
         self.pts = np.array([t["position"] for t in self.targets])
         self.app = np.array([t["approach"] for t in self.targets])
         self.app /= np.linalg.norm(self.app, axis=1, keepdims=True)
+        # approach cone per target (a target may set its own `cone_deg`)
+        self.cone = np.array([float(t.get("cone_deg", cfg["approach_cone_deg"]))
+                              for t in self.targets])
         boxes = targets_doc["collision_boxes"]
         self.bmin = np.array([b["min"] for b in boxes])
         self.bmax = np.array([b["max"] for b in boxes])
@@ -136,14 +139,15 @@ class PlacementProblem:
         rel = pts_b - model.rcm
         dist = np.linalg.norm(rel, axis=1)
         cos_ua = np.einsum("ij,ij->i", rel, app_b) / np.maximum(dist, 1e-9)
+        cone = np.tile(self.cone, P)
         plausible = ((dist > self.limits[2, 0] - 0.03) & (dist < self.limits[2, 1] + 0.03)
-                     & (cos_ua > np.cos(np.deg2rad(95 + cfg["approach_cone_deg"]))))
+                     & (cos_ua > np.cos(np.deg2rad(np.minimum(95 + cone, 180)))))
 
         q = np.zeros((P * N, 6))
         pos_err = np.full(P * N, np.inf)
         ang_err = np.full(P * N, np.inf)
         if plausible.any():
-            r = model.ik(pts_b[plausible], app_b[plausible], cone_deg=cfg["approach_cone_deg"],
+            r = model.ik(pts_b[plausible], app_b[plausible], cone_deg=cone[plausible],
                          iters=iters, seeds=seeds, limits=self.limits)
             q[plausible], pos_err[plausible], ang_err[plausible] = r["q"], r["pos_err"], r["ang_err"]
         ik_ok = (pos_err < cfg["position_tolerance_m"]) & (ang_err < 1e-3)
@@ -181,7 +185,8 @@ class PlacementProblem:
         lo, hi = self.limits[:, 0], self.limits[:, 1]
         qn = (q - lo) / (hi - lo)
         margin = np.minimum(qn, 1 - qn).min(axis=1).reshape(P, N)
-        corner_frac = ok[:, self.is_corner].mean(axis=1)
+        corner_frac = (ok[:, self.is_corner].mean(axis=1) if self.is_corner.any()
+                       else np.zeros(P))
         hole_frac = ok[:, ~self.is_corner].mean(axis=1)
         mean_margin = np.where(ok.any(axis=1),
                                (margin * ok).sum(axis=1) / np.maximum(ok.sum(axis=1), 1), 0.0)

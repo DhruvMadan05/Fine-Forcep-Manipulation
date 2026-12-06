@@ -47,7 +47,8 @@ import yaml
 from scipy.optimize import differential_evolution
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from arm_geometry import NEAR_FIELD, arm_arm_clearance, arm_capsules, capsule_below  # noqa: E402
+from arm_geometry import (NEAR_FIELD, TIP_PAIRS, arm_arm_clearance, arm_capsules,  # noqa: E402
+                          capsule_below)
 from place_psm import (DEFAULT_CFG, DEFAULT_MODEL, DEFAULT_TARGETS, PARAM_NAMES,  # noqa: E402
                        RESULTS_DIR, PlacementProblem, placement_R, segment_hits_boxes)
 from psm_kinematics import PSMKinematics  # noqa: E402
@@ -60,7 +61,7 @@ ROLES = ("psm1_inserts", "psm2_inserts")
 # ----------------------------------------------------------------------------
 # Targets
 # ----------------------------------------------------------------------------
-def build_targets(targets_doc, standoff, hole_subsample=1, approach=0.0):
+def build_targets(targets_doc, standoff, hole_subsample=1, approach=0.0, receive_cone_deg=None):
     """Corner + inserting (inner face) + receiving (outer face) targets, and,
     with approach > 0, for each of those a pre-approach target `approach`
     back from it along the jaw's travel direction (the hole axis): the arm
@@ -72,6 +73,22 @@ def build_targets(targets_doc, standoff, hole_subsample=1, approach=0.0):
     holes = [t for t in tg if t["type"] == "hole"][::hole_subsample]
     ins, rec = [], []
     for h in holes:
+        if "eye_direction" in h:
+            # needle eye: thread travels along d through a ring centred at
+            # `position`; the inserting jaw stops `standoff` before the ring
+            # pointing along d, the receiving jaw `standoff` past it pointing
+            # back (within its own, usually wider, cone - it only has to catch
+            # the thread end)
+            c = np.asarray(h["position"], float)
+            d = np.asarray(h["eye_direction"], float)
+            off = h["eye_half_thickness"] + standoff
+            ins.append(dict(h, id=h["id"] + "_in", position=(c - off * d).tolist(),
+                            approach=d.tolist()))
+            r = dict(h, id=h["id"] + "_out", position=(c + off * d).tolist(), approach=(-d).tolist())
+            if receive_cone_deg is not None:
+                r["cone_deg"] = float(receive_cone_deg)
+            rec.append(r)
+            continue
         a = np.asarray(h["approach"], float)
         box = boxes[h["plate"]]
         ax = int(np.argmax(np.abs(a)))
@@ -82,7 +99,8 @@ def build_targets(targets_doc, standoff, hole_subsample=1, approach=0.0):
                     "approach": (-a).tolist()})
     targets = corner + ins + rec
     nc, nh = len(corner), len(holes)
-    idx = {"corner": np.arange(nc), "in": nc + np.arange(nh), "out": nc + nh + np.arange(nh)}
+    idx = {"corner": np.arange(nc), "in": nc + np.arange(nh), "out": nc + nh + np.arange(nh),
+           "eye": any("eye_direction" in h for h in holes)}
     if approach > 0:
         pre = [dict(t, id=t["id"] + "_pre",
                     position=(np.asarray(t["position"]) - approach * np.asarray(t["approach"])).tolist())
@@ -176,7 +194,9 @@ def pair_holes(r1, r2, idx, cfg2, home=None):
               for k, (a, b, r) in ci.items()}
         cr = {k: (np.broadcast_to(a, (P, H, 3)), np.broadcast_to(b, (P, H, 3)), r)
               for k, (a, b, r) in cr.items()}
-        gap, pair = arm_arm_clearance(ci, cr)
+        # at a plate hole the plate sits between the two wrists, so they are
+        # not checked against each other; at a needle eye nothing does
+        gap, pair = arm_arm_clearance(ci, cr, skip=() if idx.get("eye") else TIP_PAIRS)
         feasible = both & (gap >= cfg2["arm_clearance_m"])
         margin = np.minimum(np.broadcast_to(ins["margin"][:, idx["in"]], (P, H)),
                             np.broadcast_to(rec["margin"][:, idx["out"]], (P, H)))
@@ -189,7 +209,8 @@ def pair_holes(r1, r2, idx, cfg2, home=None):
     pair_margin = np.maximum(m1, m2)
     corner = np.broadcast_to(r1["ok"][:, idx["corner"]] | r2["ok"][:, idx["corner"]],
                              (P, len(idx["corner"])))
-    hole_frac, both_frac, corner_frac = any_ok.mean(1), both_ok.mean(1), corner.mean(1)
+    corner_frac = corner.mean(1) if corner.shape[1] else np.zeros(P)
+    hole_frac, both_frac = any_ok.mean(1), both_ok.mean(1)
     mean_margin = np.where(any_ok.any(1), (pair_margin * any_ok).sum(1) / np.maximum(any_ok.sum(1), 1), 0)
     # shaping: how many of their own targets each arm reaches, ignoring the
     # other arm - gives the search a slope to climb before any pair works
@@ -230,7 +251,8 @@ def search(cfg, targets_doc, model, init, log):
         [tuple(sc["yaw_deg"]), (-tilt, tilt), (-tilt, tilt)]
     lo6, hi6 = np.array([b[0] for b in bounds6]), np.array([b[1] for b in bounds6])
     targets, idx, _ = build_targets(targets_doc, cfg2["receive_standoff_m"], cfg2["hole_subsample"],
-                                    cfg2["approach_check_m"])
+                                    cfg2["approach_check_m"],
+                                    receive_cone_deg=cfg2.get("receive_cone_deg"))
     arm = ArmModel(cfg, targets_doc, model, targets)
     iters = 30
     poses = {a: np.clip(np.asarray(init[a], float), lo6, hi6) for a in ARMS}
@@ -314,7 +336,8 @@ def body_table_clearance(res, base_z, half_size, samples=21):
 def evaluate_pair(cfg, targets_doc, model, poses):
     cfg2 = cfg["two_psm"]
     targets, idx, holes = build_targets(targets_doc, cfg2["receive_standoff_m"], 1,
-                                        cfg2["approach_check_m"])
+                                        cfg2["approach_check_m"],
+                                        receive_cone_deg=cfg2.get("receive_cone_deg"))
     arm = ArmModel(cfg, targets_doc, model, targets)
     r = {a: arm.evaluate(np.asarray(poses[a], float)[None], iters=100) for a in ARMS}
     home = home_check(model, cfg, arm.prob, r["psm1"]["params"], r["psm2"]["params"])
@@ -323,6 +346,12 @@ def evaluate_pair(cfg, targets_doc, model, poses):
     info["table_clearance"] = {a: body_table_clearance(r[a], arm.prob.base_z, cfg2["table_half_size_m"])
                                for a in ARMS}
     return float(score[0]), info, r, idx, holes, arm.prob
+
+
+def load_targets(cfg2):
+    """The targets document named by two_psm.targets_file (repo-relative)."""
+    return yaml.safe_load((REPO_ROOT / cfg2.get("targets_file", "config/task1_targets.yaml"))
+                          .read_text())
 
 
 def load_pose(path):
@@ -337,7 +366,8 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--name", default="default", help="Results folder name")
     ap.add_argument("--config", default=str(DEFAULT_CFG))
-    ap.add_argument("--targets", default=str(DEFAULT_TARGETS))
+    ap.add_argument("--targets", help="Targets file (default: two_psm.targets_file, e.g. "
+                                      "config/task1_eye_targets.yaml for needle eyes)")
     ap.add_argument("--model", default=str(DEFAULT_MODEL))
     ap.add_argument("--rounds", type=int, help="Override two_psm.rounds")
     ap.add_argument("--joint-maxiter", dest="joint_maxiter", type=int,
@@ -362,7 +392,6 @@ def main():
 
     cfg = yaml.safe_load(Path(args.config).read_text())
     cfg2 = cfg["two_psm"]
-    targets_doc = yaml.safe_load(Path(args.targets).read_text())
     model = PSMKinematics.load(args.model)
     out_dir = RESULTS_DIR / "two_psm" / args.name
 
@@ -381,6 +410,10 @@ def main():
         if k not in cfg and k not in cfg2:
             sys.exit(f"ERROR: unknown setting {k}")
         (cfg if k in cfg else cfg2)[k] = yaml.safe_load(v)
+
+    if args.targets:
+        cfg2["targets_file"] = str(Path(args.targets).resolve().relative_to(REPO_ROOT))
+    targets_doc = load_targets(cfg2)
 
     if args.evaluate:
         poses = load_pose(args.evaluate)
