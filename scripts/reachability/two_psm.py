@@ -35,7 +35,6 @@ Usage:
     python3 scripts/reachability/two_psm.py --evaluate results/reachability/two_psm/default/placement.yaml
 """
 import argparse
-import csv
 import sys
 import time
 from pathlib import Path
@@ -48,7 +47,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from arm_geometry import NEAR_FIELD, arm_arm_clearance, arm_capsules, capsule_below  # noqa: E402
 from place_psm import (DEFAULT_CFG, DEFAULT_MODEL, DEFAULT_TARGETS, PARAM_NAMES,  # noqa: E402
                        RESULTS_DIR, PlacementProblem, placement_R, segment_hits_boxes)
-from psm_kinematics import JOINT_LABELS, PSMKinematics  # noqa: E402
+from psm_kinematics import PSMKinematics  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 ARMS = ("psm1", "psm2")
