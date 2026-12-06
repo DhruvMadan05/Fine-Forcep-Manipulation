@@ -77,6 +77,8 @@ TABLE_THICKNESS = 0.01
 RETRACT = 0.08
 # Final approach: straight in along the hole axis over this distance.
 APPROACH = 0.02
+# In the sim the inserting jaw tip stops this short of the plate.
+INSERT_GAP = 0.001
 
 # AMBF joint names (spaces removed) for the model's joint order, closed jaws.
 JOINTS = ["baselink-yawlink", "yawlink-pitchbacklink", "pitchendlink-maininsertionlink",
@@ -226,9 +228,16 @@ def add_approach(plan, poses, cfg, targets_doc, dist):
     m = cfg["joint_limit_margin_rad"]
     for i in (0, 1, 3, 4, 5):
         lim[i] = [lim[i, 0] + m, lim[i, 1] - m]
+    def solve_near(tip, app, R, t, qf):
+        r = model.ik((tip - t) @ R, (app @ R)[None], cone_deg=cfg["approach_cone_deg"],
+                     limits=lim, iters=100, seeds=[qf[3], qf[3] + np.pi / 2, qf[3] - np.pi / 2])
+        q = r["q"][0]
+        same_branch = np.abs(np.delete(q - qf, 2)).max() < 0.5
+        return q if r["pos_err"][0] < 5e-4 and r["ang_err"][0] < 1e-3 and same_branch else None
+
     n_fallback = 0
     for step in plan:
-        step["q_pre"] = {}
+        step["q_pre"], step["q_sim"], step["tip_gap"] = {}, {}, {}
         for a in ARMS:
             inserting = (step["role"] == "psm1_inserts") == (a == "psm1")
             tip, app = hole_targets(targets[step["hole"]], boxes,
@@ -236,12 +245,15 @@ def add_approach(plan, poses, cfg, targets_doc, dist):
             R = placement_R(np.asarray(poses[a])[None])[0]
             t = np.asarray(poses[a][:3])
             qf = np.asarray(step["q"][a])
-            r = model.ik(((tip - dist * app) - t) @ R, (app @ R)[None],
-                         cone_deg=cfg["approach_cone_deg"], limits=lim, iters=100,
-                         seeds=[qf[3], qf[3] + np.pi / 2, qf[3] - np.pi / 2])
-            qp = r["q"][0]
-            same_branch = np.abs(np.delete(qp - qf, 2)).max() < 0.5
-            if r["pos_err"][0] < 5e-4 and r["ang_err"][0] < 1e-3 and same_branch:
+            # the inserting jaw stops INSERT_GAP short of the plate in the sim,
+            # so it doesn't press on the rim of a hole narrower than the jaws
+            step["q_sim"][a], step["tip_gap"][a] = qf.tolist(), 0.0
+            if inserting:
+                q = solve_near(tip - INSERT_GAP * app, app, R, t, qf)
+                if q is not None:
+                    step["q_sim"][a], step["tip_gap"][a] = q.tolist(), INSERT_GAP
+            qp = solve_near(tip - dist * app, app, R, t, qf)
+            if qp is not None:
                 step["q_pre"][a] = qp.tolist()
             else:
                 n_fallback += 1
@@ -337,8 +349,8 @@ def run_sim(paths, plan, poses, settle, gui, log):
 
         samples, prev = [], None
         for k, step in enumerate(plan):
-            qs = {a: to_sim(step["q"][a]) for a in ARMS}
-            clamped = {a: bool(step["q"][a][2] + offset > 0.24) for a in ARMS}
+            qs = {a: to_sim(step["q_sim"][a]) for a in ARMS}
+            clamped = {a: bool(step["q_sim"][a][2] + offset > 0.24) for a in ARMS}
             pre = {a: to_sim(step["q_pre"][a]) for a in ARMS}
             # Leave the last hole: back both tools out along their shafts
             # (tips well above the 65 mm bracket). Swing over to the next
@@ -353,6 +365,7 @@ def run_sim(paths, plan, poses, settle, gui, log):
             move(pre, qs, 1.0)
             took = command_until(qs, 4.0)
             rec = {"hole": step["hole"], "role": step["role"], "insertion_clamped": clamped,
+                   "tip_gap_m": step["tip_gap"],
                    "settle_seconds": round(took, 2),
                    "capsule_gap_mm": step["capsule_gap_mm"],
                    "q_cmd": {a: qs[a].tolist() for a in ARMS},
@@ -425,8 +438,10 @@ def analyse(samples, poses, cfg, targets_doc, offset, spacing=0.003):
     rows = []
     for s in samples:
         hole = targets[s["hole"]]
-        tgt = {a: hole_targets(hole, boxes, standoff, (s["role"] == "psm1_inserts") == (a == "psm1"))[0]
-               for a in ARMS}
+        tgt = {}
+        for a in ARMS:
+            tip, app = hole_targets(hole, boxes, standoff, (s["role"] == "psm1_inserts") == (a == "psm1"))
+            tgt[a] = tip - s.get("tip_gap_m", {}).get(a, 0.0) * app
         row = {"hole": s["hole"], "role": s["role"], "capsule_gap_mm": s["capsule_gap_mm"]}
         world = {}
         for a in ARMS:
@@ -671,11 +686,11 @@ def write_report(rows, out_dir, name, n_threadable, stock_limit_violations, sett
              f"ranges: {stock_limit_violations}.", "",
              "## Holes worth a look", "",
              "Holes where the simulated arms did not settle where commanded (any rotary joint "
-             "off by more than 5°, or a jaw tip more than 2 mm from its target). In the sim the "
-             "jaws are solid: the inserting jaw tip sits on the plate at a hole narrower than "
-             "the jaws, so it presses on the rim, and a strongly bent receiving jaw can rest "
-             "on the outer face; contact like this pushes the joints a little. The capsule "
-             "model ignores the last few mm of the jaw, so it does not see these contacts.", ""]
+             "off by more than 5°, or a jaw tip more than 2 mm from its target). The jaws are "
+             f"solid in the sim, so the inserting jaw stops {INSERT_GAP * 1000:.0f} mm short of "
+             "the plate (the hole is narrower than the jaws); any remaining contact pushes the "
+             "joints. The capsule model ignores the last few mm of the jaw, so it does not see "
+             "such contacts.", ""]
     flagged = [r for r in rows if max(r["psm1_joint_err_deg"], r["psm2_joint_err_deg"]) > 5
                or max(r["psm1_tip_err_mm"], r["psm2_tip_err_mm"]) > 2]
     if flagged:
