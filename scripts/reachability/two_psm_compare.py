@@ -22,13 +22,14 @@ from psm_kinematics import PSMKinematics  # noqa: E402
 
 ROOT = RESULTS_DIR / "two_psm"
 ARMS = ("psm1", "psm2")
-ORDER = ["first_try", "default", "home", "conservative", "tilt45"]
+ORDER = ["first_try", "default", "home", "conservative", "table_clear", "tilt45"]
 DESCRIPTION = {
     "first_try": "first search, before the approach-along-the-axis rule (kept for comparison)",
     "default": "approach along the hole axis required",
     "home": "+ parked arms must clear each other",
     "conservative": "+ parked arms clear, joints 9° inside limits, 30 mm insertion "
                     "headroom, receiving jaw 5 mm off the plate",
+    "table_clear": "conservative + arm bodies at least 50 mm above the table",
     "tilt45": "+ parked arms clear, base tilt up to 45° per axis (30° elsewhere)",
 }
 
@@ -44,9 +45,11 @@ def load_runs():
         sens = d / "sensitivity" / "sensitivity.csv"
         if sens.exists():
             rows = list(csv.DictReader(open(sens)))
-            for kind, size in (("pos", "5"), ("ang", "2")):
-                v = [float(r["hole_fraction"]) for r in rows if r["kind"] == kind and r["size"] == size]
-                run[f"sens_{kind}"] = np.median(v) * 100 if v else None
+            # share of disturbed placements that still thread (almost) everything
+            for kind, size in (("pos", "20"), ("ang", "5")):
+                v = np.array([float(r["hole_fraction"]) for r in rows
+                              if r["kind"] == kind and r["size"] == size])
+                run[f"sens_{kind}"] = (v >= 0.95).mean() * 100 if len(v) else None
         sim = d / "sim_validation" / "samples.csv"
         if sim.exists():
             rows = list(csv.DictReader(open(sim)))
@@ -57,6 +60,11 @@ def load_runs():
                           "gap": min(float(r["mesh_gap_mm"]) for r in rows)}
         runs.append(run)
     return runs
+
+
+def table_gap(cov):
+    t = cov.get("arm_body_above_table_mm")
+    return min(v["min"] for v in t.values()) if t else None
 
 
 def fmt(v, f="{:.0f}", none="-"):
@@ -85,12 +93,16 @@ def main():
         axes[0].text(h + 3, yi, f"{h}", va="center")
     axes[0].set_xlim(0, total * 1.12)
     axes[0].set_title(f"Holes threadable (of {total})")
-    sens = [r.get("sens_pos") for r in runs]
-    axes[1].barh(y, [s if s is not None else 0 for s in sens], color="#2f6db3")
-    for yi, s in zip(y, sens):
-        axes[1].text((s or 0) + 1, yi, fmt(s, "{:.0f}%", "not run"), va="center")
-    axes[1].set_xlim(0, 112)
-    axes[1].set_title("Median % still threadable with\nboth arms misplaced by 5 mm")
+    for k, (key, col, lab) in enumerate((("sens_pos", "#2f6db3", "moved 20 mm"),
+                                         ("sens_ang", "#8fb3e0", "turned 5°"))):
+        vals = [r.get(key) for r in runs]
+        yy = y - 0.2 + 0.4 * k
+        axes[1].barh(yy, [v if v is not None else 0 for v in vals], height=0.38, color=col, label=lab)
+        for yi, v in zip(yy, vals):
+            axes[1].text((v or 0) + 1, yi, fmt(v, "{:.0f}%", "not run"), va="center", fontsize=8)
+    axes[1].set_xlim(0, 118)
+    axes[1].legend(loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=2, fontsize=8, frameon=False)
+    axes[1].set_title("% of randomly misplaced setups still\nthreading 95%+ of the holes")
     home = [r["pl"]["coverage"]["home_pose"]["arm_gap_mm"] for r in runs]
     axes[2].barh(y, home, color=["#c9302c" if h < 5 else "#2a9d4b" for h in home])
     axes[2].axvline(0, color="k", lw=0.8)
@@ -151,9 +163,9 @@ def main():
         lines += [rec.read_text().strip(), ""]
     lines += ["## The placements", "",
               "| placement | what's different | holes threadable | either arm can insert | "
-              "corner | closest the arms get | parked arms gap | tolerance: 5 mm / 2° off | "
-              "simulator check |",
-              "|---|---|---:|---:|---:|---:|---:|---:|---|"]
+              "corner | closest the arms get | parked arms gap | arm bodies above table | "
+              "tolerance: 20 mm / 5° off | simulator check |",
+              "|---|---|---:|---:|---:|---:|---:|---:|---:|---|"]
     for r in runs:
         c = r["pl"]["coverage"]
         gap = c["arm_gap_mm"]["min"] if c.get("arm_gap_mm") else None
@@ -163,14 +175,18 @@ def main():
             f"| [`{r['name']}`]({r['name']}/README.md) | {DESCRIPTION.get(r['name'], '')} | "
             f"{c['holes_threadable']} | {c['either_arm_can_insert']} | {c['corner_points']['either']} | "
             f"{fmt(gap, '{:.0f} mm')} | {c['home_pose']['arm_gap_mm']:.0f} mm | "
+            f"{fmt(table_gap(c), '{:.0f} mm')} | "
             f"{fmt(r.get('sens_pos'), '{:.0f}%')} / {fmt(r.get('sens_ang'), '{:.0f}%')} | {simtxt} |")
     lines += ["",
               "- *holes threadable*: both arms reach the hole (inserting arm on the inner face, "
               "receiving arm just outside the outer face) and a point 20 mm back along the hole "
               "axis, clear of the bracket, the table and each other.",
-              "- *tolerance*: median share of holes still threadable when both arms are "
-              "misplaced by 5 mm (or turned 2°) in random directions - see each "
-              "`sensitivity/README.md`.",
+              "- *arm bodies above table*: how low the bulky parts (everything but the tool) "
+              "come over the table top. Small values are why a few degrees of placement error "
+              "can make an arm unusable.",
+              "- *tolerance*: share of random disturbed placements - both arms moved 20 mm, or "
+              "turned 5° about their RCM - that still thread at least 95% of the holes. At "
+              "5 mm / 2° every placement keeps 100%; see each `sensitivity/README.md`.",
               "- *simulator check*: holes where both simulated AMBF arms ended within 5° on every "
               "joint and 2 mm of the target - see each `sim_validation/README.md`.", "",
               "![comparison](comparison.png)", "", "![top views](top_views.png)", "",
