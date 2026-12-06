@@ -75,6 +75,8 @@ WORLD_BRACKET = np.array([0.0, 0.0, -0.5])
 TABLE_THICKNESS = 0.01
 # Between holes both tools back out this far along their shafts.
 RETRACT = 0.08
+# Final approach: straight in along the hole axis over this distance.
+APPROACH = 0.02
 
 # AMBF joint names (spaces removed) for the model's joint order, closed jaws.
 JOINTS = ["baselink-yawlink", "yawlink-pitchbacklink", "pitchendlink-maininsertionlink",
@@ -201,6 +203,54 @@ def load_plan(run_dir, every):
     return plan[::every]
 
 
+def hole_targets(hole, boxes, standoff, inserting):
+    """Jaw-tip target and jaw travel direction (bracket frame) for one role."""
+    a_ = np.asarray(hole["approach"], float)
+    if inserting:
+        return np.asarray(hole["position"], float), a_
+    ax = int(np.argmax(np.abs(a_)))
+    box = boxes[hole["plate"]]
+    thick = box["max"][ax] - box["min"][ax]
+    return np.asarray(hole["position"], float) + (thick + standoff) * a_, -a_
+
+
+def add_approach(plan, poses, cfg, targets_doc, dist):
+    """For every step and arm, a pre-approach configuration with the jaw tip
+    `dist` back from its target along the jaw's travel direction (the hole
+    axis), so the final move is straight in along the axis. Falls back to
+    backing out along the shaft if IK lands on a different branch."""
+    model = PSMKinematics.load()
+    targets = {t["id"]: t for t in targets_doc["targets"]}
+    boxes = {b["name"]: b for b in targets_doc["collision_boxes"]}
+    lim = model.limits.copy()
+    m = cfg["joint_limit_margin_rad"]
+    for i in (0, 1, 3, 4, 5):
+        lim[i] = [lim[i, 0] + m, lim[i, 1] - m]
+    n_fallback = 0
+    for step in plan:
+        step["q_pre"] = {}
+        for a in ARMS:
+            inserting = (step["role"] == "psm1_inserts") == (a == "psm1")
+            tip, app = hole_targets(targets[step["hole"]], boxes,
+                                    cfg["two_psm"]["receive_standoff_m"], inserting)
+            R = placement_R(np.asarray(poses[a])[None])[0]
+            t = np.asarray(poses[a][:3])
+            qf = np.asarray(step["q"][a])
+            r = model.ik(((tip - dist * app) - t) @ R, (app @ R)[None],
+                         cone_deg=cfg["approach_cone_deg"], limits=lim, iters=100,
+                         seeds=[qf[3], qf[3] + np.pi / 2, qf[3] - np.pi / 2])
+            qp = r["q"][0]
+            same_branch = np.abs(np.delete(qp - qf, 2)).max() < 0.5
+            if r["pos_err"][0] < 5e-4 and r["ang_err"][0] < 1e-3 and same_branch:
+                step["q_pre"][a] = qp.tolist()
+            else:
+                n_fallback += 1
+                qb = qf.copy()
+                qb[2] = max(cfg["min_insertion_m"], qb[2] - dist)
+                step["q_pre"][a] = qb.tolist()
+    return n_fallback
+
+
 def run_sim(paths, plan, poses, settle, gui, log):
     env = dict(os.environ)
     cmd = ["ambf_simulator", "-a", ",".join(str(p) for p in paths), "-g", "1" if gui else "0"]
@@ -241,6 +291,13 @@ def run_sim(paths, plan, poses, settle, gui, log):
                     base[a].set_joint_pos(JAW2, float(-qs[a][5]))
                 time.sleep(0.04)
 
+        def move(q_from, q_to, seconds=0.8):
+            """Stream a straight joint-space interpolation (no step jumps)."""
+            n = max(2, int(seconds / 0.04))
+            for k in range(1, n + 1):
+                f = 0.5 - 0.5 * np.cos(np.pi * k / n)        # smooth start/stop
+                command({a: q_from[a] + f * (q_to[a] - q_from[a]) for a in ARMS}, 0.04)
+
         def command_until(qs, timeout, tol=0.01):
             """Stream the command until every joint is within tol (rad / m),
             then hold it for `settle` seconds. Returns the time it took."""
@@ -273,23 +330,27 @@ def run_sim(paths, plan, poses, settle, gui, log):
             f"(psm1 {offsets[0] * 1000:.2f}, psm2 {offsets[1] * 1000:.2f}); "
             "adding it to every insertion")
 
+        def to_sim(q):
+            q = sim_joint_cmd(q)
+            q[2] = min(q[2] + offset, 0.24)
+            return q
+
         samples, prev = [], None
         for k, step in enumerate(plan):
-            qs = {a: sim_joint_cmd(step["q"][a]) for a in ARMS}
-            clamped = {}
-            for a in ARMS:
-                clamped[a] = bool(qs[a][2] + offset > 0.24)
-                qs[a][2] = min(qs[a][2] + offset, 0.24)
-            # Between holes: back both tools out along their shafts (tips well
-            # above the 65 mm bracket), move the other joints, then go in.
-            # Moving straight from hole to hole in joint space can swing a
-            # bent jaw into the plate.
-            if prev is not None:
-                out = {a: np.r_[prev[a][:2], max(0.03, prev[a][2] - RETRACT), prev[a][3:]]
-                       for a in ARMS}
-                command_until(out, 4.0)
-            over = {a: np.r_[qs[a][:2], max(0.03, qs[a][2] - RETRACT), qs[a][3:]] for a in ARMS}
-            command_until(over, 4.0)
+            qs = {a: to_sim(step["q"][a]) for a in ARMS}
+            clamped = {a: bool(step["q"][a][2] + offset > 0.24) for a in ARMS}
+            pre = {a: to_sim(step["q_pre"][a]) for a in ARMS}
+            # Leave the last hole: back both tools out along their shafts
+            # (tips well above the 65 mm bracket). Swing over to the next
+            # hole's approach pose, still backed out, move in to 20 mm from
+            # the target on the hole axis, then straight in along the axis.
+            cur = prev if prev is not None else {a: np.zeros(6) for a in ARMS}
+            out = {a: np.r_[cur[a][:2], max(0.0, cur[a][2] - RETRACT), cur[a][3:]] for a in ARMS}
+            over = {a: np.r_[pre[a][:2], max(0.0, pre[a][2] - RETRACT), pre[a][3:]] for a in ARMS}
+            for q_from, q_to in ((cur, out), (out, over), (over, pre)):
+                move(q_from, q_to)
+            command_until(pre, 3.0)
+            move(pre, qs, 1.0)
             took = command_until(qs, 4.0)
             rec = {"hole": step["hole"], "role": step["role"], "insertion_clamped": clamped,
                    "settle_seconds": round(took, 2),
@@ -364,13 +425,8 @@ def analyse(samples, poses, cfg, targets_doc, offset, spacing=0.003):
     rows = []
     for s in samples:
         hole = targets[s["hole"]]
-        a_ = np.asarray(hole["approach"], float)
-        ax = int(np.argmax(np.abs(a_)))
-        box = boxes[hole["plate"]]
-        thick = box["max"][ax] - box["min"][ax]
-        ins = "psm1" if s["role"] == "psm1_inserts" else "psm2"
-        tgt = {ins: np.asarray(hole["position"]),
-               ("psm2" if ins == "psm1" else "psm1"): np.asarray(hole["position"]) + (thick + standoff) * a_}
+        tgt = {a: hole_targets(hole, boxes, standoff, (s["role"] == "psm1_inserts") == (a == "psm1"))[0]
+               for a in ARMS}
         row = {"hole": s["hole"], "role": s["role"], "capsule_gap_mm": s["capsule_gap_mm"]}
         world = {}
         for a in ARMS:
@@ -676,6 +732,8 @@ def main():
     cfg = yaml.safe_load((REPO_ROOT / "config" / "reachability.yaml").read_text())
     targets_doc = yaml.safe_load((REPO_ROOT / "config" / "task1_targets.yaml").read_text())
     placement = yaml.safe_load((run_dir / "placement.yaml").read_text())
+    for k, v in placement.get("settings", {}).items():   # use the result's own settings
+        (cfg if k in cfg else cfg["two_psm"])[k] = v
     poses = {a: [placement["arms"][a]["bracket_frame"][k] for k in PARAM_NAMES] for a in ARMS}
     log = lambda s: print(s, flush=True)  # noqa: E731
 
@@ -694,6 +752,9 @@ def main():
                 + " ".join(cmd))
             os.execvp(cmd[0], cmd)
         plan = load_plan(run_dir, args.every)
+        n_fb = add_approach(plan, poses, cfg, targets_doc, APPROACH)
+        log(f"Approach poses: {2 * len(plan) - n_fb} along the hole axis, {n_fb} fall back to "
+            "backing out along the shaft")
         samples, offset = run_sim(paths, plan, poses, args.settle, args.gui, log)
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "samples.json").write_text(json.dumps(
