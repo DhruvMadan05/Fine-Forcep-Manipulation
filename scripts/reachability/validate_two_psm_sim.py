@@ -31,6 +31,10 @@ wrapped into (-pi, pi] (same pose: the jaws are closed and symmetric), and
 clamped to +-3.05 if it falls in the last 5 degrees. The README counts how
 many holes would fall outside the stock AMBF limits.
 
+Collisions: each arm is in its own collision group, so in the sim the arms
+never push each other (both still collide with the bracket and the table).
+Whether they overlap is measured afterwards on the meshes, and reported.
+
 Usage (from the repo root; needs the AMBF workspace in .env):
     source scripts/env.sh
     python3 scripts/reachability/validate_two_psm_sim.py --name default
@@ -69,6 +73,8 @@ ARMS = ("psm1", "psm2")
 # World position of the bracket frame: where AMBF's default camera looks.
 WORLD_BRACKET = np.array([0.0, 0.0, -0.5])
 TABLE_THICKNESS = 0.01
+# Between holes both tools back out this far along their shafts.
+RETRACT = 0.08
 
 # AMBF joint names (spaces removed) for the model's joint order, closed jaws.
 JOINTS = ["baselink-yawlink", "yawlink-pitchbacklink", "pitchendlink-maininsertionlink",
@@ -133,6 +139,9 @@ def build_scene(poses, out_dir, table_half):
                 continue
             doc[b]["location"] = ambf_loc(T_move @ ambf_T(doc[b]["location"]))
             doc[b]["passive"] = False      # so the parallelogram links publish their poses
+            # each arm in its own collision group: the arms never push each
+            # other in the sim (their overlap is measured on the meshes instead)
+            doc[b]["collision groups"] = [ARMS.index(arm) + 1]
         lim = doc["JOINT yaw link-pitch back link"]["joint limits"]
         lim["low"], lim["high"] = -DVRK_PITCH, DVRK_PITCH
         p = out_dir / f"{arm}.yaml"
@@ -143,6 +152,7 @@ def build_scene(poses, out_dir, table_half):
     body = bracket[bracket["bodies"][0]]
     body["scale"] = 0.001
     body["location"] = ambf_loc(np.r_[np.c_[np.eye(3), WORLD_BRACKET], [[0, 0, 0, 1]]])
+    body["collision groups"] = [0, 1, 2]
     for key in ("high resolution path", "low resolution path"):
         bracket[key] = str((REPO_ROOT / "meshes" / "task1").resolve()) + "/"
     bracket["namespace"] = "/ambf/env/validation/"
@@ -157,7 +167,7 @@ def build_scene(poses, out_dir, table_half):
                  "location": {"position": {"x": float(WORLD_BRACKET[0]), "y": float(WORLD_BRACKET[1]),
                                            "z": float(WORLD_BRACKET[2] - TABLE_THICKNESS / 2 - 1e-4)},
                               "orientation": {"r": 0.0, "p": 0.0, "y": 0.0}},
-                 "collision groups": [0],
+                 "collision groups": [0, 1, 2],
                  "color components": {"ambient": {"level": 1.0},
                                       "diffuse": {"r": 0.85, "g": 0.78, "b": 0.62},
                                       "specular": {"r": 0.2, "g": 0.2, "b": 0.2},
@@ -231,6 +241,19 @@ def run_sim(paths, plan, poses, settle, gui, log):
                     base[a].set_joint_pos(JAW2, float(-qs[a][5]))
                 time.sleep(0.04)
 
+        def command_until(qs, timeout, tol=0.01):
+            """Stream the command until every joint is within tol (rad / m),
+            then hold it for `settle` seconds. Returns the time it took."""
+            t0 = time.time()
+            while time.time() - t0 < timeout:
+                command(qs, 0.2)
+                err = max(np.abs(np.array([base[a].get_joint_pos(n) for n in JOINTS], float)
+                                 - qs[a]).max() for a in ARMS)
+                if err < tol:
+                    break
+            command(qs, settle)
+            return time.time() - t0
+
         # The AMBF tool's wrist sits further back along the shaft than the
         # dVRK DH model's, so at equal joints its jaw tip stops short. Measure
         # that offset with the tool straight and add it to every insertion.
@@ -253,19 +276,23 @@ def run_sim(paths, plan, poses, settle, gui, log):
         samples, prev = [], None
         for k, step in enumerate(plan):
             qs = {a: sim_joint_cmd(step["q"][a]) for a in ARMS}
+            clamped = {}
             for a in ARMS:
+                clamped[a] = bool(qs[a][2] + offset > 0.24)
                 qs[a][2] = min(qs[a][2] + offset, 0.24)
-            if prev is not None and max(np.abs(qs[a] - prev[a]).max() for a in ARMS) > 0.3:
-                # big jump: back the tools out first, swing over, then go in
-                for a in ARMS:
-                    mid = prev[a].copy()
-                    mid[2] = min(mid[2], 0.03)
-                    prev[a] = mid
-                command(prev, settle / 2)
-                pre = {a: np.r_[qs[a][:2], min(qs[a][2], 0.03), qs[a][3:]] for a in ARMS}
-                command(pre, settle / 2)
-            command(qs, settle)
-            rec = {"hole": step["hole"], "role": step["role"],
+            # Between holes: back both tools out along their shafts (tips well
+            # above the 65 mm bracket), move the other joints, then go in.
+            # Moving straight from hole to hole in joint space can swing a
+            # bent jaw into the plate.
+            if prev is not None:
+                out = {a: np.r_[prev[a][:2], max(0.03, prev[a][2] - RETRACT), prev[a][3:]]
+                       for a in ARMS}
+                command_until(out, 4.0)
+            over = {a: np.r_[qs[a][:2], max(0.03, qs[a][2] - RETRACT), qs[a][3:]] for a in ARMS}
+            command_until(over, 4.0)
+            took = command_until(qs, 4.0)
+            rec = {"hole": step["hole"], "role": step["role"], "insertion_clamped": clamped,
+                   "settle_seconds": round(took, 2),
                    "capsule_gap_mm": step["capsule_gap_mm"],
                    "q_cmd": {a: qs[a].tolist() for a in ARMS},
                    "q_meas": {a: [base[a].get_joint_pos(n) for n in JOINTS] for a in ARMS},
@@ -473,7 +500,7 @@ def render_arms(path, row, meshes, title):
 
 
 def write_report(rows, out_dir, name, n_threadable, stock_limit_violations, settle, every,
-                 offset):
+                 offset, n_clamped):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -580,6 +607,9 @@ def write_report(rows, out_dir, name, n_threadable, stock_limit_violations, sett
              f"AMBF tool's wrist sitting {offset * 1000:.1f} mm further back along the shaft "
              "than the dVRK DH model's (measured at start-up and added to every commanded "
              "insertion, so the jaw tip lands where the analysis put it).",
+             f"- Holes where the AMBF tool, {offset * 1000:.1f} mm shorter than the dVRK one, "
+             f"could not insert far enough (the command hit the 240 mm limit, so the tip stops "
+             f"short of its target): {n_clamped}.",
              f"- Holes whose joint values fall outside the **stock** AMBF PSM limits "
              f"(pitch -0.61..0.77 rad, roll +-3.05 rad), which this scene widened to the dVRK "
              f"ranges: {stock_limit_violations}.", "",
@@ -632,7 +662,8 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--name", default="default", help="two_psm.py results folder name")
     ap.add_argument("--every", type=int, default=1, help="Visit every Nth threadable hole")
-    ap.add_argument("--settle", type=float, default=1.5, help="Seconds to settle at each hole")
+    ap.add_argument("--settle", type=float, default=0.5,
+                    help="Seconds to hold each pose after the joints have converged")
     ap.add_argument("--gui", action="store_true", help="Show the simulator window")
     ap.add_argument("--scene-only", action="store_true",
                     help="Build the scene and launch the simulator, then exit (leaves it running)")
@@ -672,8 +703,9 @@ def main():
     rows = analyse(rec["samples"], poses, cfg, targets_doc, rec["insertion_offset_m"])
     for r, s in zip(rows, rec["samples"]):
         r["_poses"] = s["poses"]
+    n_clamped = sum(any(s.get("insertion_clamped", {}).values()) for s in rec["samples"])
     write_report(rows, out_dir, args.name, rec["n_threadable"], viol_holes, rec["settle"],
-                 rec["every"], rec["insertion_offset_m"])
+                 rec["every"], rec["insertion_offset_m"], n_clamped)
     log(f"Wrote {out_dir.relative_to(REPO_ROOT)}/ (start with README.md)")
 
 
