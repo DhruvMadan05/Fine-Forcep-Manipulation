@@ -102,24 +102,36 @@ analysis below models the whole arm.
 Threading a hole needs both arms at once: the inserting arm at the hole on
 the inner face of the L, the receiving arm on the same hole axis just outside
 the outer face. `two_psm.py` searches both RCM poses so that as many holes
-as possible can be threaded this way (either arm may insert), with both
-arms clear of the bracket, the table and each other.
+as possible can be threaded this way (either arm may insert): both arms
+reach their targets and a point 20 mm back along the hole axis (so each can
+come in straight along the axis), clear of the bracket, the table and each
+other. Optionally the parked arms must clear each other too.
+
+**Start at `results/reachability/two_psm/README.md`**: it compares every
+placement searched so far and says which one to use.
 
 - `arm_geometry.py` — whole-arm collision model: each PSM link as a capsule
   sized from the AMBF PSM meshes, moving with the joints that move it.
 - `two_psm.py` — the search (both arms together, then one at a time);
-  settings in the `two_psm:` section of `config/reachability.yaml`.
+  settings in the `two_psm:` section of `config/reachability.yaml`, or on
+  the command line (`--require-home`, `--max-tilt-deg`, `--set key=value`, ...).
   Results in `results/reachability/two_psm/<name>/` — start with its
   `README.md`, which explains the result in plain language with figures.
+- `two_psm_sensitivity.py` — how many holes survive if the arms are placed
+  a few mm or degrees off (`<name>/sensitivity/README.md`).
 - `validate_two_psm_sim.py` — re-checks a result in AMBF: places both stock
-  PSMs at the computed poses, drives them through every hole and measures
-  real mesh-to-mesh distances (`<name>/sim_validation/README.md`).
+  PSMs at the computed poses, drives them through the holes (backing out,
+  then approaching along each hole axis) and measures joint tracking, tip
+  error and real mesh-to-mesh distances (`<name>/sim_validation/README.md`).
+- `two_psm_compare.py` — regenerates the comparison page.
 
 ```bash
-python3 scripts/reachability/two_psm.py --name default
+python3 scripts/reachability/two_psm.py --name home --require-home
+python3 scripts/reachability/two_psm_sensitivity.py --name home
 source scripts/env.sh
-python3 scripts/reachability/validate_two_psm_sim.py --name default
-python3 scripts/reachability/validate_two_psm_sim.py --name default --scene-only --gui   # look at it
+python3 scripts/reachability/validate_two_psm_sim.py --name home --every 3
+python3 scripts/reachability/two_psm_compare.py
+python3 scripts/reachability/validate_two_psm_sim.py --name home --scene-only --gui   # look at it
 ```
 
 ## Running the smoke test
