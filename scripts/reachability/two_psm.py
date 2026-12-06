@@ -88,6 +88,8 @@ class ArmModel:
     def __init__(self, cfg, targets_doc, model, targets):
         doc = dict(targets_doc, targets=targets)
         self.prob = PlacementProblem(cfg, doc, model, hole_subsample=1)
+        # optional headroom below the maximum insertion (conservative variants)
+        self.prob.limits[2, 1] -= cfg["two_psm"].get("insertion_headroom_m", 0.0)
         self.cfg, self.model = cfg, model
         assert [t["id"] for t in self.prob.targets] == [t["id"] for t in targets]
 
@@ -116,13 +118,32 @@ class ArmModel:
         ok &= ~far_hit
         caps = {k: (a.reshape(P, N, 3), b.reshape(P, N, 3), r) for k, (a, b, r) in caps.items()}
         return {"ok": ok, "reason": reason, "q": info["q"], "margin": info["margin"],
-                "caps": caps, "rcm": params[:, :3]}
+                "caps": caps, "rcm": params[:, :3], "params": params}
+
+
+def home_check(model, cfg, prob, params1, params2):
+    """Both arms parked at the home pose (all joints 0, insertion
+    two_psm.home_insertion_m): smallest gap between the arms (P,), the pair
+    of parts, and whether either arm then hits the bracket or table (P,)."""
+    P = max(len(params1), len(params2))
+    params1 = np.broadcast_to(params1, (P, 6))
+    params2 = np.broadcast_to(params2, (P, 6))
+    q = np.zeros((P, 6))
+    q[:, 2] = cfg["two_psm"]["home_insertion_m"]
+    caps = [arm_capsules(model, q, placement_R(p), p[:, :3], cfg) for p in (params1, params2)]
+    gap, pair = arm_arm_clearance(caps[0], caps[1], skip=())
+    hit = np.zeros(P, dtype=bool)
+    for c in caps:
+        for name, (a, b, r) in c.items():
+            hit |= segment_hits_boxes(a, b, prob.bmin, prob.bmax, r)
+        hit |= capsule_below(c, prob.base_z, half_size=cfg["two_psm"]["table_half_size_m"])
+    return gap, pair, hit
 
 
 # ----------------------------------------------------------------------------
 # Pairing
 # ----------------------------------------------------------------------------
-def pair_holes(r1, r2, idx, cfg2):
+def pair_holes(r1, r2, idx, cfg2, home=None):
     """r1 / r2: ArmModel results for psm1 / psm2 (P1 or P2 placements; one of
     them must have P = 1 so they broadcast). Returns per-placement scores and
     per-hole detail arrays (P, H)."""
@@ -167,6 +188,13 @@ def pair_holes(r1, r2, idx, cfg2):
              + cfg2["both_roles_weight"] * both_frac + cfg2["margin_weight"] * mean_margin
              + cfg2["reach_weight"] * np.broadcast_to(reach, hole_frac.shape)
              + cfg2["gap_weight"] * gap_term)
+    if home is not None and cfg2.get("home_clearance_required"):
+        # parked arms must clear each other and the bracket/table: a penalty
+        # larger than any achievable score, growing with the overlap
+        gap_h, _, hit_h = home
+        short = cfg2["arm_clearance_m"] - gap_h
+        penalty = np.where(short > 0, 1.5 + 1.5 * np.clip(short / 0.2, 0, 1), 0.0)
+        score = score - penalty - 3.0 * hit_h
     return score, {"roles": res, "any": any_ok, "both": both_ok, "corner": corner,
                    "hole_frac": hole_frac, "both_frac": both_frac, "corner_frac": corner_frac,
                    "pair_margin": pair_margin, "mean_margin": mean_margin,
@@ -218,7 +246,8 @@ def search(cfg, targets_doc, model, init, log):
     # stage 1: both arms
     def joint_score(X):
         r1, r2 = arm.evaluate(X[:, :6], iters), arm.evaluate(X[:, 6:], iters)
-        return pair_holes(r1, r2, idx, cfg2)[0]
+        home = home_check(model, cfg, arm.prob, X[:, :6], X[:, 6:])
+        return pair_holes(r1, r2, idx, cfg2, home)[0]
 
     x, s = run("joint", ARMS, joint_score, np.r_[poses["psm1"], poses["psm2"]], bounds6 * 2,
                cfg2["joint_popsize"], cfg2["joint_maxiter"], cfg2["seed"])
@@ -232,7 +261,9 @@ def search(cfg, targets_doc, model, init, log):
 
         def one_score(X, moving=moving, rf=rf):
             rm = arm.evaluate(X, iters)
-            return pair_holes(*((rf, rm) if moving == "psm2" else (rm, rf)), idx, cfg2)[0]
+            r1, r2 = (rf, rm) if moving == "psm2" else (rm, rf)
+            home = home_check(model, cfg, arm.prob, r1["params"], r2["params"])
+            return pair_holes(r1, r2, idx, cfg2, home)[0]
 
         poses[moving], s = run(f"refine {rnd + 1}", (moving,), one_score, poses[moving], bounds6,
                                cfg2["popsize"], cfg2["maxiter"], cfg2["seed"] + rnd + 1)
@@ -248,7 +279,9 @@ def evaluate_pair(cfg, targets_doc, model, poses):
     targets, idx, holes = build_targets(targets_doc, cfg2["receive_standoff_m"], 1)
     arm = ArmModel(cfg, targets_doc, model, targets)
     r = {a: arm.evaluate(np.asarray(poses[a], float)[None], iters=100) for a in ARMS}
-    score, info = pair_holes(r["psm1"], r["psm2"], idx, cfg2)
+    home = home_check(model, cfg, arm.prob, r["psm1"]["params"], r["psm2"]["params"])
+    score, info = pair_holes(r["psm1"], r["psm2"], idx, cfg2, home)
+    info["home"] = {"gap_m": float(home[0][0]), "parts": str(home[1][0]), "hits_scene": bool(home[2][0])}
     return float(score[0]), info, r, idx, holes, arm.prob
 
 
@@ -270,6 +303,19 @@ def main():
     ap.add_argument("--joint-maxiter", dest="joint_maxiter", type=int,
                     help="Override two_psm.joint_maxiter")
     ap.add_argument("--maxiter", type=int, help="Override two_psm.maxiter")
+    ap.add_argument("--max-tilt-deg", dest="max_tilt_deg", type=float,
+                    help="Override two_psm.max_tilt_deg")
+    ap.add_argument("--joint-margin", dest="joint_limit_margin_rad", type=float,
+                    help="Override joint_limit_margin_rad (keep rotary joints this far "
+                         "inside their limits)")
+    ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE",
+                    help="Override any setting in config/reachability.yaml or its two_psm "
+                         "section, e.g. --set receive_standoff_m=0.005 (repeatable)")
+    ap.add_argument("--require-home", dest="home_clearance_required", action="store_const",
+                    const=True, help="Set two_psm.home_clearance_required")
+    ap.add_argument("--insertion-headroom", dest="insertion_headroom_m", type=float,
+                    help="Override two_psm.insertion_headroom_m (stay this far below the "
+                         "maximum insertion)")
     ap.add_argument("--evaluate", help="Skip the search; evaluate the two placements in this "
                                        "two-PSM placement.yaml")
     args = ap.parse_args()
@@ -280,9 +326,24 @@ def main():
     model = PSMKinematics.load(args.model)
     out_dir = RESULTS_DIR / "two_psm" / args.name
 
+    # settings: config file < the evaluated placement's own settings < CLI
+    if args.evaluate:
+        prev = yaml.safe_load(Path(args.evaluate).read_text())
+        for k, v in prev.get("settings", {}).items():
+            (cfg if k in cfg else cfg2)[k] = v
+    for k in ("max_tilt_deg", "insertion_headroom_m", "home_clearance_required"):
+        if getattr(args, k) is not None:
+            cfg2[k] = getattr(args, k)
+    if args.joint_limit_margin_rad is not None:
+        cfg["joint_limit_margin_rad"] = args.joint_limit_margin_rad
+    for kv in args.set:
+        k, v = kv.split("=", 1)
+        if k not in cfg and k not in cfg2:
+            sys.exit(f"ERROR: unknown setting {k}")
+        (cfg if k in cfg else cfg2)[k] = yaml.safe_load(v)
+
     if args.evaluate:
         poses = load_pose(args.evaluate)
-        prev = yaml.safe_load(Path(args.evaluate).read_text())
         search_info = dict(prev.get("search", {}), evaluated_from=str(args.evaluate))
         search_info.pop("final_score", None)
         hist_file = Path(args.evaluate).parent / "search_history.json"
@@ -298,7 +359,9 @@ def main():
                 cfg2[k] = getattr(args, k)
         poses, history, search_info = search(cfg, targets_doc, model, init,
                                              log=lambda s: print(s, flush=True))
-        search_info.update({"initial_psm1": str(cfg2["initial_placement"]),
+        search_info.update({"command": "python3 scripts/reachability/two_psm.py "
+                                       + " ".join(sys.argv[1:]),
+                            "initial_psm1": str(cfg2["initial_placement"]),
                             "max_tilt_deg": cfg2["max_tilt_deg"]})
 
     score, info, r, idx, holes, prob = evaluate_pair(cfg, targets_doc, model, poses)

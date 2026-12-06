@@ -17,6 +17,8 @@ A hole is **threadable** if, with either arm inserting, both arms reach their ta
 
 Across the threadable holes the arms never come closer than **14 mm** to each other (median 15 mm).
 
+**Caution - parked arms collide.** With both arms parked at the home pose (every joint 0, tools 40 mm inserted) the arms overlap by 27 mm (column_up vs carriage). The working poses are fine, but the arms can't both start from or return to that pose; they have to be set up already bent away from each other.
+
 ### Where to put the arms
 
 Positions are of each arm's remote centre of motion (RCM, the fixed pivot the tool passes through), in the bracket's frame - the frame the bracket STL is drawn in, with z = 0 on the table.
@@ -92,7 +94,7 @@ Joint values each arm uses across the threadable holes (with the role split that
 - Arm geometry: each PSM link is a capsule sized from the AMBF PSM meshes (`scripts/reachability/arm_geometry.py`), always slightly larger than the link. The parallelogram bars are approximated; the simulator check re-tests the result with the real meshes.
 - Table: a 60 cm square centred on the bracket, at the bracket's base. Arm parts past its edge may hang lower (the robot stands beside the table).
 - Each arm's tool may tilt at most 30° from vertical at zero joint angles (same limit as the single-arm `psm1_tilt30` result).
-- Minimum insertion 40 mm; joints kept 0.05 rad inside their dVRK limits.
+- Insertion between 40 mm and 240 mm (dVRK maximum 240 mm); rotary joints kept 0.05 rad (3°) inside their dVRK limits.
 - The needle and thread are not modelled: the inserting jaw tip sits at the hole on the inner face, the receiving jaw tip on the hole axis just outside the outer face.
 - Both arms work one hole at a time; motion between holes is not checked.
 

@@ -15,7 +15,8 @@ min_insertion_m: 0.04
 # not affected - use min_insertion_m / the ADF's 0.24 m max).
 joint_limit_margin_rad: 0.05
 
-# Collision model: tool shaft radius (RCM -> wrist) and wrist/jaw radius,
+# Collision model: tool shaft radius (RCM -> wrist, also used for the wrist
+# clevis from the wrist-pitch axis to the jaw pivot) and jaw radius,
 # inflated against the plate boxes. The last `tip_clearance_m` of the jaws
 # is excluded so touching the target surface isn't counted as a collision.
 shaft_radius_m: 0.0042
@@ -63,6 +64,15 @@ two_psm:
   # (m) centred on the bracket; arm links must stay above it. Links past the
   # edge may hang lower - the robot stands beside the table.
   table_half_size_m: 0.30
+  # Stay this far below the maximum insertion (0.24 m). 0 = use the full range.
+  insertion_headroom_m: 0.0
+  # Home pose: both arms parked with every joint at 0 and this insertion
+  # (tools straight along the RCM axis, slightly inserted). With
+  # home_clearance_required the parked arms must clear each other (by
+  # arm_clearance_m) and the bracket/table - so the arms can be set up and
+  # started without being tangled. Always reported either way.
+  home_insertion_m: 0.04
+  home_clearance_required: false
   # Minimum surface gap between the two arms' capsules.
   arm_clearance_m: 0.005
   # Objective = hole_fraction (pair-feasible holes)

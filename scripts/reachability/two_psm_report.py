@@ -253,6 +253,12 @@ def fig_clearance(path, info, cfg):
     import matplotlib.pyplot as plt
     need = cfg["two_psm"]["arm_clearance_m"] * 1000
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5), gridspec_kw={"width_ratios": [1.4, 1]})
+    every = np.concatenate([info["roles"][ro]["gap"][0][info["roles"][ro]["ok_ins"][0]
+                                                         & info["roles"][ro]["ok_rec"][0]]
+                            for ro in ROLES]) * 1000
+    hi = max(need, every.max()) + 5 if len(every) else 50
+    lo = min(0, every.min() - 2) if len(every) else 0
+    bins = np.linspace(lo, hi, 40)
     allgap = []
     for role in ROLES:
         d = info["roles"][role]
@@ -261,7 +267,7 @@ def fig_clearance(path, info, cfg):
         allgap.append(g)
         arm = role.split("_")[0]
         if len(g):
-            ax1.hist(g, bins=np.linspace(min(-20, g.min()), max(200, g.max()), 45), alpha=0.55,
+            ax1.hist(g, bins=bins, alpha=0.55,
                      color=ARM_COLOR[arm], label=f"{arm} inserts ({len(g)} holes where both arms reach)")
     ax1.axvline(need, color="#c9302c", ls="--", lw=1.5, label=f"required gap ({need:.0f} mm)")
     ax1.set_xlabel("closest distance between the two arms' surfaces (mm)")
@@ -417,10 +423,15 @@ def write_all(out_dir, name, cfg, poses, info, r, idx, holes, prob, history, sea
             "arm_gap_mm": ({"min": round(float(gaps.min()), 1),
                             "median": round(float(np.median(gaps)), 1)} if len(gaps) else None),
             "mean_pair_joint_margin": round(float(info["mean_margin"][0]), 4),
+            "home_pose": {"arm_gap_mm": round(info["home"]["gap_m"] * 1000, 1),
+                          "closest_parts": info["home"]["parts"],
+                          "arm_hits_bracket_or_table": info["home"]["hits_scene"]},
         },
         "search": search_info,
         "settings": {k: cfg["two_psm"][k] for k in ("receive_standoff_m", "arm_clearance_m",
-                                                   "table_half_size_m", "max_tilt_deg")}
+                                                   "table_half_size_m", "max_tilt_deg",
+                                                   "insertion_headroom_m", "home_insertion_m",
+                                                   "home_clearance_required")}
         | {k: cfg[k] for k in ("approach_cone_deg", "min_insertion_m", "joint_limit_margin_rad")},
     }
     (out_dir / "placement.yaml").write_text(yaml.safe_dump(summary, sort_keys=False))
@@ -501,6 +512,19 @@ def write_readme(out_dir, s, outcomes, holes, cats, history, any_feasible):
         lines += [f"Across the threadable holes the arms never come closer than "
                   f"**{cov['arm_gap_mm']['min']:.0f} mm** to each other "
                   f"(median {cov['arm_gap_mm']['median']:.0f} mm).", ""]
+    hp = cov["home_pose"]
+    if hp["arm_gap_mm"] < s["settings"]["arm_clearance_m"] * 1000 or hp["arm_hits_bracket_or_table"]:
+        lines += [f"**Caution - parked arms collide.** With both arms parked at the home pose "
+                  f"(every joint 0, tools {s['settings'].get('home_insertion_m', 0.04) * 1000:.0f} mm "
+                  f"inserted) the arms "
+                  + (f"overlap by {-hp['arm_gap_mm']:.0f} mm ({hp['closest_parts'].replace('~', ' vs ')})"
+                     if hp["arm_gap_mm"] < 0 else f"are only {hp['arm_gap_mm']:.0f} mm apart")
+                  + (" and an arm hits the bracket or table" if hp["arm_hits_bracket_or_table"] else "")
+                  + ". The working poses are fine, but the arms can't both start from or return "
+                    "to that pose; they have to be set up already bent away from each other.", ""]
+    else:
+        lines += [f"Parked at the home pose (every joint 0) the arms are {hp['arm_gap_mm']:.0f} mm "
+                  "apart and clear of the bracket and table.", ""]
     lines += ["### Where to put the arms", "",
               "Positions are of each arm's remote centre of motion (RCM, the fixed pivot the "
               "tool passes through), in the bracket's frame - the frame the bracket STL is "
@@ -570,14 +594,17 @@ def write_readme(out_dir, s, outcomes, holes, cats, history, any_feasible):
               "robot stands beside the table).",
               f"- Each arm's tool may tilt at most {st['max_tilt_deg']}° from vertical at zero "
               "joint angles (same limit as the single-arm `psm1_tilt30` result).",
-              f"- Minimum insertion {st['min_insertion_m'] * 1000:.0f} mm; joints kept "
-              f"{st['joint_limit_margin_rad']} rad inside their dVRK limits.",
+              f"- Insertion between {st['min_insertion_m'] * 1000:.0f} mm and "
+              f"{240 - st['insertion_headroom_m'] * 1000:.0f} mm (dVRK maximum 240 mm); "
+              f"rotary joints kept {st['joint_limit_margin_rad']} rad "
+              f"({np.degrees(st['joint_limit_margin_rad']):.0f}°) inside their dVRK limits.",
               "- The needle and thread are not modelled: the inserting jaw tip sits at the hole "
               "on the inner face, the receiving jaw tip on the hole axis just outside the outer "
               "face.",
               "- Both arms work one hole at a time; motion between holes is not checked.", ""]
     lines += ["## Reproduce", "", "```bash",
-              "python3 scripts/reachability/two_psm.py --name " + s["name"] + "        # search",
+              s["search"].get("command", "python3 scripts/reachability/two_psm.py --name "
+                              + s["name"]) + "        # search",
               f"python3 scripts/reachability/two_psm.py --name {s['name']} "
               f"--evaluate results/reachability/two_psm/{s['name']}/placement.yaml",
               "```", ""]
