@@ -19,6 +19,8 @@ Across the threadable holes the arms never come closer than **15 mm** to each ot
 
 **Caution - parked arms collide.** With both arms parked at the home pose (every joint 0, tools 40 mm inserted) the arms overlap by 27 mm (column_up vs carriage). The working poses are fine, but the arms can't both start from or return to that pose; they have to be set up already bent away from each other.
 
+The bulky parts of the arms (everything but the tool) pass as low as **36 mm above the table** (psm1 base; the other arm 49 mm). This is what sets how far the arms can be turned off their computed angle: a few degrees about the RCM moves a part 400 mm away by tens of mm.
+
 ### Where to put the arms
 
 Positions are of each arm's remote centre of motion (RCM, the fixed pivot the tool passes through), in the bracket's frame - the frame the bracket STL is drawn in, with z = 0 on the table.
@@ -41,7 +43,7 @@ Joints that work within 10% of their range from a dVRK limit at many holes (litt
 - **psm2 wrist pitch**: at 62% of the holes it works on
 - **psm2 jaw**: at 31% of the holes it works on
 
-Bending the wrist far is expected for the receiving arm: its tool comes down at most 30° from vertical, so the jaws have to turn sideways to point into a vertical plate.
+Bending the wrist far is expected for the receiving arm: its tool comes down tilted only so far (30° about each horizontal axis), so the jaws have to turn sideways to point into a vertical plate.
 
 ## Figures
 
@@ -93,7 +95,7 @@ Joint values each arm uses across the threadable holes (with the role split that
 
 - Arm geometry: each PSM link is a capsule sized from the AMBF PSM meshes (`scripts/reachability/arm_geometry.py`), always slightly larger than the link. The parallelogram bars are approximated; the simulator check re-tests the result with the real meshes.
 - Table: a 60 cm square centred on the bracket, at the bracket's base. Arm parts past its edge may hang lower (the robot stands beside the table).
-- Each arm's tool may tilt at most 30° from vertical at zero joint angles (same limit as the single-arm `psm1_tilt30` result).
+- Each arm's base may be tilted at most 30° about each of the two horizontal axes (same limit as the single-arm `psm1_tilt30` result), so the tool at zero joint angles can lean up to about 41° from vertical in total.
 - Insertion between 40 mm and 240 mm (dVRK maximum 240 mm); rotary joints kept 0.05 rad (3°) inside their dVRK limits.
 - The needle and thread are not modelled: the inserting jaw tip sits at the hole on the inner face, the receiving jaw tip on the hole axis just outside the outer face.
 - Both arms work one hole at a time; motion between holes is not checked.

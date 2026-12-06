@@ -55,6 +55,13 @@ coverage:
     arm_gap_mm: -26.9
     closest_parts: column_up~carriage
     arm_hits_bracket_or_table: false
+  arm_body_above_table_mm:
+    psm1:
+      min: 36.1
+      part: base
+    psm2:
+      min: 48.9
+      part: base
 search:
   evaluations: 12900
   seconds: 2912.0
@@ -71,6 +78,7 @@ settings:
   insertion_headroom_m: 0.0
   home_insertion_m: 0.04
   approach_check_m: 0.02
+  table_clearance_m: 0.0
   home_clearance_required: false
   approach_cone_deg: 20.0
   min_insertion_m: 0.04
