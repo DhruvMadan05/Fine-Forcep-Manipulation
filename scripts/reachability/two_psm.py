@@ -1,0 +1,310 @@
+#!/usr/bin/env python3
+"""Two-PSM reachability on the Task 1 bracket: where to put psm1 and psm2 so
+that they can thread the holes together.
+
+For every hole there are two roles:
+  inserting arm - jaw tip at the hole centre on the INNER face, jaws pointing
+                  out through the hole (the single-arm target)
+  receiving arm - jaw tip just outside the OUTER face, on the hole axis,
+                  pointing back into the hole, ready to catch what comes through
+
+A hole is covered by a placement when, for at least one role assignment
+(psm1 inserts / psm2 receives, or the reverse), both arms reach their target
+(IK within joint limits, approach cone, minimum insertion), neither arm hits
+the bracket or the table, and the two arms stay `arm_clearance_m` apart
+(whole-arm capsule model, arm_geometry.py). The inside corner only needs one
+arm, so it counts when either arm reaches it.
+
+Search (differential evolution over each arm's RCM pose: position, yaw, two
+tilts): first both arms together (12 parameters), starting from the
+single-arm placement (two_psm.initial_placement) for psm1 and its mirror
+image across the corner bisector for psm2; then refine one arm at a time
+with the other held fixed. Every stage starts from the current best, so the
+score never goes down.
+
+Outputs in results/reachability/two_psm/<name>/ (see README.md there):
+  README.md          - plain-language summary with every figure
+  placement.yaml     - both RCM poses (bracket frame) + coverage numbers
+  holes.csv          - per hole: which role assignment works, or why not
+  plate_maps.png, layout.png, clearance.png, failures.png,
+  joint_usage.png, search_progress.png
+
+Usage:
+    python3 scripts/reachability/two_psm.py                    # search
+    python3 scripts/reachability/two_psm.py --rounds 0 --joint-maxiter 10   # quick
+    python3 scripts/reachability/two_psm.py --evaluate results/reachability/two_psm/default/placement.yaml
+"""
+import argparse
+import csv
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import yaml
+from scipy.optimize import differential_evolution
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from arm_geometry import NEAR_FIELD, arm_arm_clearance, arm_capsules, capsule_below  # noqa: E402
+from place_psm import (DEFAULT_CFG, DEFAULT_MODEL, DEFAULT_TARGETS, PARAM_NAMES,  # noqa: E402
+                       RESULTS_DIR, PlacementProblem, placement_R, segment_hits_boxes)
+from psm_kinematics import JOINT_LABELS, PSMKinematics  # noqa: E402
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+ARMS = ("psm1", "psm2")
+ROLES = ("psm1_inserts", "psm2_inserts")
+
+
+# ----------------------------------------------------------------------------
+# Targets
+# ----------------------------------------------------------------------------
+def build_targets(targets_doc, standoff, hole_subsample=1):
+    """Corner + inserting (inner face) + receiving (outer face) targets.
+    Returns (targets list for PlacementProblem, index dict, hole meta)."""
+    tg = targets_doc["targets"]
+    boxes = {b["name"]: b for b in targets_doc["collision_boxes"]}
+    corner = [t for t in tg if t["type"] == "corner"]
+    holes = [t for t in tg if t["type"] == "hole"][::hole_subsample]
+    ins, rec = [], []
+    for h in holes:
+        a = np.asarray(h["approach"], float)
+        box = boxes[h["plate"]]
+        ax = int(np.argmax(np.abs(a)))
+        thickness = box["max"][ax] - box["min"][ax]
+        ins.append(dict(h, id=h["id"] + "_in"))
+        rec.append({"id": h["id"] + "_out", "type": "hole", "plate": h["plate"],
+                    "position": (np.asarray(h["position"]) + (thickness + standoff) * a).tolist(),
+                    "approach": (-a).tolist()})
+    targets = corner + ins + rec
+    nc, nh = len(corner), len(holes)
+    idx = {"corner": np.arange(nc), "in": nc + np.arange(nh), "out": nc + nh + np.arange(nh)}
+    return targets, idx, holes
+
+
+# ----------------------------------------------------------------------------
+# One arm: every target, every candidate placement
+# ----------------------------------------------------------------------------
+class ArmModel:
+    def __init__(self, cfg, targets_doc, model, targets):
+        doc = dict(targets_doc, targets=targets)
+        self.prob = PlacementProblem(cfg, doc, model, hole_subsample=1)
+        self.cfg, self.model = cfg, model
+        assert [t["id"] for t in self.prob.targets] == [t["id"] for t in targets]
+
+    def evaluate(self, params, iters):
+        """params (P, 6) -> dict of (P, N[, ...]) arrays incl. capsules."""
+        params = np.atleast_2d(params)
+        P, N = len(params), len(self.prob.targets)
+        _, info = self.prob.evaluate(params, iters=iters, seeds=[0.0, np.pi / 2], detail=True)
+        q = info["q"].reshape(P * N, 6)
+        R = np.repeat(placement_R(params), N, axis=0)
+        t = np.repeat(params[:, :3], N, axis=0)
+        caps = arm_capsules(self.model, q, R, t, self.cfg)
+        # the bulky links (not checked by place_psm) vs bracket and table
+        far_hit = np.zeros(P * N, dtype=bool)
+        for name, (a, b, r) in caps.items():
+            if name not in NEAR_FIELD:
+                far_hit |= segment_hits_boxes(a, b, self.prob.bmin, self.prob.bmax, r)
+        far_hit |= capsule_below(caps, self.prob.base_z,
+                                 names=[n for n in caps if n not in NEAR_FIELD],
+                                 half_size=self.cfg["two_psm"]["table_half_size_m"])
+        a, b, r = caps["cannula"]
+        far_hit |= segment_hits_boxes(a, b, self.prob.bmin, self.prob.bmax, r)
+        far_hit = far_hit.reshape(P, N)
+        ok, reason = info["ok"].copy(), info["reason"].copy()
+        reason[ok & far_hit] = "arm_body_collision"
+        ok &= ~far_hit
+        caps = {k: (a.reshape(P, N, 3), b.reshape(P, N, 3), r) for k, (a, b, r) in caps.items()}
+        return {"ok": ok, "reason": reason, "q": info["q"], "margin": info["margin"],
+                "caps": caps, "rcm": params[:, :3]}
+
+
+# ----------------------------------------------------------------------------
+# Pairing
+# ----------------------------------------------------------------------------
+def pair_holes(r1, r2, idx, cfg2):
+    """r1 / r2: ArmModel results for psm1 / psm2 (P1 or P2 placements; one of
+    them must have P = 1 so they broadcast). Returns per-placement scores and
+    per-hole detail arrays (P, H)."""
+    P = max(len(r1["ok"]), len(r2["ok"]))
+    H = len(idx["in"])
+    res = {}
+    for role, (ins, rec) in zip(ROLES, ((r1, r2), (r2, r1))):
+        ok_i = ins["ok"][:, idx["in"]]
+        ok_r = rec["ok"][:, idx["out"]]
+        both = np.broadcast_to(ok_i & ok_r, (P, H))
+        ci = {k: (a[:, idx["in"]], b[:, idx["in"]], r) for k, (a, b, r) in ins["caps"].items()}
+        cr = {k: (a[:, idx["out"]], b[:, idx["out"]], r) for k, (a, b, r) in rec["caps"].items()}
+        ci = {k: (np.broadcast_to(a, (P, H, 3)), np.broadcast_to(b, (P, H, 3)), r)
+              for k, (a, b, r) in ci.items()}
+        cr = {k: (np.broadcast_to(a, (P, H, 3)), np.broadcast_to(b, (P, H, 3)), r)
+              for k, (a, b, r) in cr.items()}
+        gap, pair = arm_arm_clearance(ci, cr)
+        feasible = both & (gap >= cfg2["arm_clearance_m"])
+        margin = np.minimum(np.broadcast_to(ins["margin"][:, idx["in"]], (P, H)),
+                            np.broadcast_to(rec["margin"][:, idx["out"]], (P, H)))
+        res[role] = {"ok_ins": np.broadcast_to(ok_i, (P, H)), "ok_rec": np.broadcast_to(ok_r, (P, H)),
+                     "gap": gap, "closest": pair, "feasible": feasible, "margin": margin}
+    f1, f2 = res[ROLES[0]]["feasible"], res[ROLES[1]]["feasible"]
+    any_ok, both_ok = f1 | f2, f1 & f2
+    m1 = np.where(f1, res[ROLES[0]]["margin"], -1.0)
+    m2 = np.where(f2, res[ROLES[1]]["margin"], -1.0)
+    pair_margin = np.maximum(m1, m2)
+    corner = np.broadcast_to(r1["ok"][:, idx["corner"]] | r2["ok"][:, idx["corner"]],
+                             (P, len(idx["corner"])))
+    hole_frac, both_frac, corner_frac = any_ok.mean(1), both_ok.mean(1), corner.mean(1)
+    mean_margin = np.where(any_ok.any(1), (pair_margin * any_ok).sum(1) / np.maximum(any_ok.sum(1), 1), 0)
+    # shaping: how many of their own targets each arm reaches, ignoring the
+    # other arm - gives the search a slope to climb before any pair works
+    reach = 0.5 * (r1["ok"].mean(1) + r2["ok"].mean(1))
+    # room between the arms at the role split used, saturating at gap_saturation_m
+    g1 = np.where(f1, res[ROLES[0]]["gap"], -np.inf)
+    g2 = np.where(f2, res[ROLES[1]]["gap"], -np.inf)
+    gap_used = np.where(m1 >= m2, g1, g2)
+    sat = cfg2["gap_saturation_m"]
+    gap_term = np.where(any_ok, np.minimum(gap_used, sat) / sat, 0).mean(1)
+    score = (hole_frac + cfg2["corner_weight"] * corner_frac
+             + cfg2["both_roles_weight"] * both_frac + cfg2["margin_weight"] * mean_margin
+             + cfg2["reach_weight"] * np.broadcast_to(reach, hole_frac.shape)
+             + cfg2["gap_weight"] * gap_term)
+    return score, {"roles": res, "any": any_ok, "both": both_ok, "corner": corner,
+                   "hole_frac": hole_frac, "both_frac": both_frac, "corner_frac": corner_frac,
+                   "pair_margin": pair_margin, "mean_margin": mean_margin,
+                   "chosen": np.where(f1 & (~f2 | (m1 >= m2)), 0, np.where(f2, 1, -1))}
+
+
+# ----------------------------------------------------------------------------
+# Search
+# ----------------------------------------------------------------------------
+def search(cfg, targets_doc, model, init, log):
+    """Stage 1: both arms together (12 parameters). Stage 2: alternate -
+    one arm moves, the other is fixed - for two_psm.rounds rounds."""
+    cfg2 = cfg["two_psm"]
+    sc = cfg["search"]
+    tilt = cfg2["max_tilt_deg"]
+    bounds6 = list(zip(sc["position_min"], sc["position_max"])) + \
+        [tuple(sc["yaw_deg"]), (-tilt, tilt), (-tilt, tilt)]
+    lo6, hi6 = np.array([b[0] for b in bounds6]), np.array([b[1] for b in bounds6])
+    targets, idx, _ = build_targets(targets_doc, cfg2["receive_standoff_m"], cfg2["hole_subsample"])
+    arm = ArmModel(cfg, targets_doc, model, targets)
+    iters = 30
+    poses = {a: np.clip(np.asarray(init[a], float), lo6, hi6) for a in ARMS}
+    history = []
+    t0 = time.time()
+    n_eval = 0
+
+    def run(stage, moving, score_of, x0, bounds, popsize, maxiter, seed):
+        nonlocal n_eval
+        start = float(score_of(x0[None])[0])
+        log(f"{stage}: moving {' + '.join(moving)} (start score {start:.4f})")
+        best = [start]
+
+        def objective(X):
+            nonlocal n_eval
+            n_eval += X.shape[1]
+            return -score_of(X.T)
+
+        def progress(xk, convergence=0.0):
+            best[0] = max(best[0], float(score_of(xk[None])[0]))
+            history.append({"stage": stage, "evals": n_eval,
+                            "seconds": round(time.time() - t0, 1), "score": round(best[0], 5)})
+            log(f"  [{time.time() - t0:6.0f}s, {n_eval} evals] best {best[0]:.4f}")
+
+        res = differential_evolution(objective, bounds, popsize=popsize, maxiter=maxiter,
+                                     seed=seed, vectorized=True, updating="deferred",
+                                     polish=False, tol=1e-6, x0=x0, callback=progress)
+        return (res.x, -res.fun) if -res.fun >= start else (x0, start)
+
+    # stage 1: both arms
+    def joint_score(X):
+        r1, r2 = arm.evaluate(X[:, :6], iters), arm.evaluate(X[:, 6:], iters)
+        return pair_holes(r1, r2, idx, cfg2)[0]
+
+    x, s = run("joint", ARMS, joint_score, np.r_[poses["psm1"], poses["psm2"]], bounds6 * 2,
+               cfg2["joint_popsize"], cfg2["joint_maxiter"], cfg2["seed"])
+    poses = {"psm1": x[:6], "psm2": x[6:]}
+
+    # stage 2: alternate
+    for rnd in range(cfg2["rounds"]):
+        moving = "psm2" if rnd % 2 == 0 else "psm1"
+        fixed = "psm1" if moving == "psm2" else "psm2"
+        rf = arm.evaluate(poses[fixed][None], iters)
+
+        def one_score(X, moving=moving, rf=rf):
+            rm = arm.evaluate(X, iters)
+            return pair_holes(*((rf, rm) if moving == "psm2" else (rm, rf)), idx, cfg2)[0]
+
+        poses[moving], s = run(f"refine {rnd + 1}", (moving,), one_score, poses[moving], bounds6,
+                               cfg2["popsize"], cfg2["maxiter"], cfg2["seed"] + rnd + 1)
+    return poses, history, {"evaluations": n_eval, "seconds": round(time.time() - t0, 1),
+                            "search_score": round(float(s), 5)}
+
+
+# ----------------------------------------------------------------------------
+# Full evaluation of one pair of placements
+# ----------------------------------------------------------------------------
+def evaluate_pair(cfg, targets_doc, model, poses):
+    cfg2 = cfg["two_psm"]
+    targets, idx, holes = build_targets(targets_doc, cfg2["receive_standoff_m"], 1)
+    arm = ArmModel(cfg, targets_doc, model, targets)
+    r = {a: arm.evaluate(np.asarray(poses[a], float)[None], iters=100) for a in ARMS}
+    score, info = pair_holes(r["psm1"], r["psm2"], idx, cfg2)
+    return float(score[0]), info, r, idx, holes, arm.prob
+
+
+def load_pose(path):
+    doc = yaml.safe_load(Path(path).read_text())
+    if "arms" in doc:
+        return {a: [doc["arms"][a]["bracket_frame"][k] for k in PARAM_NAMES] for a in ARMS}
+    return [doc["bracket_frame"][k] for k in PARAM_NAMES]
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--name", default="default", help="Results folder name")
+    ap.add_argument("--config", default=str(DEFAULT_CFG))
+    ap.add_argument("--targets", default=str(DEFAULT_TARGETS))
+    ap.add_argument("--model", default=str(DEFAULT_MODEL))
+    ap.add_argument("--rounds", type=int, help="Override two_psm.rounds")
+    ap.add_argument("--joint-maxiter", dest="joint_maxiter", type=int,
+                    help="Override two_psm.joint_maxiter")
+    ap.add_argument("--maxiter", type=int, help="Override two_psm.maxiter")
+    ap.add_argument("--evaluate", help="Skip the search; evaluate the two placements in this "
+                                       "two-PSM placement.yaml")
+    args = ap.parse_args()
+
+    cfg = yaml.safe_load(Path(args.config).read_text())
+    cfg2 = cfg["two_psm"]
+    targets_doc = yaml.safe_load(Path(args.targets).read_text())
+    model = PSMKinematics.load(args.model)
+    out_dir = RESULTS_DIR / "two_psm" / args.name
+
+    if args.evaluate:
+        poses = load_pose(args.evaluate)
+        history, search_info = [], {"evaluated_from": str(args.evaluate)}
+    else:
+        p1 = load_pose(REPO_ROOT / cfg2["initial_placement"])
+        # psm2 starts mirrored across the bracket's diagonal plane (x <-> y),
+        # i.e. on the other side of the corner bisector; the search moves it.
+        mirror = [p1[1], p1[0], p1[2], -90.0 - p1[3], p1[5], p1[4]]
+        init = {"psm1": p1, "psm2": mirror}
+        for k in ("rounds", "joint_maxiter", "maxiter"):
+            if getattr(args, k) is not None:
+                cfg2[k] = getattr(args, k)
+        poses, history, search_info = search(cfg, targets_doc, model, init,
+                                             log=lambda s: print(s, flush=True))
+        search_info.update({"initial_psm1": str(cfg2["initial_placement"]),
+                            "max_tilt_deg": cfg2["max_tilt_deg"]})
+
+    score, info, r, idx, holes, prob = evaluate_pair(cfg, targets_doc, model, poses)
+    search_info["final_score"] = round(score, 5)
+    from two_psm_report import write_all  # noqa: E402  (matplotlib only when writing)
+    summary = write_all(out_dir, args.name, cfg, poses, info, r, idx, holes, prob,
+                        history, search_info)
+    print(yaml.safe_dump({k: summary[k] for k in ("arms", "coverage")}, sort_keys=False))
+    print(f"Wrote {out_dir.relative_to(REPO_ROOT)}/ (start with README.md)")
+
+
+if __name__ == "__main__":
+    main()
