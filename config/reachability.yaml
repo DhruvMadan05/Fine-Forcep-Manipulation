@@ -99,6 +99,7 @@ two_psm:
   # `initial_placement` for psm1 and its mirror image for psm2; stage 2
   # refines one arm at a time with the other fixed, `rounds` times.
   initial_placement: results/reachability/psm1_tilt30/placement.yaml
+  # limit on tilt_y and tilt_x separately, so the tool can lean ~41 deg in total
   max_tilt_deg: 30
   hole_subsample: 3
   joint_popsize: 10

@@ -29,7 +29,7 @@ DESCRIPTION = {
     "home": "+ parked arms must clear each other",
     "conservative": "+ parked arms clear, joints 9° inside limits, 30 mm insertion "
                     "headroom, receiving jaw 5 mm off the plate",
-    "tilt45": "+ parked arms clear, tools may tilt up to 45°",
+    "tilt45": "+ parked arms clear, base tilt up to 45° per axis (30° elsewhere)",
 }
 
 

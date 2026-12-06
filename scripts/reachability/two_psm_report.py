@@ -38,6 +38,12 @@ JOINT_UNITS = {"insertion": ("mm", 1000.0)}
 # ----------------------------------------------------------------------------
 # Derived numbers
 # ----------------------------------------------------------------------------
+def _combined_tilt(per_axis_deg):
+    """Tilt from vertical when both horizontal tilts are at their limit."""
+    t = np.radians(per_axis_deg)
+    return float(np.degrees(np.arccos(np.cos(t) * np.cos(t))))
+
+
 def hole_categories(info):
     f1 = info["roles"][ROLES[0]]["feasible"][0]
     f2 = info["roles"][ROLES[1]]["feasible"][0]
@@ -563,7 +569,8 @@ def write_readme(out_dir, s, outcomes, holes, cats, history, any_feasible):
                 lines.append(f"- **{arm} {jn.replace('_', ' ')}**: at {share * 100:.0f}% of the "
                              f"holes it works on")
         lines += ["", "Bending the wrist far is expected for the receiving arm: its tool comes "
-                  f"down at most {s['settings']['max_tilt_deg']}° from vertical, so the jaws "
+                  f"down tilted only so far ({s['settings']['max_tilt_deg']}° about each horizontal "
+                  "axis), so the jaws "
                   "have to turn sideways to point into a vertical plate.", ""]
     lines += ["## Figures", ""]
     lines += ["### Which holes work", "", "![plate maps](plate_maps.png)", "",
@@ -607,8 +614,10 @@ def write_readme(out_dir, s, outcomes, holes, cats, history, any_feasible):
               f"- Table: a {2 * st['table_half_size_m'] * 100:.0f} cm square centred on the "
               "bracket, at the bracket's base. Arm parts past its edge may hang lower (the "
               "robot stands beside the table).",
-              f"- Each arm's tool may tilt at most {st['max_tilt_deg']}° from vertical at zero "
-              "joint angles (same limit as the single-arm `psm1_tilt30` result).",
+              f"- Each arm's base may be tilted at most {st['max_tilt_deg']}° about each of the two "
+              "horizontal axes (same limit as the single-arm `psm1_tilt30` result), so the tool "
+              f"at zero joint angles can lean up to about {_combined_tilt(st['max_tilt_deg']):.0f}° "
+              "from vertical in total.",
               f"- Insertion between {st['min_insertion_m'] * 1000:.0f} mm and "
               f"{240 - st['insertion_headroom_m'] * 1000:.0f} mm (dVRK maximum 240 mm); "
               f"rotary joints kept {st['joint_limit_margin_rad']} rad "
