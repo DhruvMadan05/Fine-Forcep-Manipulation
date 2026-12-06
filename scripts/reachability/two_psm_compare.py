@@ -205,7 +205,10 @@ def main():
     lines += ["", "## Reproduce", "", "```bash"]
     for r in runs:
         cmd = r["pl"].get("search", {}).get("command")
-        if cmd:
+        if cmd and f"--name {r['name']}" not in cmd:
+            lines.append(f"# {r['name']}: found by an older version of the search "
+                         "(different rules), not reproducible as is")
+        elif cmd:
             lines.append(cmd)
     lines += ["python3 scripts/reachability/two_psm_sensitivity.py --name <placement>",
               "source scripts/env.sh && python3 scripts/reachability/validate_two_psm_sim.py "

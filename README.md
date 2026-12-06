@@ -105,7 +105,9 @@ the outer face. `two_psm.py` searches both RCM poses so that as many holes
 as possible can be threaded this way (either arm may insert): both arms
 reach their targets and a point 20 mm back along the hole axis (so each can
 come in straight along the axis), clear of the bracket, the table and each
-other. Optionally the parked arms must clear each other too.
+other. Optionally the parked arms must clear each other too, and the arm
+bodies must keep a margin above the table (which is what makes a placement
+tolerate a few degrees of mounting error).
 
 **Start at `results/reachability/two_psm/README.md`**: it compares every
 placement searched so far and says which one to use.
@@ -126,12 +128,14 @@ placement searched so far and says which one to use.
 - `two_psm_compare.py` — regenerates the comparison page.
 
 ```bash
-python3 scripts/reachability/two_psm.py --name home --require-home
-python3 scripts/reachability/two_psm_sensitivity.py --name home
+# the recommended placement (~2 h)
+python3 scripts/reachability/two_psm.py --name table_clear --require-home --joint-margin 0.15 \
+    --insertion-headroom 0.03 --set receive_standoff_m=0.005 --set table_clearance_m=0.05
+python3 scripts/reachability/two_psm_sensitivity.py --name table_clear
 source scripts/env.sh
-python3 scripts/reachability/validate_two_psm_sim.py --name home --every 3
+python3 scripts/reachability/validate_two_psm_sim.py --name table_clear --every 3
 python3 scripts/reachability/two_psm_compare.py
-python3 scripts/reachability/validate_two_psm_sim.py --name home --scene-only --gui   # look at it
+python3 scripts/reachability/validate_two_psm_sim.py --name table_clear --scene-only --gui   # look at it
 ```
 
 ## Running the smoke test
