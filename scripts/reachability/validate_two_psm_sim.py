@@ -529,7 +529,7 @@ def _split_long(tri, max_edge):
         c = t[np.arange(len(t)), (k + 2) % 3]
         m = 0.5 * (a + b)
         tri = np.concatenate([np.stack([a, m, c], 1), np.stack([m, b, c], 1)])
-    return np.concatenate(out)
+    return np.concatenate(out) if out else tri.reshape(0, 3, 3)
 
 
 def render_arms(path, row, meshes, title):
