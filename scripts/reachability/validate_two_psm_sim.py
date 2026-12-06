@@ -334,16 +334,23 @@ def run_sim(paths, plan, poses, settle, gui, log):
         # dVRK DH model's, so at equal joints its jaw tip stops short. Measure
         # that offset with the tool straight and add it to every insertion.
         model = PSMKinematics.load()
+        # Wait until the arms have actually got there (a fixed wait read a
+        # still-moving arm under CPU load and came out ~1 mm off), then
+        # compare against the model at the *measured* joints, several times.
         q0 = np.array([0.0, 0.0, 0.10, 0.0, 0.0, 0.0])
-        command({a: q0 for a in ARMS}, 3.0)
-        offsets = []
-        for a in ARMS:
-            T = rcm_world_T(poses[a])
-            rcm, wp, _ = model.shaft_points(q0)
-            u = T[:3, :3] @ ((wp - rcm) / np.linalg.norm(wp - rcm))
-            w_model = T[:3, :3] @ wp + T[:3, 3]
-            w_sim = np.asarray(_pose(handles[a]["tool pitch link"])[:3])
-            offsets.append(float((w_model - w_sim) @ u))
+        command_until({a: q0 for a in ARMS}, 30.0, tol=0.002)
+        reads = {a: [] for a in ARMS}
+        for _ in range(10):
+            command({a: q0 for a in ARMS}, 0.2)
+            for a in ARMS:
+                T = rcm_world_T(poses[a])
+                qm = np.array([base[a].get_joint_pos(n) for n in JOINTS], float)
+                rcm, wp, _ = model.shaft_points(qm)
+                u = T[:3, :3] @ ((wp - rcm) / np.linalg.norm(wp - rcm))
+                w_model = T[:3, :3] @ wp + T[:3, 3]
+                w_sim = np.asarray(_pose(handles[a]["tool pitch link"])[:3])
+                reads[a].append(float((w_model - w_sim) @ u))
+        offsets = [float(np.median(reads[a])) for a in ARMS]
         offset = float(np.mean(offsets))
         log(f"AMBF wrist is {offset * 1000:.2f} mm behind the DH model's "
             f"(psm1 {offsets[0] * 1000:.2f}, psm2 {offsets[1] * 1000:.2f}); "
