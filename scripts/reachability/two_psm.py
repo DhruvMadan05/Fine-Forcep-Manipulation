@@ -35,6 +35,7 @@ Usage:
     python3 scripts/reachability/two_psm.py --evaluate results/reachability/two_psm/default/placement.yaml
 """
 import argparse
+import json
 import sys
 import time
 from pathlib import Path
@@ -281,7 +282,11 @@ def main():
 
     if args.evaluate:
         poses = load_pose(args.evaluate)
-        history, search_info = [], {"evaluated_from": str(args.evaluate)}
+        prev = yaml.safe_load(Path(args.evaluate).read_text())
+        search_info = dict(prev.get("search", {}), evaluated_from=str(args.evaluate))
+        search_info.pop("final_score", None)
+        hist_file = Path(args.evaluate).parent / "search_history.json"
+        history = json.loads(hist_file.read_text()) if hist_file.exists() else []
     else:
         p1 = load_pose(REPO_ROOT / cfg2["initial_placement"])
         # psm2 starts mirrored across the bracket's diagonal plane (x <-> y),

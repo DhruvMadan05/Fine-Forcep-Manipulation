@@ -3,6 +3,7 @@
 Kept separate from two_psm.py so the search itself doesn't need matplotlib.
 """
 import csv
+import json
 from pathlib import Path
 
 import numpy as np
@@ -59,6 +60,26 @@ def role_outcome(info, r, idx, role):
         else:
             out.append("works")
     return np.array(out)
+
+
+def near_limits(model, r, idx, info, frac=0.10):
+    """Per arm and joint: share of threadable holes where the joint is
+    within `frac` of its range from a dVRK limit (only those above 10%)."""
+    chosen = info["chosen"][0]
+    feas = np.flatnonzero(chosen >= 0)
+    out = {}
+    for arm in ARMS:
+        q = np.array([r[arm]["q"][0][idx["in"][h] if (chosen[h] == 0) == (arm == "psm1")
+                                     else idx["out"][h]] for h in feas])
+        if not len(q):
+            continue
+        lo, hi = model.limits[:, 0], model.limits[:, 1]
+        near = (q - lo < frac * (hi - lo)) | (hi - q < frac * (hi - lo))
+        for j, jn in enumerate(JOINT_LABELS):
+            share = float(near[:, j].mean())
+            if share > 0.10:
+                out.setdefault(arm, {})[jn] = round(share, 3)
+    return out
 
 
 def pose_description(params):
@@ -440,7 +461,10 @@ def write_all(out_dir, name, cfg, poses, info, r, idx, holes, prob, history, sea
     fig_clearance(out_dir / "clearance.png", info, cfg)
     fig_failures(out_dir / "failures.png", outcomes)
     if history:
+        (out_dir / "search_history.json").write_text(json.dumps(history, indent=0))
         fig_search(out_dir / "search_progress.png", history)
+    summary["near_limits"] = near_limits(model, r, idx, info)
+    (out_dir / "placement.yaml").write_text(yaml.safe_dump(summary, sort_keys=False))
     write_readme(out_dir, summary, outcomes, holes, cats, history, len(feas) > 0)
     return summary
 
@@ -491,6 +515,17 @@ def write_readme(out_dir, s, outcomes, holes, cats, history, any_feasible):
                      f"{p['arm_body_heading_deg']:.0f}° (0° = +x, 90° = +y) | "
                      f"{bf['yaw_deg']:.1f} / {bf['tilt_y_deg']:.1f} / {bf['tilt_x_deg']:.1f} |")
     lines += ["", "Exact values: [`placement.yaml`](placement.yaml).", ""]
+    if s.get("near_limits"):
+        lines += ["### Worth knowing", "",
+                  "Joints that work within 10% of their range from a dVRK limit at many holes "
+                  "(little room for error there; see the joint usage figure):", ""]
+        for arm, d in s["near_limits"].items():
+            for jn, share in d.items():
+                lines.append(f"- **{arm} {jn.replace('_', ' ')}**: at {share * 100:.0f}% of the "
+                             f"holes it works on")
+        lines += ["", "Bending the wrist far is expected for the receiving arm: its tool comes "
+                  f"down at most {s['settings']['max_tilt_deg']}° from vertical, so the jaws "
+                  "have to turn sideways to point into a vertical plate.", ""]
     lines += ["## Figures", ""]
     lines += ["### Which holes work", "", "![plate maps](plate_maps.png)", "",
               "Each plate is drawn as seen from inside the L. Green holes can be threaded with "
