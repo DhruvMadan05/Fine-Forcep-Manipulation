@@ -3,3 +3,5 @@ adf/generated/
 __pycache__/
 *.pyc
 .vscode/
+.venv/
+.venv/

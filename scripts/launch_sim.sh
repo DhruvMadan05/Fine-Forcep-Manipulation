@@ -13,6 +13,10 @@ ARM_ADF_PATHS="$(python3 "$SCRIPT_DIR/generate_adfs.py")"
 # so this works from any clone location.
 SCENE_ADFS=(
     "$REPO_ROOT/adf/task1/needle_bracket.yaml"
+    "$REPO_ROOT/adf/task1/eye_hook.yaml"
+    "$REPO_ROOT/adf/task1/eye_hook2.yaml"
+    "$REPO_ROOT/adf/task1/eye_hook3.yaml"
+    "$REPO_ROOT/adf/task1/thread.yaml"
 )
 for adf in "${SCENE_ADFS[@]}"; do
     if [ ! -f "$adf" ]; then
