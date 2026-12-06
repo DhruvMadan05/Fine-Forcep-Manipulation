@@ -10,6 +10,8 @@ For every hole there are two roles:
 
 A hole is covered by a placement when, for at least one role assignment
 (psm1 inserts / psm2 receives, or the reverse), both arms reach their target
+and a point `approach_check_m` back from it along the hole axis (so each
+can come in straight along the axis)
 (IK within joint limits, approach cone, minimum insertion), neither arm hits
 the bracket or the table, and the two arms stay `arm_clearance_m` apart
 (whole-arm capsule model, arm_geometry.py). The inside corner only needs one
@@ -58,8 +60,11 @@ ROLES = ("psm1_inserts", "psm2_inserts")
 # ----------------------------------------------------------------------------
 # Targets
 # ----------------------------------------------------------------------------
-def build_targets(targets_doc, standoff, hole_subsample=1):
-    """Corner + inserting (inner face) + receiving (outer face) targets.
+def build_targets(targets_doc, standoff, hole_subsample=1, approach=0.0):
+    """Corner + inserting (inner face) + receiving (outer face) targets, and,
+    with approach > 0, for each of those a pre-approach target `approach`
+    back from it along the jaw's travel direction (the hole axis): the arm
+    must reach both to come in straight along the axis.
     Returns (targets list for PlacementProblem, index dict, hole meta)."""
     tg = targets_doc["targets"]
     boxes = {b["name"]: b for b in targets_doc["collision_boxes"]}
@@ -78,6 +83,13 @@ def build_targets(targets_doc, standoff, hole_subsample=1):
     targets = corner + ins + rec
     nc, nh = len(corner), len(holes)
     idx = {"corner": np.arange(nc), "in": nc + np.arange(nh), "out": nc + nh + np.arange(nh)}
+    if approach > 0:
+        pre = [dict(t, id=t["id"] + "_pre",
+                    position=(np.asarray(t["position"]) - approach * np.asarray(t["approach"])).tolist())
+               for t in ins + rec]
+        targets += pre
+        idx["in_pre"] = nc + 2 * nh + np.arange(nh)
+        idx["out_pre"] = nc + 3 * nh + np.arange(nh)
     return targets, idx, holes
 
 
@@ -153,6 +165,9 @@ def pair_holes(r1, r2, idx, cfg2, home=None):
     for role, (ins, rec) in zip(ROLES, ((r1, r2), (r2, r1))):
         ok_i = ins["ok"][:, idx["in"]]
         ok_r = rec["ok"][:, idx["out"]]
+        if "in_pre" in idx:          # must also reach the pre-approach point
+            ok_i = ok_i & ins["ok"][:, idx["in_pre"]]
+            ok_r = ok_r & rec["ok"][:, idx["out_pre"]]
         both = np.broadcast_to(ok_i & ok_r, (P, H))
         ci = {k: (a[:, idx["in"]], b[:, idx["in"]], r) for k, (a, b, r) in ins["caps"].items()}
         cr = {k: (a[:, idx["out"]], b[:, idx["out"]], r) for k, (a, b, r) in rec["caps"].items()}
@@ -213,7 +228,8 @@ def search(cfg, targets_doc, model, init, log):
     bounds6 = list(zip(sc["position_min"], sc["position_max"])) + \
         [tuple(sc["yaw_deg"]), (-tilt, tilt), (-tilt, tilt)]
     lo6, hi6 = np.array([b[0] for b in bounds6]), np.array([b[1] for b in bounds6])
-    targets, idx, _ = build_targets(targets_doc, cfg2["receive_standoff_m"], cfg2["hole_subsample"])
+    targets, idx, _ = build_targets(targets_doc, cfg2["receive_standoff_m"], cfg2["hole_subsample"],
+                                    cfg2["approach_check_m"])
     arm = ArmModel(cfg, targets_doc, model, targets)
     iters = 30
     poses = {a: np.clip(np.asarray(init[a], float), lo6, hi6) for a in ARMS}
@@ -276,7 +292,8 @@ def search(cfg, targets_doc, model, init, log):
 # ----------------------------------------------------------------------------
 def evaluate_pair(cfg, targets_doc, model, poses):
     cfg2 = cfg["two_psm"]
-    targets, idx, holes = build_targets(targets_doc, cfg2["receive_standoff_m"], 1)
+    targets, idx, holes = build_targets(targets_doc, cfg2["receive_standoff_m"], 1,
+                                        cfg2["approach_check_m"])
     arm = ArmModel(cfg, targets_doc, model, targets)
     r = {a: arm.evaluate(np.asarray(poses[a], float)[None], iters=100) for a in ARMS}
     home = home_check(model, cfg, arm.prob, r["psm1"]["params"], r["psm2"]["params"])

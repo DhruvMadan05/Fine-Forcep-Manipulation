@@ -64,6 +64,10 @@ two_psm:
   # (m) centred on the bracket; arm links must stay above it. Links past the
   # edge may hang lower - the robot stands beside the table.
   table_half_size_m: 0.30
+  # Each arm must also reach a point this far back from its target along
+  # the hole axis (same approach cone, clear of the bracket), so it can come
+  # in straight along the axis rather than sliding along the plate. 0 = off.
+  approach_check_m: 0.02
   # Stay this far below the maximum insertion (0.24 m). 0 = use the full range.
   insertion_headroom_m: 0.0
   # Home pose: both arms parked with every joint at 0 and this insertion

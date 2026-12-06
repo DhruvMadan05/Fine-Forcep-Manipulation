@@ -49,12 +49,23 @@ def role_outcome(info, r, idx, role):
     d = info["roles"][role]
     ins, rec = ("psm1", "psm2") if role == ROLES[0] else ("psm2", "psm1")
     ri, rr = r[ins]["reason"][0][idx["in"]], r[rec]["reason"][0][idx["out"]]
+    pre = "in_pre" in idx
+    if pre:
+        rip, rrp = r[ins]["reason"][0][idx["in_pre"]], r[rec]["reason"][0][idx["out_pre"]]
     out = []
     for h in range(len(idx["in"])):
         if not d["ok_ins"][0, h]:
-            out.append(f"{ins} (inserting): {REASON_TEXT.get(ri[h], ri[h])}")
+            if ri[h] != "ok" or not pre:
+                out.append(f"{ins} (inserting): {REASON_TEXT.get(ri[h], ri[h])}")
+            else:
+                out.append(f"{ins} (inserting): can't come in along the hole axis "
+                           f"({REASON_TEXT.get(rip[h], rip[h])} at the approach point)")
         elif not d["ok_rec"][0, h]:
-            out.append(f"{rec} (receiving): {REASON_TEXT.get(rr[h], rr[h])}")
+            if rr[h] != "ok" or not pre:
+                out.append(f"{rec} (receiving): {REASON_TEXT.get(rr[h], rr[h])}")
+            else:
+                out.append(f"{rec} (receiving): can't come in along the hole axis "
+                           f"({REASON_TEXT.get(rrp[h], rrp[h])} at the approach point)")
         elif not d["feasible"][0, h]:
             out.append("arms come too close to each other")
         else:
@@ -431,6 +442,7 @@ def write_all(out_dir, name, cfg, poses, info, r, idx, holes, prob, history, sea
         "settings": {k: cfg["two_psm"][k] for k in ("receive_standoff_m", "arm_clearance_m",
                                                    "table_half_size_m", "max_tilt_deg",
                                                    "insertion_headroom_m", "home_insertion_m",
+                                                   "approach_check_m",
                                                    "home_clearance_required")}
         | {k: cfg[k] for k in ("approach_cone_deg", "min_insertion_m", "joint_limit_margin_rad")},
     }
@@ -496,7 +508,10 @@ def write_readme(out_dir, s, outcomes, holes, cats, history, any_feasible):
               f"{s['settings']['receive_standoff_m'] * 1000:.0f} mm outside the outer face, "
               "pointing back into the hole to catch it.", "",
               "A hole is **threadable** if, with either arm inserting, both arms reach their "
-              "targets within joint limits and a "
+              + (f"targets - and a point {s['settings']['approach_check_m'] * 1000:.0f} mm back "
+                 "along the hole axis, so each can come in straight along the axis - "
+                 if s["settings"].get("approach_check_m") else "targets ")
+              + "within joint limits and a "
               f"{s['settings']['approach_cone_deg']:.0f}° approach cone, neither arm hits the "
               "bracket or the table, and the two arms stay at least "
               f"{s['settings']['arm_clearance_m'] * 1000:.0f} mm apart.", ""]
