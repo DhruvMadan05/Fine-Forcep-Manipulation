@@ -229,11 +229,18 @@ def add_approach(plan, poses, cfg, targets_doc, dist):
     for i in (0, 1, 3, 4, 5):
         lim[i] = [lim[i, 0] + m, lim[i, 1] - m]
     def solve_near(tip, app, R, t, qf):
-        r = model.ik((tip - t) @ R, (app @ R)[None], cone_deg=cfg["approach_cone_deg"],
-                     limits=lim, iters=100, seeds=[qf[3], qf[3] + np.pi / 2, qf[3] - np.pi / 2])
-        q = r["q"][0]
-        same_branch = np.abs(np.delete(q - qf, 2)).max() < 0.5
-        return q if r["pos_err"][0] < 5e-4 and r["ang_err"][0] < 1e-3 and same_branch else None
+        # The wrist has several equivalent solutions (roll a quarter turn and
+        # swap wrist pitch / jaw yaw); ik() keeps the best over all seeds, which
+        # is often another branch. Try one roll seed at a time, the final
+        # pose's own roll first, and keep the first that stays on its branch.
+        for roll0 in (qf[3], qf[3] + np.pi / 2, qf[3] - np.pi / 2):
+            r = model.ik((tip - t) @ R, (app @ R)[None], cone_deg=cfg["approach_cone_deg"],
+                         limits=lim, iters=100, seeds=[roll0])
+            q = r["q"][0]
+            same_branch = np.abs(np.delete(q - qf, 2)).max() < 0.5
+            if r["pos_err"][0] < 5e-4 and r["ang_err"][0] < 1e-3 and same_branch:
+                return q
+        return None
 
     n_fallback = 0
     for step in plan:
