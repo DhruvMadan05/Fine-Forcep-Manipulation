@@ -31,7 +31,7 @@ from scipy.spatial.transform import Rotation
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from place_psm import DEFAULT_CFG, DEFAULT_TARGETS, PARAM_NAMES, RESULTS_DIR  # noqa: E402
 from psm_kinematics import PSMKinematics  # noqa: E402
-from two_psm import ARMS, ArmModel, build_targets, home_check, pair_holes  # noqa: E402
+from two_psm import ARMS, ArmModel, build_targets, home_check, load_targets, pair_holes  # noqa: E402
 
 POS_MM = [2, 5, 10, 20]
 ANG_DEG = [1, 2, 5, 10]
@@ -72,12 +72,13 @@ def main():
     # placement error; what matters here is whether a misplaced arm actually
     # touches the table, so judge the disturbed placements without it.
     cfg2["table_clearance_m"] = 0.0
-    targets_doc = yaml.safe_load(Path(DEFAULT_TARGETS).read_text())
+    targets_doc = load_targets(cfg2)
     model = PSMKinematics.load()
     poses = {a: np.array([placement["arms"][a]["bracket_frame"][k] for k in PARAM_NAMES])
              for a in ARMS}
     targets, idx, holes = build_targets(targets_doc, cfg2["receive_standoff_m"], 1,
-                                        cfg2.get("approach_check_m", 0.0))
+                                        cfg2.get("approach_check_m", 0.0),
+                                        receive_cone_deg=cfg2.get("receive_cone_deg"))
     arm = ArmModel(cfg, targets_doc, model, targets)
     rng = np.random.default_rng(args.seed)
 
@@ -121,7 +122,8 @@ def main():
         w.writeheader()
         w.writerows(rows)
     plots(out_dir, rows, base, holes, per_hole)
-    readme(out_dir, args.name, rows, base, len(holes), per_hole, args.samples)
+    readme(out_dir, args.name, rows, base, len(holes), per_hole, args.samples,
+           unit="needle-eye cases" if "eye_direction" in holes[0] else "holes")
     print(f"Wrote {out_dir.relative_to(RESULTS_DIR.parents[1])}/ (start with README.md)")
 
 
@@ -156,7 +158,8 @@ def plots(out_dir, rows, base, holes, per_hole):
         ax.set_title(title)
         ax.grid(alpha=0.25)
         ax.set_ylim(-3, 103)
-    axes[0].set_ylabel("holes still threadable (%)")
+    axes[0].set_ylabel(("eye cases" if "eye_direction" in holes[0] else "holes")
+                       + " still threadable (%)")
     axes[0].legend(loc="lower left")
     fig.suptitle("How much placement error the arms can tolerate "
                  "(joints re-solved for every disturbed placement)", fontsize=12)
@@ -166,6 +169,13 @@ def plots(out_dir, rows, base, holes, per_hole):
 
     if per_hole is None:
         return
+    if "eye_direction" in holes[0]:
+        # needle eyes: one dot per bracket hole, averaged over its eye cases
+        ids = list(dict.fromkeys(h["hole"] for h in holes))
+        hid = np.array([h["hole"] for h in holes])
+        per_hole = np.array([per_hole[hid == i].mean() for i in ids])
+        first = {h["hole"]: h for h in reversed(holes)}
+        holes = [dict(first[i], position=first[i]["hole_position"]) for i in ids]
     plates = sorted({h["plate"] for h in holes})
     fig, axes = plt.subplots(1, len(plates), figsize=(13, 5.8))
     pos = np.array([h["position"] for h in holes]) * 1000
@@ -187,7 +197,7 @@ def plots(out_dir, rows, base, holes, per_hole):
     plt.close(fig)
 
 
-def readme(out_dir, name, rows, base, n_holes, per_hole, samples):
+def readme(out_dir, name, rows, base, n_holes, per_hole, samples, unit="holes"):
     pm, pl, _ = _stats(rows, "pos", POS_MM)
     am, al, _ = _stats(rows, "ang", ANG_DEG)
     lines = [f"# Placement error tolerance - `{name}`", "",
@@ -195,12 +205,12 @@ def readme(out_dir, name, rows, base, n_holes, per_hole, samples):
              f"Both arms' RCM poses were disturbed at random, {samples} times per error size: "
              "each arm moved by exactly the stated distance in a random direction, or turned by "
              "exactly the stated angle about a random axis through its RCM. The joints were "
-             "re-solved each time and the threadable holes counted with the same rules as the "
+             f"re-solved each time and the threadable {unit} counted with the same rules as the "
              "main analysis, except that the arm bodies only have to stay clear of the table, "
              "not keep any required margin above it (that margin exists to absorb this error).", "",
-             f"Exact placement: **{base * n_holes:.0f} of {n_holes} holes** "
+             f"Exact placement: **{base * n_holes:.0f} of {n_holes} {unit}** "
              f"({base * 100:.0f}%).", "",
-             "| error | median holes threadable | worst 10% of placements | "
+             f"| error | median {unit} threadable | worst 10% of placements | "
              "placements where an arm body hits the table or bracket |",
              "|---|---:|---:|---:|"]
 
@@ -213,7 +223,7 @@ def readme(out_dir, name, rows, base, n_holes, per_hole, samples):
         lines.append(f"| moved {s} mm | {m:.0f}% | {lo:.0f}% | {body('pos', s)} |")
     for s, m, lo in zip(ANG_DEG, am, al):
         lines.append(f"| turned {s}° | {m:.0f}% | {lo:.0f}% | {body('ang', s)} |")
-    lines += ["", "*Worst 10%*: one in ten disturbed placements threads this share of holes or "
+    lines += ["", f"*Worst 10%*: one in ten disturbed placements threads this share of {unit} or "
               "fewer. Losses tend to be all or nothing: when an arm's base, column or carriage "
               "ends up touching the table or the bracket, that arm can't be used at all, which "
               "the last column counts. The margin that protects against this is the "
@@ -221,7 +231,9 @@ def readme(out_dir, name, rows, base, n_holes, per_hole, samples):
               "![coverage vs error](coverage_vs_error.png)", ""]
     if per_hole is not None:
         lines += ["![fragile holes](fragile_holes.png)", "",
-                  f"Each hole coloured by how often it still works when both arms are "
+                  f"Each hole coloured by how often it still works"
+                  + (" (averaged over its eye turns and thread directions)" if unit != "holes" else "")
+                  + " when both arms are "
                   f"{TYPICAL[1]} mm off. Red holes are the first to go - typically where an arm "
                   "already works near a joint limit or close to the plate.", ""]
     lines += ["Raw numbers: [`sensitivity.csv`](sensitivity.csv).", ""]

@@ -3,7 +3,9 @@
 real PSM link meshes instead of the capsule model.
 
 What it does:
-  1. Builds a validation scene: the bracket at 1:1 scale on a table, and
+  1. Builds a validation scene: the bracket (at the scale in the placement's
+     targets file - 1:1 for plate holes, the sim's 2x for needle eyes) on a
+     table, and
      psm1 / psm2 copies of the stock AMBF PSM whose base link (= RCM) sits at
      the poses in the placement's placement.yaml.
   2. Launches ambf_simulator (headless unless --gui), then for each
@@ -13,7 +15,8 @@ What it does:
      - how closely each arm follows the commanded joints,
      - where the jaw tip ends up vs the target (from the measured joints),
      - the smallest real distance between the two arms' meshes, and between
-       each arm and the bracket / table,
+       each arm and the bracket / table (and, for needle eyes, the eye hook
+       at that case, placed in the analysis rather than the sim),
      and compares the real arm-to-arm distance with the capsule model's.
   4. Writes sim_validation/README.md with figures (incl. mesh renderings of
      both arms at the typical and the tightest hole).
@@ -79,6 +82,10 @@ RETRACT = 0.08
 APPROACH = 0.02
 # In the sim the inserting jaw tip stops this short of the plate.
 INSERT_GAP = 0.001
+# set by main() from the targets file: the bracket's scale in the sim (its
+# STL is in mm) and whether the targets are needle eyes
+BRACKET_SCALE = 0.001
+EYE = False
 
 # AMBF joint names (spaces removed) for the model's joint order, closed jaws.
 JOINTS = ["baselink-yawlink", "yawlink-pitchbacklink", "pitchendlink-maininsertionlink",
@@ -154,7 +161,7 @@ def build_scene(poses, out_dir, table_half):
 
     bracket = yaml.safe_load((REPO_ROOT / "adf" / "task1" / "needle_bracket.yaml").read_text())
     body = bracket[bracket["bodies"][0]]
-    body["scale"] = 0.001
+    body["scale"] = BRACKET_SCALE
     body["location"] = ambf_loc(np.r_[np.c_[np.eye(3), WORLD_BRACKET], [[0, 0, 0, 1]]])
     body["collision groups"] = [0, 1, 2]
     for key in ("high resolution path", "low resolution path"):
@@ -207,6 +214,10 @@ def load_plan(run_dir, every):
 
 def hole_targets(hole, boxes, standoff, inserting):
     """Jaw-tip target and jaw travel direction (bracket frame) for one role."""
+    if "eye_direction" in hole:     # needle eye: either side of the ring
+        c, d = np.asarray(hole["position"], float), np.asarray(hole["eye_direction"], float)
+        off = hole["eye_half_thickness"] + standoff
+        return (c - off * d, d) if inserting else (c + off * d, -d)
     a_ = np.asarray(hole["approach"], float)
     if inserting:
         return np.asarray(hole["position"], float), a_
@@ -228,13 +239,13 @@ def add_approach(plan, poses, cfg, targets_doc, dist):
     m = cfg["joint_limit_margin_rad"]
     for i in (0, 1, 3, 4, 5):
         lim[i] = [lim[i, 0] + m, lim[i, 1] - m]
-    def solve_near(tip, app, R, t, qf):
+    def solve_near(tip, app, R, t, qf, cone):
         # The wrist has several equivalent solutions (roll a quarter turn and
         # swap wrist pitch / jaw yaw); ik() keeps the best over all seeds, which
         # is often another branch. Try one roll seed at a time, the final
         # pose's own roll first, and keep the first that stays on its branch.
         for roll0 in (qf[3], qf[3] + np.pi / 2, qf[3] - np.pi / 2):
-            r = model.ik((tip - t) @ R, (app @ R)[None], cone_deg=cfg["approach_cone_deg"],
+            r = model.ik((tip - t) @ R, (app @ R)[None], cone_deg=cone,
                          limits=lim, iters=100, seeds=[roll0])
             q = r["q"][0]
             same_branch = np.abs(np.delete(q - qf, 2)).max() < 0.5
@@ -256,10 +267,12 @@ def add_approach(plan, poses, cfg, targets_doc, dist):
             # so it doesn't press on the rim of a hole narrower than the jaws
             step["q_sim"][a], step["tip_gap"][a] = qf.tolist(), 0.0
             if inserting:
-                q = solve_near(tip - INSERT_GAP * app, app, R, t, qf)
+                q = solve_near(tip - INSERT_GAP * app, app, R, t, qf, cfg["approach_cone_deg"])
                 if q is not None:
                     step["q_sim"][a], step["tip_gap"][a] = q.tolist(), INSERT_GAP
-            qp = solve_near(tip - dist * app, app, R, t, qf)
+            cone = cfg["approach_cone_deg"] if inserting else \
+                (cfg["two_psm"].get("receive_cone_deg") or cfg["approach_cone_deg"])
+            qp = solve_near(tip - dist * app, app, R, t, qf, cone)
             if qp is not None:
                 step["q_pre"][a] = qp.tolist()
             else:
@@ -432,6 +445,30 @@ def load_meshes():
     return {l: TriMesh.from_stl(d / f"{l}.STL") for l in LINKS}
 
 
+_HOOK = None
+
+
+def needle_tri(hole):
+    """The eye hook standing in this case's hole, as triangles (m, bracket
+    frame): ring centred on the eye, ring axis along the thread, shank
+    toward the hole."""
+    global _HOOK
+    if _HOOK is None:
+        from extract_eye_targets import HOOK_STL, hook_geometry
+        _HOOK = (hook_geometry(HOOK_STL), TriMesh.from_stl(HOOK_STL))
+    g, m = _HOOK
+    c = np.asarray(hole["position"], float)
+    d = np.asarray(hole["eye_direction"], float)
+    u = np.asarray(hole["hole_position"], float) - c
+    u /= np.linalg.norm(u)
+    su = g["shank_end"] - g["centre"]
+    su /= np.linalg.norm(su)
+    A = np.stack([su, g["axis"], np.cross(su, g["axis"])], 1)      # STL axes
+    B = np.stack([u, d, np.cross(u, d)], 1)                          # where they go
+    pts = (m.tri.reshape(-1, 3) - g["centre"]) * 0.001 @ (B @ A.T).T + c
+    return pts.reshape(-1, 3, 3)
+
+
 def to_world(pose, pts):
     R = Rotation.from_quat(pose[3:]).as_matrix()
     return pts @ R.T + np.asarray(pose[:3])
@@ -442,7 +479,7 @@ def analyse(samples, poses, cfg, targets_doc, offset, spacing=0.003):
     meshes = load_meshes()
     surf = {l: _surface_points(m, spacing) for l, m in meshes.items()}
     br = TriMesh.from_stl(REPO_ROOT / "meshes/task1/IROS_FFM_Needle_L_Bracket.stl")
-    br.tri = br.tri * 0.001
+    br.tri = br.tri * BRACKET_SCALE
     bracket_tree = cKDTree(_surface_points(br, 0.002) + WORLD_BRACKET)
     targets = {t["id"]: t for t in targets_doc["targets"]}
     boxes = {b["name"]: b for b in targets_doc["collision_boxes"]}
@@ -458,6 +495,8 @@ def analyse(samples, poses, cfg, targets_doc, offset, spacing=0.003):
             tgt[a] = tip - s.get("tip_gap_m", {}).get(a, 0.0) * app
         row = {"hole": s["hole"], "role": s["role"], "capsule_gap_mm": s["capsule_gap_mm"]}
         world = {}
+        needle_tree = (cKDTree(_surface_points(TriMesh(needle_tri(hole)), 0.0007) + WORLD_BRACKET)
+                       if "eye_direction" in hole else None)
         for a in ARMS:
             qc, qm = np.array(s["q_cmd"][a]), np.array(s["q_meas"][a], dtype=float)
             e = np.abs(qm - qc)
@@ -480,6 +519,9 @@ def analyse(samples, poses, cfg, targets_doc, offset, spacing=0.003):
             body = np.vstack([world[a][l] for l in LINKS if l not in WRIST_LINKS])
             dbody, _ = bracket_tree.query(body, distance_upper_bound=FAR, workers=-1)
             row[f"{a}_body_bracket_gap_mm"] = float(min(dbody.min(), FAR) * 1000)
+            if needle_tree is not None:
+                dn, _ = needle_tree.query(allp, distance_upper_bound=FAR, workers=-1)
+                row[f"{a}_needle_gap_mm"] = float(min(dn.min(), FAR) * 1000)
             on_table = (np.abs(allp[:, 0] - WORLD_BRACKET[0]) <= half) & \
                        (np.abs(allp[:, 1] - WORLD_BRACKET[1]) <= half)
             row[f"{a}_lowest_over_table_mm"] = float(
@@ -489,14 +531,17 @@ def analyse(samples, poses, cfg, targets_doc, offset, spacing=0.003):
         B_tree_all = cKDTree(np.vstack([world["psm2"][l] for l in LINKS]))
         B_tree_body = cKDTree(np.vstack([world["psm2"][l] for l in LINKS if l not in WRIST_LINKS]))
         best, best_pair = np.inf, ""
+        eye = needle_tree is not None      # no plate between the jaws: every pair counts
         for l, pts in A_all.items():
-            tree = B_tree_body if l in WRIST_LINKS else B_tree_all
+            tree = B_tree_body if (l in WRIST_LINKS and not eye) else B_tree_all
             d, j = tree.query(pts, distance_upper_bound=FAR, workers=-1)
             if d.min() < best and np.isfinite(d.min()):
                 best = d.min()
-                names = [m for m in LINKS if (l not in WRIST_LINKS or m not in WRIST_LINKS)]
+                names = [m for m in LINKS
+                         if (eye or l not in WRIST_LINKS or m not in WRIST_LINKS)]
                 sizes = np.cumsum([len(world["psm2"][m]) for m in names])
                 best_pair = f"psm1 {l} ~ psm2 {names[int(np.searchsorted(sizes, j[d.argmin()], 'right'))]}"
+        row["_hole"] = hole
         row["mesh_gap_mm"] = float(min(best, FAR) * 1000)
         row["mesh_gap_parts"] = best_pair
         rows.append(row)
@@ -544,18 +589,22 @@ def render_arms(path, row, meshes, title):
         for l in LINKS:
             tri = to_world(row["_poses"][a][l], meshes[l].tri.reshape(-1, 3)).reshape(-1, 3, 3)
             parts.append(((tri - WORLD_BRACKET) * 1000, to_rgb(colors[a])))
-    parts.append((br.tri.astype(float), to_rgb("0.5")))
+    parts.append((br.tri.astype(float) * BRACKET_SCALE * 1000, to_rgb("0.5")))
+    if "eye_direction" in row.get("_hole", {}):
+        parts.append((needle_tri(row["_hole"]) * 1000, to_rgb("#7a3fb0")))
     h = 300
+    ks = BRACKET_SCALE / 0.001          # close-up grows with the bracket
     table = np.array([[[-h, -h, 0], [h, -h, 0], [h, h, 0]], [[-h, -h, 0], [h, h, 0], [-h, h, 0]]], float)
     fig = plt.figure(figsize=(17, 7))
     views = [(22, -60, "Whole arms", [(-700, 700), (-700, 700), (-150, 900)]),
              (22, 120, "Whole arms, other side", [(-700, 700), (-700, 700), (-150, 900)]),
-             (35, -45, "Close-up of the bracket", [(-80, 80), (-80, 80), (-5, 120)])]
+             (35, -45, "Close-up of the bracket",
+              [(-80 * ks, 80 * ks), (-80 * ks, 80 * ks), (-5, 120 * ks)])]
     for k, (elev, azim, name, lim) in enumerate(views):
         ax = fig.add_subplot(1, 3, k + 1, projection="3d")
         lo = np.array([l[0] for l in lim])
         hi = np.array([l[1] for l in lim])
-        tri_all = [table * (1 if k < 2 else 80 / h)]
+        tri_all = [table * (1 if k < 2 else lim[0][1] / h)]
         col_all = [np.tile(to_rgb("#e8dcc0"), (2, 1))]
         for tri, rgb in parts:
             if k == 2:
@@ -598,6 +647,8 @@ def write_report(rows, out_dir, name, n_threadable, stock_limit_violations, sett
     tip = {a: np.array([r[f"{a}_tip_err_mm"] for r in rows]) for a in ARMS}
     wrist = {a: np.array([r[f"{a}_wrist_vs_sim_mm"] for r in rows]) for a in ARMS}
     body_br = {a: np.array([r[f"{a}_body_bracket_gap_mm"] for r in rows]) for a in ARMS}
+    needle = ({a: np.array([r[f"{a}_needle_gap_mm"] for r in rows]) for a in ARMS}
+              if f"{ARMS[0]}_needle_gap_mm" in rows[0] else None)
     low = {a: np.array([np.nan if r[f"{a}_lowest_over_table_mm"] is None
                         else r[f"{a}_lowest_over_table_mm"] for r in rows]) for a in ARMS}
 
@@ -668,13 +719,22 @@ def write_report(rows, out_dir, name, n_threadable, stock_limit_violations, sett
              f"holes; {settle:.1f} s to settle at each)." if every > 1 else
              f"- Holes visited: **{len(rows)}** (all threadable holes; {settle:.1f} s to settle "
              f"at each).",
-             f"- Real arm-to-arm gap (excluding the two wrists, which face each other through "
-             f"the plate): min **{mesh.min():.0f} mm**, median {np.median(mesh):.0f} mm. "
+             (f"- Real arm-to-arm gap (every part, jaws included): min **{mesh.min():.0f} mm**, "
+              f"median {np.median(mesh):.0f} mm. " if EYE else
+              f"- Real arm-to-arm gap (excluding the two wrists, which face each other through "
+              f"the plate): min **{mesh.min():.0f} mm**, median {np.median(mesh):.0f} mm. ")
+             +
              f"The capsule model predicted min {cap.min():.0f} mm, median {np.median(cap):.0f} mm.",
              f"- Holes where the real gap is smaller than the capsule model's: **{below_cap}** "
              "(0 means the model was on the safe side everywhere).",
              f"- Arm bodies (everything except the wrist and jaws) vs the bracket: closest "
              f"psm1 {body_br['psm1'].min():.0f} mm, psm2 {body_br['psm2'].min():.0f} mm.",
+             *([f"- Each arm vs the needle it is threading (eye hook mesh placed at the case, "
+                f"not simulated): closest psm1 {needle['psm1'].min():.1f} mm, psm2 "
+                f"{needle['psm2'].min():.1f} mm; median psm1 {np.median(needle['psm1']):.1f} mm, "
+                f"psm2 {np.median(needle['psm2']):.1f} mm. Cases where an arm would touch it: "
+                f"**{int(((needle['psm1'] < 0.3) | (needle['psm2'] < 0.3)).sum())}**."]
+               if needle else []),
              f"- Lowest point of each arm above the table (within the table area): "
              f"psm1 {np.nanmin(low['psm1']):.0f} mm, psm2 {np.nanmin(low['psm2']):.0f} mm."
              if not np.all(np.isnan(low["psm1"])) and not np.all(np.isnan(low["psm2"])) else
@@ -759,10 +819,14 @@ def main():
     run_dir = RESULTS / args.name
     out_dir = run_dir / "sim_validation"
     cfg = yaml.safe_load((REPO_ROOT / "config" / "reachability.yaml").read_text())
-    targets_doc = yaml.safe_load((REPO_ROOT / "config" / "task1_targets.yaml").read_text())
     placement = yaml.safe_load((run_dir / "placement.yaml").read_text())
     for k, v in placement.get("settings", {}).items():   # use the result's own settings
         (cfg if k in cfg else cfg["two_psm"])[k] = v
+    targets_doc = yaml.safe_load((REPO_ROOT / cfg["two_psm"].get(
+        "targets_file", "config/task1_targets.yaml")).read_text())
+    global BRACKET_SCALE, EYE
+    BRACKET_SCALE = float(targets_doc["bracket"]["scale"])
+    EYE = any("eye_direction" in t for t in targets_doc["targets"])
     poses = {a: [placement["arms"][a]["bracket_frame"][k] for k in PARAM_NAMES] for a in ARMS}
     log = lambda s: print(s, flush=True)  # noqa: E731
 
