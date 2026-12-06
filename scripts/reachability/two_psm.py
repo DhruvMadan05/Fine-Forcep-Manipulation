@@ -70,7 +70,13 @@ def build_targets(targets_doc, standoff, hole_subsample=1, approach=0.0, receive
     tg = targets_doc["targets"]
     boxes = {b["name"]: b for b in targets_doc["collision_boxes"]}
     corner = [t for t in tg if t["type"] == "corner"]
-    holes = [t for t in tg if t["type"] == "hole"][::hole_subsample]
+    holes = [t for t in tg if t["type"] == "hole"]
+    if hole_subsample > 1 and any("eye_direction" in h for h in holes):
+        # needle-eye cases come 4 per hole; a step sharing a factor with 4
+        # would only ever pick some of the eye turns / directions
+        while np.gcd(hole_subsample, 4) > 1:
+            hole_subsample += 1
+    holes = holes[::hole_subsample]
     ins, rec = [], []
     for h in holes:
         if "eye_direction" in h:
