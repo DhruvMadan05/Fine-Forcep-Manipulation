@@ -68,6 +68,10 @@ def main():
     for k, v in placement.get("settings", {}).items():
         (cfg if k in cfg else cfg["two_psm"])[k] = v
     cfg2 = cfg["two_psm"]
+    # A required clearance above the table is a design margin, there to absorb
+    # placement error; what matters here is whether a misplaced arm actually
+    # touches the table, so judge the disturbed placements without it.
+    cfg2["table_clearance_m"] = 0.0
     targets_doc = yaml.safe_load(Path(DEFAULT_TARGETS).read_text())
     model = PSMKinematics.load()
     poses = {a: np.array([placement["arms"][a]["bracket_frame"][k] for k in PARAM_NAMES])
@@ -192,7 +196,8 @@ def readme(out_dir, name, rows, base, n_holes, per_hole, samples):
              "each arm moved by exactly the stated distance in a random direction, or turned by "
              "exactly the stated angle about a random axis through its RCM. The joints were "
              "re-solved each time and the threadable holes counted with the same rules as the "
-             "main analysis.", "",
+             "main analysis, except that the arm bodies only have to stay clear of the table, "
+             "not keep any required margin above it (that margin exists to absorb this error).", "",
              f"Exact placement: **{base * n_holes:.0f} of {n_holes} holes** "
              f"({base * 100:.0f}%).", "",
              "| error | median holes threadable | worst 10% of placements | "
