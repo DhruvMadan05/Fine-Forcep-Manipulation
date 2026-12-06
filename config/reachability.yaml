@@ -44,3 +44,52 @@ search:
   popsize: 20
   maxiter: 60
   seed: 0
+
+# ---------------------------------------------------------------------------
+# Two-PSM analysis (scripts/reachability/two_psm.py)
+#
+# Threading a hole takes two arms at once: the INSERTING arm puts its jaw tip
+# at the hole from the inside of the L (same target as the single-arm
+# analysis); the RECEIVING arm waits at the other end of the same hole, on
+# the outer face, pointing back into the hole to catch what comes through.
+# A hole counts as covered when, for at least one of the two role
+# assignments, both arms reach their target, neither hits the bracket or the
+# table, and the two arms keep `arm_clearance_m` apart (whole-arm capsule
+# model in arm_geometry.py).
+two_psm:
+  # Receiving jaw tip sits this far outside the outer face, on the hole axis.
+  receive_standoff_m: 0.002
+  # The bracket stands on a table, modelled as a square of this half-size
+  # (m) centred on the bracket; arm links must stay above it. Links past the
+  # edge may hang lower - the robot stands beside the table.
+  table_half_size_m: 0.30
+  # Minimum surface gap between the two arms' capsules.
+  arm_clearance_m: 0.005
+  # Objective = hole_fraction (pair-feasible holes)
+  #           + corner_weight * corner_fraction (corner reached by either arm)
+  #           + both_roles_weight * fraction of holes feasible with either arm inserting
+  #           + margin_weight * mean pair joint-limit margin
+  #           + gap_weight * mean over threadable holes of
+  #             min(gap between the arms, gap_saturation_m) / gap_saturation_m
+  #             (prefer placements with room to spare, up to a point)
+  #           + reach_weight * mean fraction of its own targets each arm reaches
+  #             (a small shaping term: most random placements cover no hole
+  #             pairs at all, so this gives the search a slope to follow)
+  corner_weight: 1.0
+  both_roles_weight: 0.1
+  margin_weight: 0.02
+  reach_weight: 0.05
+  gap_weight: 0.05
+  gap_saturation_m: 0.05
+  # Search: stage 1 moves both arms together (12 parameters), starting from
+  # `initial_placement` for psm1 and its mirror image for psm2; stage 2
+  # refines one arm at a time with the other fixed, `rounds` times.
+  initial_placement: results/reachability/psm1_tilt30/placement.yaml
+  max_tilt_deg: 30
+  hole_subsample: 3
+  joint_popsize: 10
+  joint_maxiter: 60
+  rounds: 2
+  popsize: 15
+  maxiter: 30
+  seed: 1
