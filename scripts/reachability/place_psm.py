@@ -10,8 +10,8 @@ For a candidate placement, each target is checked by:
      within `approach_cone_deg` of the target's approach direction, joints
      inside their limits (tightened by `joint_limit_margin_rad`) and
      insertion >= `min_insertion_m`.
-  2. Collision: tool shaft (RCM -> wrist) and wrist/jaws (minus the last
-     `tip_clearance_m`) must not pass through the plates (solid-box proxies,
+  2. Collision: tool shaft (RCM -> wrist), wrist clevis (wrist -> jaw
+     pivot) and jaws (minus the last `tip_clearance_m`) must not pass through the plates (solid-box proxies,
      inflated by the shaft/wrist radius) or below the table (bracket base).
   3. RCM clearance from the plates and table.
 
@@ -150,15 +150,24 @@ class PlacementProblem:
 
         # collisions (in bracket frame)
         rcm_b, wp_b, tip_b = model.shaft_points(q)
-        _, axis_b = model.tip_and_axis(q)
+        T_b = model.fk(q)
+        axis_b = T_b[..., :3, 1]
+        piv_b = T_b[..., :3, 3]               # jaw pivot: the wrist's elbow
         Rr = np.repeat(R, N, axis=0)
         tr = np.repeat(t, N, axis=0)
         to_br = lambda v: np.einsum("kij,kj->ki", Rr, v) + tr          # noqa: E731
         rcm_w, wp_w, tip_w = to_br(np.broadcast_to(rcm_b, wp_b.shape)), to_br(wp_b), to_br(tip_b)
+        piv_w = to_br(piv_b)
         jaw_end = tip_w - cfg["tip_clearance_m"] * np.einsum("kij,kj->ki", Rr, axis_b)
         shaft_hit = segment_hits_boxes(rcm_w, wp_w, self.bmin, self.bmax, cfg["shaft_radius_m"])
-        wrist_hit = segment_hits_boxes(wp_w, jaw_end, self.bmin, self.bmax, cfg["wrist_radius_m"])
+        # wrist = two segments: wrist-pitch axis -> jaw pivot (the clevis, as
+        # wide as the shaft), then jaw pivot -> jaw end. With a strongly bent
+        # wrist the pivot sits well off the straight wrist-to-tip line.
+        wrist_hit = (segment_hits_boxes(wp_w, piv_w, self.bmin, self.bmax, cfg["shaft_radius_m"])
+                     | segment_hits_boxes(piv_w, jaw_end, self.bmin, self.bmax,
+                                          cfg["wrist_radius_m"]))
         below_table = (np.minimum(wp_w[:, 2], rcm_w[:, 2]) < self.base_z + cfg["shaft_radius_m"]) | \
+                      (piv_w[:, 2] < self.base_z + cfg["shaft_radius_m"]) | \
                       (jaw_end[:, 2] < self.base_z + cfg["wrist_radius_m"])
         collide = shaft_hit | wrist_hit | below_table
         ok = (ik_ok & ~collide).reshape(P, N)

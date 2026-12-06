@@ -14,7 +14,8 @@ Each capsule moves with the joints that actually move that link:
     cannula, column_low, column_up  - yaw + pitch          (pitch end link)
     carriage                        - yaw + pitch + insertion (main insertion link)
     shaft                           - wrist point -> instrument back end
-    wrist                           - wrist point -> jaw tip (minus tip clearance)
+    wrist                           - wrist-pitch axis -> jaw pivot (the clevis)
+    jaw                             - jaw pivot -> jaw tip (minus tip clearance)
     bars                            - parallelogram top/bottom bars: attached to
                                       the column, always parallel to the yaw
                                       axis (base -y)
@@ -44,7 +45,10 @@ BAR_VECTOR = (0.0, -0.50, 0.0)            # bars run along the yaw axis
 BAR_RADIUS = 0.056
 
 # Capsules that can reach the bracket (the rest are >= 5 cm behind the RCM).
-NEAR_FIELD = ("wrist", "shaft", "cannula")
+NEAR_FIELD = ("wrist", "jaw", "shaft", "cannula")
+# The two arms' wrists and jaws sit on opposite faces of the same hole, with
+# the plate between them, so they are not checked against each other.
+TIP_PAIRS = tuple((a, b) for a in ("wrist", "jaw") for b in ("wrist", "jaw"))
 
 
 def _apply(T, p):
@@ -61,8 +65,10 @@ def arm_capsules(model, q, R, t, cfg):
     _, wp, tip = model.shaft_points(q)
     axis = T[..., :3, 1]
     jaw_end = tip - cfg["tip_clearance_m"] * axis
+    pivot = T[..., :3, 3]
     base = {
-        "wrist": (wp, jaw_end, cfg["wrist_radius_m"]),
+        "wrist": (wp, pivot, cfg["shaft_radius_m"]),
+        "jaw": (pivot, jaw_end, cfg["wrist_radius_m"]),
         "shaft": (wp, _apply(prods[2], SHAFT_BACK_ZERO), cfg["shaft_radius_m"]),
     }
     frames = {1: prods[1], 2: prods[2]}
@@ -107,11 +113,10 @@ def segment_distance(p1, q1, p2, q2):
     return np.linalg.norm(c1 - c2, axis=-1)
 
 
-def arm_arm_clearance(caps_a, caps_b, skip=(("wrist", "wrist"),)):
+def arm_arm_clearance(caps_a, caps_b, skip=TIP_PAIRS):
     """Smallest surface-to-surface gap between two arms' capsules (K,), and
     the (name_a, name_b) pair it comes from for each row. Pairs in `skip`
-    are ignored: by default the two wrists, which in the two-arm task sit
-    on opposite faces of the same hole, with the plate between them."""
+    are ignored: by default wrist/jaw vs wrist/jaw (see TIP_PAIRS)."""
     gaps, labels = [], []
     for na, (a1, b1, ra) in caps_a.items():
         for nb, (a2, b2, rb) in caps_b.items():
