@@ -94,8 +94,33 @@ uses only the bracket geometry and the dVRK kinematics — no simulator.
 python3 scripts/reachability/place_psm.py --name psm1 --max-tilt-deg 30
 ```
 
-Not modelled yet: the PSM's own linkage (only the tool shaft/wrist are
-collision-checked), and a second PSM.
+`place_psm.py` only collision-checks the tool shaft and wrist; the two-PSM
+analysis below models the whole arm.
+
+### Two PSMs on the same bracket
+
+Threading a hole needs both arms at once: the inserting arm at the hole on
+the inner face of the L, the receiving arm on the same hole axis just outside
+the outer face. `two_psm.py` searches both RCM poses so that as many holes
+as possible can be threaded this way (either arm may insert), with both
+arms clear of the bracket, the table and each other.
+
+- `arm_geometry.py` — whole-arm collision model: each PSM link as a capsule
+  sized from the AMBF PSM meshes, moving with the joints that move it.
+- `two_psm.py` — the search (both arms together, then one at a time);
+  settings in the `two_psm:` section of `config/reachability.yaml`.
+  Results in `results/reachability/two_psm/<name>/` — start with its
+  `README.md`, which explains the result in plain language with figures.
+- `validate_two_psm_sim.py` — re-checks a result in AMBF: places both stock
+  PSMs at the computed poses, drives them through every hole and measures
+  real mesh-to-mesh distances (`<name>/sim_validation/README.md`).
+
+```bash
+python3 scripts/reachability/two_psm.py --name default
+source scripts/env.sh
+python3 scripts/reachability/validate_two_psm_sim.py --name default
+python3 scripts/reachability/validate_two_psm_sim.py --name default --scene-only --gui   # look at it
+```
 
 ## Running the smoke test
 
