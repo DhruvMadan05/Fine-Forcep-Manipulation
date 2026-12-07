@@ -2,6 +2,8 @@
 
 The placement search (`two_psm.py`, recommended run: [`eye_table_clear`](eye_table_clear/README.md)) finds two RCM poses that thread as many needle eyes as possible. Five follow-up analyses ask what that number means for the real task. All are pure geometry and kinematics (no simulator), use the same arm, bracket and needle models, and read the joint values the placement search already found.
 
+All the numbers in one table: [`results_table.md`](results_table.md).
+
 | question | answer, for `eye_table_clear` | details |
 |---|---|---|
 | Which eye cases can **no** placement thread? | 58 of 1684 are physically blocked, 349 more are blocked by the analysis' rules, 1277 are reachable in principle. `eye_table_clear` threads 1179 of those 1277 (92%) | [eye_feasibility](eye_feasibility/README.md) |
