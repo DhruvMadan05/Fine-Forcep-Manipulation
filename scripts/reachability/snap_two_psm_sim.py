@@ -36,7 +36,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import validate_two_psm_sim as v  # noqa: E402
 
 # camera offsets from the look-at point (m), per view; azimuth is added
-VIEWS = {"closeup": (0.42, 0.30), "overview": (1.5, 0.9)}   # (horizontal distance, height)
+VIEWS = {"closeup": (0.32, 0.34), "overview": (1.5, 0.9)}   # (horizontal distance, height)
 
 
 def hook_adf(hole, path):
@@ -134,7 +134,8 @@ def main():
     ap.add_argument("--hole", help="Case id from holes.csv (default: the typical case)")
     ap.add_argument("--azimuth", type=float,
                     help="Camera direction from the bracket, deg (0 = +x, 90 = +y); default: "
-                         "the direction furthest from both arms")
+                         "the direction furthest from both arms on the"
+                         " open side of the L")
     args = ap.parse_args()
 
     run_dir = v.RESULTS / args.name
@@ -181,7 +182,9 @@ def main():
             h = np.deg2rad(placement["arms"][a]["plain"]["arm_body_heading_deg"])
             for p in (rcm, rcm + 0.35 * np.array([np.cos(h), np.sin(h)])):
                 arm_az.append(np.arctan2(p[1], p[0]))
-        cand = np.deg2rad(np.arange(0, 360, 5))
+        # only from the open side of the L (+x, -y in the bracket frame), or
+        # the plates hide the needle
+        cand = np.deg2rad(np.arange(-100, 15, 5))
         sep = np.min([np.abs(np.angle(np.exp(1j * (cand - b)))) for b in arm_az], axis=0)
         az = float(np.rad2deg(cand[np.argmax(sep)]))
         print(f"Camera azimuth {az:.0f} deg")

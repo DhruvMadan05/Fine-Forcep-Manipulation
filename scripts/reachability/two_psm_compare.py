@@ -26,8 +26,8 @@ ARMS = ("psm1", "psm2")
 ORDER = ["eye_table_clear", "eye_default",
          "first_try", "default", "home", "conservative", "table_clear", "tilt45"]
 DESCRIPTION = {
-    "eye_default": "needle eyes; receiving jaw within 60° of pointing back at the eye",
-    "eye_table_clear": "needle eyes; + parked arms clear, joints 9° inside limits, 30 mm "
+    "eye_default": "no margins beyond the threading rules",
+    "eye_table_clear": "parked arms must be clear, joints 9° inside limits, 30 mm "
                        "insertion headroom, arm bodies 50 mm above the table",
     "first_try": "first search, before the approach-along-the-axis rule (kept for comparison)",
     "default": "approach along the hole axis required",
@@ -41,7 +41,8 @@ GROUPS = [   # (key, heading, intro, figure suffix)
     ("eye", "Threading the needle eyes (the real Task 1)",
      "Needles (the sim's eye hooks) in the bracket holes, eye horizontal or vertical, thread "
      "going either way: 4 cases per hole, 1684 in all, with the bracket at the sim's 2x scale. "
-     "One arm pushes the thread through the eye, the other catches it on the far side.", ""),
+     "One arm pushes the thread through the eye (jaw within 45° of the thread's path), the "
+     "other catches it on the far side (jaws within 60° of pointing back at the eye).", ""),
     ("holes", "Earlier: threading the bracket holes themselves",
      "A simplified version of the task, kept for reference: the inserting arm at a hole on the "
      "inner face of the L, the receiving arm on the same hole axis outside the outer face "
@@ -145,6 +146,10 @@ def top_views(runs, suffix, cfg, model, plt):
     fig, axes = plt.subplots(nrow, ncol, figsize=(5.4 * ncol, 5.4 * nrow + 0.6), squeeze=False)
     for ax, r in zip(axes.flat, runs):
         doc = yaml.safe_load((REPO_ROOT / r["targets_file"]).read_text())
+        # only the bracket boxes are drawn; build_targets turns needle-eye
+        # cases into the per-arm targets PlacementProblem expects
+        from two_psm import build_targets
+        doc = dict(doc, targets=build_targets(doc, 0.002)[0])
         prob = PlacementProblem(cfg, doc, model, hole_subsample=1)
         half = r["pl"]["settings"]["table_half_size_m"] * 1000
         ax.add_patch(Rectangle((-half, -half), 2 * half, 2 * half, fc="#f3ead8", ec="#b59a6a", zorder=0))
