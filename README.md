@@ -99,15 +99,30 @@ analysis below models the whole arm.
 
 ### Two PSMs on the same bracket
 
-Threading a hole needs both arms at once: the inserting arm at the hole on
-the inner face of the L, the receiving arm on the same hole axis just outside
-the outer face. `two_psm.py` searches both RCM poses so that as many holes
-as possible can be threaded this way (either arm may insert): both arms
-reach their targets and a point 20 mm back along the hole axis (so each can
-come in straight along the axis), clear of the bracket, the table and each
-other. Optionally the parked arms must clear each other too, and the arm
-bodies must keep a margin above the table (which is what makes a placement
-tolerate a few degrees of mounting error).
+Task 1 threads a thread through the eyes of needles standing in the bracket
+holes. In the sim the needles are the eye hooks (`adf/task1/eye_hook*.yaml`),
+and the bracket is at 2x scale. Each eye can be turned horizontal or vertical
+and threaded either way, which gives 4 cases per hole and 1684 in all
+(`config/task1_eye_targets.yaml`, written by `extract_eye_targets.py`).
+
+Threading an eye needs both arms at once:
+- the inserting arm sits just before the ring, its jaw within 45° of the
+  thread's path;
+- the receiving arm sits just past the ring, pointing back at it (within 60°).
+
+`two_psm.py` searches both RCM poses so that as many cases as possible can be
+threaded this way, with either arm inserting. Both arms must reach their
+targets, and also a point 20 mm back along the approach, so each can come in
+straight. Throughout, they must stay clear of the bracket, the table and each
+other.
+
+Two margins are optional. The parked arms can be required to clear each
+other. The arm bodies can be required to keep a margin above the table, which
+is what makes a placement tolerate a few degrees of mounting error.
+
+The plate-hole version (`config/task1_targets.yaml`), with the thread through
+the bracket holes themselves, is the default `targets_file`. Its results are
+kept for reference.
 
 **Start at `results/reachability/two_psm/README.md`**: it compares every
 placement searched so far and says which one to use.
@@ -125,17 +140,21 @@ placement searched so far and says which one to use.
   PSMs at the computed poses, drives them through the holes (backing out,
   then approaching along each hole axis) and measures joint tracking, tip
   error and real mesh-to-mesh distances (`<name>/sim_validation/README.md`).
+- `snap_two_psm_sim.py` — AMBF screenshots of a result: both arms at a typical
+  case, with the needle in its hole (`<name>/sim_closeup.png`, `sim_overview.png`).
 - `two_psm_compare.py` — regenerates the comparison page.
 
 ```bash
-# the recommended placement (~2 h)
-python3 scripts/reachability/two_psm.py --name table_clear --require-home --joint-margin 0.15 \
-    --insertion-headroom 0.03 --set receive_standoff_m=0.005 --set table_clearance_m=0.05
-python3 scripts/reachability/two_psm_sensitivity.py --name table_clear
+# the recommended placement for the needle eyes (~1.5 h search, ~1.5 h sensitivity)
+python3 scripts/reachability/two_psm.py --name eye_table_clear \
+    --targets config/task1_eye_targets.yaml --set receive_cone_deg=60 --set insert_cone_deg=45 \
+    --set hole_subsample=13 --require-home --joint-margin 0.15 --insertion-headroom 0.03 \
+    --set table_clearance_m=0.05
+python3 scripts/reachability/two_psm_sensitivity.py --name eye_table_clear
 source scripts/env.sh
-python3 scripts/reachability/validate_two_psm_sim.py --name table_clear --every 3
+python3 scripts/reachability/validate_two_psm_sim.py --name eye_table_clear --every 5
+python3 scripts/reachability/snap_two_psm_sim.py --name eye_table_clear      # screenshots
 python3 scripts/reachability/two_psm_compare.py
-python3 scripts/reachability/validate_two_psm_sim.py --name table_clear --scene-only --gui   # look at it
 ```
 
 ## Running the smoke test
