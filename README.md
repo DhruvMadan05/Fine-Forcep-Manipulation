@@ -141,8 +141,26 @@ placement searched so far and says which one to use.
   then approaching along each hole axis) and measures joint tracking, tip
   error and real mesh-to-mesh distances (`<name>/sim_validation/README.md`).
 - `snap_two_psm_sim.py` — AMBF screenshots of a result: both arms at a typical
-  case, with the needle in its hole (`<name>/sim_closeup.png`, `sim_overview.png`).
+  case, with the needle in its hole (`<name>/sim_closeup.png`, `sim_overview.png`,
+  `sim_top.png`).
 - `two_psm_compare.py` — regenerates the comparison page.
+
+Beyond the placement itself (overview:
+`results/reachability/two_psm/workspace_summary.md`):
+
+- `eye_feasibility.py` — which eye cases *no* placement could thread: samples
+  instrument poses (jaw, wrist, shaft) at each eye, with no arm behind them
+  (`two_psm/eye_feasibility/README.md`).
+- `two_psm_dexterity.py` — how comfortably a placement reaches each eye: wrist
+  depth past the RCM, jaw bend, joint headroom and orientation slack
+  (`<name>/dexterity/README.md`).
+- `two_psm_trials.py` — random full Task 1 trials (three needles), with the
+  other needles in the way and thread handoffs counted (`<name>/trials/README.md`).
+- `suj_check.py` — can a dVRK Classic patient cart's Setup Joints hold the
+  placement's RCM poses (`config/dvrk_suj_classic.yaml`, `<name>/suj/README.md`).
+- `camera_visibility.py` — the endoscope pose (straight, 30° up / down) that
+  sees the most eyes past both arms, and whether the cart's ECM reaches it
+  (`<name>/camera/README.md`; run `suj_check.py` first).
 
 ```bash
 # the recommended placement for the needle eyes (~1.5 h search, ~1.5 h sensitivity)
@@ -155,6 +173,13 @@ source scripts/env.sh
 python3 scripts/reachability/validate_two_psm_sim.py --name eye_table_clear --every 5
 python3 scripts/reachability/snap_two_psm_sim.py --name eye_table_clear      # screenshots
 python3 scripts/reachability/two_psm_compare.py
+
+# beyond the placement (pure geometry, no simulator)
+python3 scripts/reachability/eye_feasibility.py --workers 9           # ~2 h
+python3 scripts/reachability/two_psm_dexterity.py --name eye_table_clear
+python3 scripts/reachability/two_psm_trials.py --name eye_table_clear
+python3 scripts/reachability/suj_check.py --name eye_table_clear       # ~1 h
+python3 scripts/reachability/camera_visibility.py --name eye_table_clear  # ~2 h
 ```
 
 ## Running the smoke test
