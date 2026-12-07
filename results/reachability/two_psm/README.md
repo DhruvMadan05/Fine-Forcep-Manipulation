@@ -32,8 +32,23 @@ Here the needles are the sim's eye hooks, with the bracket at the sim's 2x scale
 Positions are in the bracket's frame: the STL's frame, at the sim's scale, with z = 0 on the
 table. Exact poses are in [`eye_table_clear/placement.yaml`](eye_table_clear/placement.yaml).
 Screenshots of the arms in AMBF at a typical case:
-[close-up](eye_table_clear/sim_closeup.png) and
-[overview](eye_table_clear/sim_overview.png).
+[close-up](eye_table_clear/sim_closeup.png),
+[overview](eye_table_clear/sim_overview.png) and
+[top-down](eye_table_clear/sim_top.png).
+
+### Before mounting it on a real dVRK
+
+The follow-up analyses are summarised in [`workspace_summary.md`](workspace_summary.md). For
+this placement:
+
+- **Real dVRK cart.** The Classic patient cart can hold this placement only if psm1's last Setup
+  Joint turns to 94°. AMBF's model allows ±69°, and the real range isn't public, so check it
+  on the cart.
+- **Endoscope.** With the 30° up scope, a fixed endoscope sees about half of the threadable
+  eyes.
+- **Full trials.** With the other needles in the way, 26% of random trials can be threaded
+  completely. That compares with 34% when each eye is judged on its own.
+- **Ceiling.** No placement could do better than 44% under the same rules.
 
 ### Why not `eye_default`
 
