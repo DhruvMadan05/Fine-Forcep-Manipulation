@@ -1,0 +1,14 @@
+trials: 20000
+independent_estimate: 0.3466793490202779
+ok_alone: 0.3442
+ok_with_needles: 0.26295
+ok_no_handoff: 0.12065
+handoffs:
+  0: 0.12065
+  1: 0.11365
+  2: 0.02865
+fail_reasons:
+  an eye can't be threaded even on its own: 0.6558
+  an arm hits one of the other needles: 0.08125
+rejected_for_needle_clash: 923
+needle_gap_m: 0.001
