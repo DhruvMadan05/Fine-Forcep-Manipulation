@@ -143,8 +143,8 @@ def main():
     placement = yaml.safe_load((run_dir / "placement.yaml").read_text())
     for k, val in placement.get("settings", {}).items():
         (cfg if k in cfg else cfg["two_psm"])[k] = val
-    targets_doc = yaml.safe_load((v.REPO_ROOT / cfg["two_psm"].get(
-        "targets_file", "config/task1_targets.yaml")).read_text())
+    from two_psm import load_targets
+    targets_doc = load_targets(cfg["two_psm"])
     v.BRACKET_SCALE = float(targets_doc["bracket"]["scale"])
     v.EYE = any("eye_direction" in t for t in targets_doc["targets"])
     targets = {t["id"]: t for t in targets_doc["targets"]}

@@ -145,7 +145,8 @@ def top_views(runs, suffix, cfg, model, plt):
     nrow = int(np.ceil(len(runs) / ncol))
     fig, axes = plt.subplots(nrow, ncol, figsize=(5.4 * ncol, 5.4 * nrow + 0.6), squeeze=False)
     for ax, r in zip(axes.flat, runs):
-        doc = yaml.safe_load((REPO_ROOT / r["targets_file"]).read_text())
+        from two_psm import load_targets
+        doc = load_targets({"targets_file": r["targets_file"]})
         # only the bracket boxes are drawn; build_targets turns needle-eye
         # cases into the per-arm targets PlacementProblem expects
         from two_psm import build_targets

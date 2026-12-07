@@ -360,9 +360,14 @@ def evaluate_pair(cfg, targets_doc, model, poses):
 
 
 def load_targets(cfg2):
-    """The targets document named by two_psm.targets_file (repo-relative)."""
-    return yaml.safe_load((REPO_ROOT / cfg2.get("targets_file", "config/task1_targets.yaml"))
-                          .read_text())
+    """The targets document named by two_psm.targets_file (repo-relative).
+    The needle-eye file is generated, not kept in git: written here on first
+    use by extract_eye_targets.py."""
+    path = REPO_ROOT / cfg2.get("targets_file", "config/task1_targets.yaml")
+    import extract_eye_targets
+    if path.resolve() == extract_eye_targets.OUT.resolve() and not path.exists():
+        extract_eye_targets.main()
+    return yaml.safe_load(path.read_text())
 
 
 def load_pose(path):
