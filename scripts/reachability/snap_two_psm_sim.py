@@ -36,7 +36,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import validate_two_psm_sim as v  # noqa: E402
 
 # camera offsets from the look-at point (m), per view; azimuth is added
-VIEWS = {"closeup": (0.32, 0.34), "overview": (1.5, 0.9)}   # (horizontal distance, height)
+# (horizontal distance, height); "top" looks straight down, +y up in the image
+VIEWS = {"closeup": (0.32, 0.34), "overview": (1.5, 0.9), "top": (0.0, 2.2)}
 
 
 def hook_adf(hole, path):
@@ -87,7 +88,8 @@ def launch_file(tmp, look, azimuth_deg):
         world["cameras"].append(key)
         world[key] = dict(template, name=name,
                           location=dict(zip("xyz", map(float, loc))),
-                          up={"x": 0.0, "y": 0.0, "z": 1.0},
+                          up={"x": 0.0, "y": 1.0, "z": 0.0} if dist == 0 else
+                          {"x": 0.0, "y": 0.0, "z": 1.0},
                           **{"look at": dict(zip("xyz", map(float, look))),
                              "clipping plane": {"near": 0.01, "far": 10.0}})
     wpath = tmp / "world.yaml"
