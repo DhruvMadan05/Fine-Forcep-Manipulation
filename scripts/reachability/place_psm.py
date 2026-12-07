@@ -10,8 +10,8 @@ For a candidate placement, each target is checked by:
      within `approach_cone_deg` of the target's approach direction, joints
      inside their limits (tightened by `joint_limit_margin_rad`) and
      insertion >= `min_insertion_m`.
-  2. Collision: tool shaft (RCM -> wrist) and wrist/jaws (minus the last
-     `tip_clearance_m`) must not pass through the plates (solid-box proxies,
+  2. Collision: tool shaft (RCM -> wrist), wrist clevis (wrist -> jaw
+     pivot) and jaws (minus the last `tip_clearance_m`) must not pass through the plates (solid-box proxies,
      inflated by the shaft/wrist radius) or below the table (bracket base).
   3. RCM clearance from the plates and table.
 
@@ -109,6 +109,9 @@ class PlacementProblem:
         self.pts = np.array([t["position"] for t in self.targets])
         self.app = np.array([t["approach"] for t in self.targets])
         self.app /= np.linalg.norm(self.app, axis=1, keepdims=True)
+        # approach cone per target (a target may set its own `cone_deg`)
+        self.cone = np.array([float(t.get("cone_deg", cfg["approach_cone_deg"]))
+                              for t in self.targets])
         boxes = targets_doc["collision_boxes"]
         self.bmin = np.array([b["min"] for b in boxes])
         self.bmax = np.array([b["max"] for b in boxes])
@@ -136,29 +139,39 @@ class PlacementProblem:
         rel = pts_b - model.rcm
         dist = np.linalg.norm(rel, axis=1)
         cos_ua = np.einsum("ij,ij->i", rel, app_b) / np.maximum(dist, 1e-9)
+        cone = np.tile(self.cone, P)
         plausible = ((dist > self.limits[2, 0] - 0.03) & (dist < self.limits[2, 1] + 0.03)
-                     & (cos_ua > np.cos(np.deg2rad(95 + cfg["approach_cone_deg"]))))
+                     & (cos_ua > np.cos(np.deg2rad(np.minimum(95 + cone, 180)))))
 
         q = np.zeros((P * N, 6))
         pos_err = np.full(P * N, np.inf)
         ang_err = np.full(P * N, np.inf)
         if plausible.any():
-            r = model.ik(pts_b[plausible], app_b[plausible], cone_deg=cfg["approach_cone_deg"],
+            r = model.ik(pts_b[plausible], app_b[plausible], cone_deg=cone[plausible],
                          iters=iters, seeds=seeds, limits=self.limits)
             q[plausible], pos_err[plausible], ang_err[plausible] = r["q"], r["pos_err"], r["ang_err"]
         ik_ok = (pos_err < cfg["position_tolerance_m"]) & (ang_err < 1e-3)
 
         # collisions (in bracket frame)
         rcm_b, wp_b, tip_b = model.shaft_points(q)
-        _, axis_b = model.tip_and_axis(q)
+        T_b = model.fk(q)
+        axis_b = T_b[..., :3, 1]
+        piv_b = T_b[..., :3, 3]               # jaw pivot: the wrist's elbow
         Rr = np.repeat(R, N, axis=0)
         tr = np.repeat(t, N, axis=0)
         to_br = lambda v: np.einsum("kij,kj->ki", Rr, v) + tr          # noqa: E731
         rcm_w, wp_w, tip_w = to_br(np.broadcast_to(rcm_b, wp_b.shape)), to_br(wp_b), to_br(tip_b)
+        piv_w = to_br(piv_b)
         jaw_end = tip_w - cfg["tip_clearance_m"] * np.einsum("kij,kj->ki", Rr, axis_b)
         shaft_hit = segment_hits_boxes(rcm_w, wp_w, self.bmin, self.bmax, cfg["shaft_radius_m"])
-        wrist_hit = segment_hits_boxes(wp_w, jaw_end, self.bmin, self.bmax, cfg["wrist_radius_m"])
+        # wrist = two segments: wrist-pitch axis -> jaw pivot (the clevis, as
+        # wide as the shaft), then jaw pivot -> jaw end. With a strongly bent
+        # wrist the pivot sits well off the straight wrist-to-tip line.
+        wrist_hit = (segment_hits_boxes(wp_w, piv_w, self.bmin, self.bmax, cfg["shaft_radius_m"])
+                     | segment_hits_boxes(piv_w, jaw_end, self.bmin, self.bmax,
+                                          cfg["wrist_radius_m"]))
         below_table = (np.minimum(wp_w[:, 2], rcm_w[:, 2]) < self.base_z + cfg["shaft_radius_m"]) | \
+                      (piv_w[:, 2] < self.base_z + cfg["shaft_radius_m"]) | \
                       (jaw_end[:, 2] < self.base_z + cfg["wrist_radius_m"])
         collide = shaft_hit | wrist_hit | below_table
         ok = (ik_ok & ~collide).reshape(P, N)
@@ -172,7 +185,8 @@ class PlacementProblem:
         lo, hi = self.limits[:, 0], self.limits[:, 1]
         qn = (q - lo) / (hi - lo)
         margin = np.minimum(qn, 1 - qn).min(axis=1).reshape(P, N)
-        corner_frac = ok[:, self.is_corner].mean(axis=1)
+        corner_frac = (ok[:, self.is_corner].mean(axis=1) if self.is_corner.any()
+                       else np.zeros(P))
         hole_frac = ok[:, ~self.is_corner].mean(axis=1)
         mean_margin = np.where(ok.any(axis=1),
                                (margin * ok).sum(axis=1) / np.maximum(ok.sum(axis=1), 1), 0.0)
