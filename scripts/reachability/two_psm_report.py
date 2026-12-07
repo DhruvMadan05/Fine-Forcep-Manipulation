@@ -548,7 +548,8 @@ def write_all(out_dir, name, cfg, poses, info, r, idx, holes, prob, history, sea
                                                    "approach_check_m", "table_clearance_m",
                                                    "home_clearance_required")}
         | {k: cfg["two_psm"].get(k, d) for k, d in (("targets_file", "config/task1_targets.yaml"),
-                                                    ("receive_cone_deg", None))}
+                                                    ("receive_cone_deg", None),
+                                                    ("insert_cone_deg", None))}
         | {k: cfg[k] for k in ("approach_cone_deg", "min_insertion_m", "joint_limit_margin_rad")},
     }
     if eye:
@@ -642,7 +643,8 @@ def write_readme(out_dir, s, outcomes, holes, cats, history, any_feasible):
                   f"{H} cases. Threading one eye needs both arms at the same time:", "",
                   "- the **inserting** arm holds the thread and pushes it through: jaw tip "
                   f"{st['receive_standoff_m'] * 1000:.0f} mm before the ring, pointing along the "
-                  f"thread's direction (within {st['approach_cone_deg']:.0f}°);",
+                  f"thread's direction (within "
+                  f"{st.get('insert_cone_deg') or st['approach_cone_deg']:.0f}°);",
                   f"- the **receiving** arm waits {st['receive_standoff_m'] * 1000:.0f} mm past "
                   "the ring and catches the end, its jaws pointing back at the eye (within "
                   f"{st.get('receive_cone_deg') or st['approach_cone_deg']:.0f}°).", "",

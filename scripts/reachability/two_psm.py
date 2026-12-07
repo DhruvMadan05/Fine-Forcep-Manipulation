@@ -61,7 +61,8 @@ ROLES = ("psm1_inserts", "psm2_inserts")
 # ----------------------------------------------------------------------------
 # Targets
 # ----------------------------------------------------------------------------
-def build_targets(targets_doc, standoff, hole_subsample=1, approach=0.0, receive_cone_deg=None):
+def build_targets(targets_doc, standoff, hole_subsample=1, approach=0.0, receive_cone_deg=None,
+                  insert_cone_deg=None):
     """Corner + inserting (inner face) + receiving (outer face) targets, and,
     with approach > 0, for each of those a pre-approach target `approach`
     back from it along the jaw's travel direction (the hole axis): the arm
@@ -88,8 +89,10 @@ def build_targets(targets_doc, standoff, hole_subsample=1, approach=0.0, receive
             c = np.asarray(h["position"], float)
             d = np.asarray(h["eye_direction"], float)
             off = h["eye_half_thickness"] + standoff
-            ins.append(dict(h, id=h["id"] + "_in", position=(c - off * d).tolist(),
-                            approach=d.tolist()))
+            i = dict(h, id=h["id"] + "_in", position=(c - off * d).tolist(), approach=d.tolist())
+            if insert_cone_deg is not None:
+                i["cone_deg"] = float(insert_cone_deg)
+            ins.append(i)
             r = dict(h, id=h["id"] + "_out", position=(c + off * d).tolist(), approach=(-d).tolist())
             if receive_cone_deg is not None:
                 r["cone_deg"] = float(receive_cone_deg)
@@ -258,7 +261,8 @@ def search(cfg, targets_doc, model, init, log):
     lo6, hi6 = np.array([b[0] for b in bounds6]), np.array([b[1] for b in bounds6])
     targets, idx, _ = build_targets(targets_doc, cfg2["receive_standoff_m"], cfg2["hole_subsample"],
                                     cfg2["approach_check_m"],
-                                    receive_cone_deg=cfg2.get("receive_cone_deg"))
+                                    receive_cone_deg=cfg2.get("receive_cone_deg"),
+                                    insert_cone_deg=cfg2.get("insert_cone_deg"))
     arm = ArmModel(cfg, targets_doc, model, targets)
     iters = 30
     poses = {a: np.clip(np.asarray(init[a], float), lo6, hi6) for a in ARMS}
@@ -343,7 +347,8 @@ def evaluate_pair(cfg, targets_doc, model, poses):
     cfg2 = cfg["two_psm"]
     targets, idx, holes = build_targets(targets_doc, cfg2["receive_standoff_m"], 1,
                                         cfg2["approach_check_m"],
-                                        receive_cone_deg=cfg2.get("receive_cone_deg"))
+                                        receive_cone_deg=cfg2.get("receive_cone_deg"),
+                                    insert_cone_deg=cfg2.get("insert_cone_deg"))
     arm = ArmModel(cfg, targets_doc, model, targets)
     r = {a: arm.evaluate(np.asarray(poses[a], float)[None], iters=100) for a in ARMS}
     home = home_check(model, cfg, arm.prob, r["psm1"]["params"], r["psm2"]["params"])

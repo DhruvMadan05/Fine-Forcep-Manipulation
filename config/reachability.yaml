@@ -66,6 +66,11 @@ two_psm:
   # Approach cone for the receiving jaw, which only has to catch the thread
   # end; null = approach_cone_deg like the inserting jaw.
   receive_cone_deg: null
+  # Approach cone for the inserting jaw at a needle eye (eye targets only);
+  # null = approach_cone_deg. An eye is much more forgiving than a plate hole:
+  # a straight thread fits through the ring at up to atan((opening - thread)
+  # / ring thickness) off its axis (about 60 deg for the sim's hooks).
+  insert_cone_deg: null
   # Receiving jaw tip sits this far outside the outer face, on the hole axis.
   receive_standoff_m: 0.002
   # The bracket stands on a table, modelled as a square of this half-size

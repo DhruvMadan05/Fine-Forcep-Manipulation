@@ -78,7 +78,8 @@ def main():
              for a in ARMS}
     targets, idx, holes = build_targets(targets_doc, cfg2["receive_standoff_m"], 1,
                                         cfg2.get("approach_check_m", 0.0),
-                                        receive_cone_deg=cfg2.get("receive_cone_deg"))
+                                        receive_cone_deg=cfg2.get("receive_cone_deg"),
+                                        insert_cone_deg=cfg2.get("insert_cone_deg"))
     arm = ArmModel(cfg, targets_doc, model, targets)
     rng = np.random.default_rng(args.seed)
 

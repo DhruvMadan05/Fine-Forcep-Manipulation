@@ -266,11 +266,13 @@ def add_approach(plan, poses, cfg, targets_doc, dist):
             # the inserting jaw stops INSERT_GAP short of the plate in the sim,
             # so it doesn't press on the rim of a hole narrower than the jaws
             step["q_sim"][a], step["tip_gap"][a] = qf.tolist(), 0.0
+            in_cone = (cfg["two_psm"].get("insert_cone_deg") if EYE else None) \
+                or cfg["approach_cone_deg"]
             if inserting:
-                q = solve_near(tip - INSERT_GAP * app, app, R, t, qf, cfg["approach_cone_deg"])
+                q = solve_near(tip - INSERT_GAP * app, app, R, t, qf, in_cone)
                 if q is not None:
                     step["q_sim"][a], step["tip_gap"][a] = q.tolist(), INSERT_GAP
-            cone = cfg["approach_cone_deg"] if inserting else \
+            cone = in_cone if inserting else \
                 (cfg["two_psm"].get("receive_cone_deg") or cfg["approach_cone_deg"])
             qp = solve_near(tip - dist * app, app, R, t, qf, cone)
             if qp is not None:
