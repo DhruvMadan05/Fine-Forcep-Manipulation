@@ -1,0 +1,93 @@
+# dVRK Classic Setup Joints (SUJ) and ECM kinematics, copied from the public
+# jhu-dvrk/sawIntuitiveResearchKit (main):
+#   SUJ:  share/arm/suj-simulated.json  (the Classic SUJ, "type": "SUJ_Classic"
+#         in share/system/system-patient-cart-Classic-simulated.json)
+#   ECM:  share/kinematic/ECM.json, share/arm/ECM_KIN_SIMULATED_STRAIGHT.json
+#   Endoscopes: core/components/code/mtsIntuitiveResearchKitECM.cpp
+#         (set_endoscope_type: 30 deg UP = -30 deg about the tip's x axis,
+#          DOWN = +30 deg; straight = none; no tip translation for Classic)
+#
+# Modified DH per link: T = Rx(alpha) Tx(A) Rz(theta + q + offset) Tz(D) for
+# revolute joints, Rx(alpha) Tx(A) Rz(theta + offset) Tz(D + q) for prismatic.
+# Lengths in metres, angles in radians. The SUJ chain of an arm is
+#   cart world -> world_origin_to_SUJ -> links 1..6 -> SUJ_tip_to_tool_origin
+# and ends at the mounted arm's base frame (for a PSM or the ECM, its RCM).
+#
+# The public files give no SUJ joint limits (the C++ sets +-2 m / +-2 pi in
+# simulation only). For reference, AMBF's Classic SUJ model
+# (ambf_models/.../blender-suj.yaml) uses +-1.2 rad on the revolute joints and
+# a column travel of 1.22 m; treat both as indicative only.
+suj:
+  PSM1:
+    links:
+      - {alpha: 0.0,     A: 0.0896, D: 0.0,     type: prismatic, offset: 0.0}
+      - {alpha: 0.0,     A: 0.0,    D: 0.4166,  type: revolute,  offset: 0.0}
+      - {alpha: 0.0,     A: 0.4318, D: 0.1429,  type: revolute,  offset: 0.0}
+      - {alpha: 0.0,     A: 0.4318, D: -0.1302, type: revolute,  offset: 1.5708}
+      - {alpha: 1.5708,  A: 0.0,    D: 0.4089,  type: revolute,  offset: 0.0}
+      - {alpha: -1.5708, A: 0.0,    D: -0.1029, type: revolute,  offset: -1.5708}
+    world_origin_to_SUJ:
+      translation: [-0.1016, -0.1016, 0.4300]
+      rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]]
+    SUJ_tip_to_tool_origin:
+      translation: [0.4864, 0.0, 0.1524]
+      rotation: [[0, 1, 0], [-1, 0, 0], [0, 0, 1]]
+  PSM2:
+    links:
+      - {alpha: 0.0,     A: 0.0896, D: 0.0,     type: prismatic, offset: 0.0}
+      - {alpha: 0.0,     A: 0.0,    D: 0.4166,  type: revolute,  offset: 0.0}
+      - {alpha: 0.0,     A: 0.4318, D: 0.1429,  type: revolute,  offset: 0.0}
+      - {alpha: 0.0,     A: 0.4318, D: -0.1302, type: revolute,  offset: 1.5708}
+      - {alpha: 1.5708,  A: 0.0,    D: 0.4089,  type: revolute,  offset: 0.0}
+      - {alpha: -1.5708, A: 0.0,    D: -0.1029, type: revolute,  offset: -1.5708}
+    world_origin_to_SUJ:
+      translation: [0.1016, -0.1016, 0.4300]
+      rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+    SUJ_tip_to_tool_origin:
+      translation: [0.4864, 0.0, 0.1524]
+      rotation: [[0, 1, 0], [-1, 0, 0], [0, 0, 1]]
+  PSM3:
+    links:
+      - {alpha: 0.0,     A: 0.0896, D: 0.0,     type: prismatic, offset: 0.0}
+      - {alpha: 0.0,     A: 0.0,    D: 0.3404,  type: revolute,  offset: 0.0}
+      - {alpha: 0.0,     A: 0.5842, D: 0.1429,  type: revolute,  offset: 0.0}
+      - {alpha: 0.0,     A: 0.4318, D: 0.2571,  type: revolute,  offset: 1.5708}
+      - {alpha: 1.5708,  A: 0.0,    D: 0.4089,  type: revolute,  offset: 0.0}
+      - {alpha: -1.5708, A: 0.0,    D: -0.1029, type: revolute,  offset: -1.5708}
+    world_origin_to_SUJ:
+      translation: [0.0, 0.0, 0.1264]
+      rotation: [[0, -1, 0], [1, 0, 0], [0, 0, 1]]
+    SUJ_tip_to_tool_origin:
+      translation: [0.4864, 0.0, 0.1524]
+      rotation: [[0, 1, 0], [-1, 0, 0], [0, 0, 1]]
+  ECM:
+    links:
+      - {alpha: 0.0,     A: 0.0896, D: 0.0,     type: prismatic, offset: 0.0}
+      - {alpha: 0.0,     A: 0.0,    D: 0.4166,  type: revolute,  offset: 0.0}
+      - {alpha: 0.0,     A: 0.4318, D: 0.1429,  type: revolute,  offset: 0.0}
+      - {alpha: 0.0,     A: 0.4318, D: -0.3459, type: revolute,  offset: 1.5708}
+      - {alpha: -0.7853, A: 0.0,    D: 0.0,     type: revolute,  offset: 1.5708}
+      - {alpha: 0.0,     A: -0.0667, D: 0.0,    type: revolute,  offset: 0.0}
+    world_origin_to_SUJ:
+      translation: [0.0, 0.0, 0.4300]
+      rotation: [[0, -1, 0], [1, 0, 0], [0, 0, 1]]
+    SUJ_tip_to_tool_origin:
+      translation: [0.6126, 0.0, 0.1016]
+      rotation: [[0, 1, 0], [-1, 0, 0], [0, 0, 1]]
+# AMBF's indicative limits (see above): revolute SUJ joints, column travel
+indicative_limits:
+  revolute_rad: 1.2
+  column_travel_m: 1.222
+
+ecm:
+  # share/kinematic/ECM.json: yaw, pitch, insertion, roll (modified DH)
+  links:
+    - {alpha: 1.5708,  A: 0.0, D: 0.0,    type: revolute,  offset: 1.5708,  qmin: -1.5708, qmax: 1.5708}
+    - {alpha: -1.5708, A: 0.0, D: 0.0,    type: revolute,  offset: -1.5708, qmin: -0.76794, qmax: 1.1344}
+    - {alpha: 1.5708,  A: 0.0, D: 0.0,    type: prismatic, offset: -0.3822, qmin: 0.0, qmax: 0.255}
+    - {alpha: 0.0,     A: 0.0, D: 0.3829, type: revolute,  offset: 0.0,     qmin: -1.552, qmax: 1.552}
+  # tool offset: +90 deg about z (all Classic scopes); then UP: -30 deg about
+  # x, DOWN: +30 deg about x; STRAIGHT: none
+  tool_offset_rotation: [[0, 1, 0], [-1, 0, 0], [0, 0, 1]]
+  scope_tilt_deg: {straight: 0.0, up: -30.0, down: 30.0}
+  mounting_pitch_rad: -0.785398     # ECM_KIN_SIMULATED_STRAIGHT.json, Classic default
