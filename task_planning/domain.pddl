@@ -1,0 +1,91 @@
+(define (domain needle-threading)
+
+(:requirements :strips :typing)
+
+; similar to classes in python
+(:types
+    arm
+    needle
+)
+
+; boolean facts about the environment
+; ?a represents a variable that can be assigned any object of its type
+(:predicates
+
+    ; Thread ownership
+    (holding ?a - arm)
+    (empty ?a - arm)
+
+    ; Arm positions
+    (at-entry ?a - arm ?n - needle)
+    (at-exit ?a - arm ?n - needle)
+
+    ; Arm reachability
+    (reachable-entry ?a - arm ?n - needle)
+    (reachable-exit ?a - arm ?n - needle)
+
+    ; Needle state
+    (unthreaded ?n - needle)
+    (inserted ?n - needle)
+    (threaded ?n - needle)
+
+    ; Thread handoff state
+    (pushed-by ?a - arm ?n - needle)
+    (received-by ?a - arm ?n - needle)
+
+    ; Needle ordering
+    (can-thread ?n - needle)
+    (next-needle ?n1 - needle ?n2 - needle)
+
+    ; Arm distinction
+    (different-arm ?a1 - arm ?a2 - arm)
+
+    ; Arm movement state
+    (available ?a - arm)
+    (initial-position ?a - arm)
+    (at-insertion ?a - arm ?n - needle)
+
+)
+
+; pushes the thread through the needle eye
+(:action push
+
+    :parameters (?a - arm ?n - needle)
+
+    :precondition (and (holding ?a)(at-entry ?a ?n)(reachable-entry ?a ?n)(unthreaded ?n)(can-thread ?n))
+
+    :effect (and (inserted ?n)(pushed-by ?a ?n)(not (unthreaded ?n))(not (at-entry ?a ?n))(at-insertion ?a ?n))
+)
+
+; moves the specified arm to the entry point
+(:action move-entry
+
+    :parameters(?a - arm ?n - needle)
+
+    :precondition(and (holding ?a)(available ?a)(initial-position ?a)(reachable-entry ?a ?n)(unthreaded ?n)(can-thread ?n))
+
+    :effect(and (at-entry ?a ?n)(not (initial-position ?a))(not (available ?a)))
+)
+; moves specified arm to the exit point
+(:action move-exit 
+
+    :parameters(?a - arm ?n - needle)
+    :precondition(and (empty ?a)(available ?a)(initial-position ?a)(reachable-exit ?a ?n)(can-thread ?n))
+    :effect(and (at-exit ?a ?n)(not (initial-position ?a))(not (available ?a)))
+)
+; grasps the thread from the exit point after inserting
+(:action grasp
+
+    :parameters (?a1 - arm ?a2 - arm ?n - needle)
+    :precondition(and (different-arm ?a1 ?a2)(holding ?a1)(empty ?a2)(inserted ?n)(at-insertion ?a1 ?n)(pushed-by ?a1 ?n)(at-exit ?a2 ?n)(reachable-exit ?a2 ?n)(can-thread ?n))
+    :effect(and (received-by ?a2 ?n)(holding ?a2)(not (empty ?a2)))
+)
+; pushing arm releases the thread
+(:action release
+    :parameters(?a1 - arm ?a2 - arm ?n - needle)
+    :precondition(and (different-arm ?a1 ?a2)(holding ?a1)(holding ?a2)(inserted ?n)(can-thread ?n)(pushed-by ?a1 ?n)(received-by ?a2 ?n)(at-insertion ?a1 ?n)(at-exit ?a2 ?n))
+    :effect(and (not (holding ?a1))(empty ?a1))
+)
+
+)
+
