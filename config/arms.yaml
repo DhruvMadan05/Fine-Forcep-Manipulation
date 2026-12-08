@@ -23,4 +23,14 @@ arms:
     namespace: /ambf/env/psm2/
     world_offset: {x: -0.25, y: 0.0, z: -0.65}
 
-  
+# Optional: put each arm named in a two_psm.py placement at that placement's
+# RCM pose, relative to the needle bracket where its ADF puts it in the world.
+# Those arms ignore world_offset (and yaw_offset_deg). Remove this section to
+# go back to the offsets above. The recommended placement is eye_table_clear
+# (results/reachability/two_psm/recommendation.md).
+placement:
+  file: results/reachability/two_psm/eye_table_clear/placement.yaml
+  bracket_adf: adf/task1/needle_bracket.yaml
+  # widen the outer pitch to the dVRK's +-53 deg (stock AMBF: -35..44 deg),
+  # as the placement search and the sim validation assumed
+  dvrk_pitch_limits: true
