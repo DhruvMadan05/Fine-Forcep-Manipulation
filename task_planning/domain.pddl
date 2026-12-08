@@ -86,6 +86,25 @@
     :precondition(and (different-arm ?a1 ?a2)(holding ?a1)(holding ?a2)(inserted ?n)(can-thread ?n)(pushed-by ?a1 ?n)(received-by ?a2 ?n)(at-insertion ?a1 ?n)(at-exit ?a2 ?n))
     :effect(and (not (holding ?a1))(empty ?a1))
 )
-
+; threads thread through needle eye
+; ensures arms are not in pushing, insertion, or receiving phases
+(:action thread-needle-through
+    :parameters(?a1 - arm ?a2 - arm ?n - needle)
+    :precondition(and (different-arm ?a1 ?a2)(pushed-by ?a1 ?n)(holding ?a2)(inserted ?n)(empty ?a1)(can-thread ?n)(received-by ?a2 ?n)(at-insertion ?a1 ?n)(at-exit ?a2 ?n))
+    :effect(and (threaded ?n)(not (inserted ?n))(not (pushed-by ?a1 ?n))(not (received-by ?a2 ?n))(not (at-exit ?a2 ?n))(at-pull-through ?a2 ?n))
+    )
+; moves pushing arm away from needle
+(:action move-back-pushing
+    :parameters(?a - arm ?n - needle)
+    :precondition(and (empty ?a)(threaded ?n)(at-insertion ?a ?n))
+    :effect(and (available ?a)(not (at-insertion ?a ?n)))
+    )
 )
+; moves receiving arm away from needle
+(:action retreat-receiving-arm
+    :parameters(?a - arm ?n - needle)
 
+    :precondition(and (holding ?a)(threaded ?n)(at-pull-through ?a ?n))
+
+    :effect(and (available ?a)(not (at-pull-through ?a ?n)))
+)
