@@ -15,6 +15,12 @@ environment variables, so the symlink is what keeps the generated ADFs free
 of machine-specific paths: the only place the AMBF location lives is
 AMBF_WS in .env, and the symlink is recreated from it on every run.
 
+If config/arms.yaml has a "placement" section, each arm named in that
+placement file (a two_psm.py result's placement.yaml) is instead moved so its
+RCM frame sits at the placement's pose relative to the needle bracket, as
+the bracket's own ADF places it in the world; world_offset and
+yaw_offset_deg are then ignored for that arm.
+
 Run directly to (re)generate everything; prints the comma-separated list of
 generated file paths on the last line of stdout, for use by launch_sim.sh.
 """
@@ -25,7 +31,9 @@ import sys
 import math
 from pathlib import Path
 
+import numpy as np
 import yaml
+from scipy.spatial.transform import Rotation
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 GENERATED_DIR = REPO_ROOT / "adf" / "generated"
@@ -85,7 +93,61 @@ def overwrite_namespaces(node, new_namespace):
             overwrite_namespaces(item, new_namespace)
 
 
-def generate_one(ambf_ws: Path, arm: dict, out_dir: Path) -> Path:
+# dVRK PSM outer-pitch range (rad); AMBF's stock PSM allows only -0.61..0.77,
+# narrower than the range the placement search assumed
+DVRK_PITCH = 0.925025
+
+
+def ambf_T(loc):
+    """AMBF location (position, r/p/y) -> 4x4 transform."""
+    p, o = loc["position"], loc.get("orientation", {"r": 0.0, "p": 0.0, "y": 0.0})
+    T = np.eye(4)
+    T[:3, :3] = Rotation.from_euler("xyz", [o["r"], o["p"], o["y"]]).as_matrix()
+    T[:3, 3] = [p["x"], p["y"], p["z"]]
+    return T
+
+
+def ambf_loc(T):
+    r, p, y = Rotation.from_matrix(T[:3, :3]).as_euler("xyz")
+    return {"position": {"x": float(T[0, 3]), "y": float(T[1, 3]), "z": float(T[2, 3])},
+            "orientation": {"r": float(r), "p": float(p), "y": float(y)}}
+
+
+def load_placement(cfg: dict):
+    """arms.yaml "placement" section -> ({arm name: world RCM transform}, settings)."""
+    sec = cfg.get("placement")
+    if not sec:
+        return {}, {}
+    pl = yaml.safe_load((REPO_ROOT / sec["file"]).read_text())
+    bracket = yaml.safe_load((REPO_ROOT / sec["bracket_adf"]).read_text())
+    T_bracket = ambf_T(bracket[bracket["bodies"][0]]["location"])
+    out = {}
+    for name, arm in pl["arms"].items():
+        f = arm["bracket_frame"]
+        T = np.eye(4)
+        # same convention as two_psm.py: R = Rz(yaw) Ry(tilt_y) Rx(tilt_x)
+        T[:3, :3] = Rotation.from_euler(
+            "ZYX", [f["yaw_deg"], f["tilt_y_deg"], f["tilt_x_deg"]], degrees=True).as_matrix()
+        T[:3, 3] = [f["x"], f["y"], f["z"]]
+        out[name] = T_bracket @ T
+    return out, sec
+
+
+def place_at_rcm(doc: dict, root_body: str, T_rcm: np.ndarray, dvrk_pitch: bool):
+    """Move every body so the root body (the RCM frame, as in the sim validation)
+    lands on T_rcm; optionally widen the outer pitch to the dVRK's range."""
+    T_move = T_rcm @ np.linalg.inv(ambf_T(doc[f"BODY {root_body}"]["location"]))
+    for body_key in doc.get("bodies", []):
+        body = doc.get(body_key)
+        if isinstance(body, dict) and "location" in body:
+            body["location"] = ambf_loc(T_move @ ambf_T(body["location"]))
+    if dvrk_pitch:
+        lim = doc["JOINT yaw link-pitch back link"]["joint limits"]
+        lim["low"], lim["high"] = -DVRK_PITCH, DVRK_PITCH
+
+
+def generate_one(ambf_ws: Path, arm: dict, out_dir: Path, T_rcm=None,
+                 dvrk_pitch=False) -> Path:
     src_path = stock_model_path(ambf_ws, arm["source_model"])
     with open(src_path) as f:
         doc = yaml.safe_load(f)
@@ -107,6 +169,15 @@ def generate_one(ambf_ws: Path, arm: dict, out_dir: Path) -> Path:
             doc[key] = f"{MODELS_LINK_NAME}/{inside.as_posix()}/"
 
     overwrite_namespaces(doc, arm["namespace"])
+
+    if T_rcm is not None:
+        place_at_rcm(doc, arm["root_body"], T_rcm, dvrk_pitch)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        out_path = out_dir / f"{arm['name']}.yaml"
+        with open(out_path, "w") as f:
+            yaml.dump(doc, f, sort_keys=False)
+        print(f"{arm['name']}: placed at its RCM pose from the placement file", file=sys.stderr)
+        return out_path
 
     # ---------------------------------------------------------
     # ORIGINAL POSITION OFFSET CODE
@@ -199,7 +270,9 @@ def main():
     ambf_ws = get_ambf_ws()
 
     with open(args.arms_config) as f:
-        arms = yaml.safe_load(f)["arms"]
+        cfg = yaml.safe_load(f)
+    arms = cfg["arms"]
+    rcm_poses, placement = load_placement(cfg)
 
     out_dir = Path(args.out_dir)
     link_ambf_models(ambf_ws, out_dir)
@@ -207,7 +280,8 @@ def main():
     generated = []
 
     for arm in arms:
-        out_path = generate_one(ambf_ws, arm, out_dir)
+        out_path = generate_one(ambf_ws, arm, out_dir, rcm_poses.get(arm["name"]),
+                                placement.get("dvrk_pitch_limits", False))
         print(f"Generated {out_path}", file=sys.stderr)
         generated.append(str(out_path))
 

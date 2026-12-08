@@ -36,7 +36,12 @@ machine-specific gets committed.
 - `config/arms.yaml` — declares the 4 arms spawned for dev/testing: `psm1`,
   `psm2`, `mtm1`, `mtm2`. Each entry names the stock AMBF model it's based
   on (`psm` or `mtm`), a unique ROS namespace, and a world-space offset so
-  the two copies of each model don't spawn on top of each other.
+  the two copies of each model don't spawn on top of each other. Its
+  `placement:` section instead puts `psm1` and `psm2` at a two-PSM placement's
+  RCM poses around the needle bracket. It currently uses the recommended
+  `eye_table_clear`, so `launch_sim.sh` opens with the arms there. It also
+  widens the PSM's outer pitch to the dVRK's ±53°, as the placement search
+  assumed. Delete the section to go back to the offsets.
 - `scripts/env.sh` — source this (`source scripts/env.sh`) to load `.env`
   and source ROS 2 + the AMBF workspace it points at. Every other script
   below assumes this has been sourced, or sources it itself.
