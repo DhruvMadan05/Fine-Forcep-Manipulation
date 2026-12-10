@@ -49,10 +49,11 @@
 
 ; pushes the thread through the needle eye
 (:action push
-
-    :parameters (?a - arm ?n - needle)
-    :precondition (and (holding ?a)(at-entry ?a ?n)(reachable-entry ?a ?n)(unthreaded ?n)(can-thread ?n))
-    :effect (and (inserted ?n)(pushed-by ?a ?n)(not (unthreaded ?n))(not (at-entry ?a ?n))(at-insertion ?a ?n))
+    :parameters (?a1 - arm ?a2 - arm ?n - needle)
+    :precondition (and (different-arm ?a1 ?a2)(holding ?a1)(empty ?a2)(at-entry ?a1 ?n)(at-exit ?a2 ?n)(reachable-entry ?a1 ?n)
+        (unthreaded ?n)(can-thread ?n))
+    :effect (and (inserted ?n)(pushed-by ?a1 ?n)(not (unthreaded ?n))(not (at-entry ?a1 ?n))
+        (at-insertion ?a1 ?n))
 )
 ; moves the specified arm to the entry point
 (:action move-entry
