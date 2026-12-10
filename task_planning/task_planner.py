@@ -444,29 +444,29 @@ if __name__ == "__main__":
         needle_order=None
     )
 
-# initializes task planner
-task_planner = TaskPlanner(environment)
+    # initializes task planner
+    task_planner = TaskPlanner(environment)
 
 
-# selects best task plan
-best_configuration = task_planner.select_best_plan()
+    # selects best task plan
+    best_configuration = task_planner.select_best_plan()
 
-if best_configuration is None:
+    if best_configuration is None:
 
-    print("No feasible plan found")
+        print("No feasible plan found")
 
-else:
+    else:
 
-    print("\nBest needle order:")
-    print(best_configuration["needle_order"])
+        print("\nBest needle order:")
+        print(best_configuration["needle_order"])
 
-    print("\nBest threading directions:")
-    print(best_configuration["direction_combination"])
+        print("\nBest threading directions:")
+        print(best_configuration["direction_combination"])
 
-    print("\nBest plan cost:")
-    print(f"{best_configuration['cost']:.4f} meters")
+        print("\nBest plan cost:")
+        print(f"{best_configuration['cost']:.4f} meters")
 
-    print("\nBest task plan:")
+        print("\nBest task plan:")
 
-    for action in best_configuration["plan"]:
-        print(action)
+        for action in best_configuration["plan"]:
+            print(action)
