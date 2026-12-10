@@ -1,0 +1,208 @@
+'Communicator between AMBF and python code'
+
+import time
+import numpy as np
+from ambf_client import Client
+
+from .transforms import (
+    quaternion_to_rotation_matrix,
+    create_homogeneous_transformation_matrix
+)
+class RobotInterface:
+    def __init__(self):
+
+        self.client = Client("motion_planner")
+
+        self.arms = {}
+
+        self.arm_object_names = {
+            "psm1": "psm1/baselink", 
+            "psm2": "psm2/baselink"
+        }
+
+    def connect(self, timeout = 10.0):
+        self.client.connect() #Connects to ambf
+
+        for arm_id, object_name in self.arm_object_names.items(): #Iterates through both Psms and 
+
+            deadline = time.monotonic() + timeout
+
+            handle = None
+
+            while time.monotonic() < deadline:
+                handle = self.client.get_obj_handle(object_name) #Sets the handle variable to the object handle of the psm
+               
+                if handle is not None: #if arm is successfully found break
+                    break
+
+                time.sleep(0.2)
+
+            handle = self.client.get_obj_handle(object_name) #Try to get the handle one more time after the timeout
+
+            if handle is None:
+                raise RuntimeError( f"could not connect to {arm_id}")
+            
+            self.arms[arm_id] = handle #sets the key "psmX" to the object handle in the arms dictionary
+            
+            print(f"connected to arm{arm_id}")
+
+
+    def get_joint_names(self,arm_id, timeout = 10 ): #returns all the joints belonging to a specific arm 
+
+        arm_handle = self.arms[arm_id] #grabs handle for arm
+
+        deadline = time.monotonic() + timeout 
+
+        while time.monotonic() < deadline: #Attempts to grab joint names for at most 10 seconds
+
+            joint_names = arm_handle.get_joint_names()
+
+            if  joint_names:
+                break
+            time.sleep(0.2) #sleeps .2 seconds and tries again if joint names arent found
+               
+
+        if not joint_names: #raises error if names not found
+            raise RuntimeError(f"could not find arm: {arm_id} joint names") 
+
+        return joint_names
+
+    def get_joint_positions(self, arm_id): #Returns all joint positions for a given arm 
+
+        arm_handle = self.arms[arm_id] #grabs handle for arm 
+
+        joint_names = self.get_joint_names(arm_id) #grabs joint names for specified arm
+
+        joint_positions = []
+
+        for joint_name in joint_names: # Iterates through each name, gets its position, and appends it to the joint_positions list 
+            position = arm_handle.get_joint_pos(joint_name)
+            joint_positions.append(position)
+
+        joint_positions_array = np.array(joint_positions)
+
+        return joint_positions_array
+
+    def set_joint_positions(self, arm_id, positions): #Takes in arm is and a list of joint positions corresponding to the joints in this order: ['baselink-yawlink', 'maininsertionlink-toolrolllink', 'pitchendlink-maininsertionlink', 'toolpitchlink-toolgripper1link', 'toolpitchlink-toolgripper2link', 'toolrolllink-toolpitchlink', 'yawlink-pitchbacklink'] and actuates teh joints to those positions
+        
+        arm_handle = self.arms[arm_id] #grabs handle for arm 
+
+        joint_names = self.get_joint_names(arm_id) #grabs joint names for specified arm
+
+        if len(positions) != len(joint_names): #Ensures right number of positions are passed 
+            raise ValueError(f"incorrect number of positions passed")
+        i = 0
+        
+        for joint_name in joint_names: #Iterates through joint names and commands it to its corresponding position passed  in the function parameter
+
+            arm_handle.set_joint_pos(joint_name, positions[i])
+
+            i+=1
+
+    def get_link_pose(self, arm_id, link_name): #takes in an arm id and a link name and returns its pose in world frame 
+        
+        link_handle = self.client.get_obj_handle(f"{arm_id}/{link_name}")
+        if not link_handle:
+            raise RuntimeError(f"{link_name} handle cannot be found")
+        
+        pos =  link_handle.get_pos()
+
+        position = np.array([pos.x, pos.y, pos.z])
+
+        rot = link_handle.get_rot()
+
+        orientation = np.array([rot.x, rot.y, rot.z, rot.w])
+
+
+        return position, orientation#Orientation is in quaternion form
+    
+
+    def get_link_transform(self, arm_id, linkname):# Returns the 4x4 homogeneous transformation matrix from the specified link frame to the world frame.
+
+        link_pos, link_rot = self.get_link_pose(arm_id,linkname)
+
+        rot_matrix = quaternion_to_rotation_matrix(link_rot)
+
+        transformation_matrix = create_homogeneous_transformation_matrix(link_pos,rot_matrix)
+        
+        return transformation_matrix
+
+    def world_to_base(self,arm_id, T_goal_to_world): #Takes in a Transformation from goal to world ( given by task planner) and changes it to goal to robot base frame
+    
+        T_base_to_world = self.get_link_transform(arm_id, "baselink")
+        
+        T_world_to_base = np.linalg.inv(T_base_to_world)
+
+        T_goal_to_base = T_world_to_base @ T_goal_to_world
+
+        return T_goal_to_base
+
+    def base_to_world(self, arm_id, T_goal_to_base): #Takes in a Transformation from goal to base and changes it to goal to world
+
+        T_base_to_world = self.get_link_transform(arm_id, "baselink")
+
+        T_goal_to_world = T_base_to_world @ T_goal_to_base
+
+        return T_goal_to_world
+
+    def ambf_to_planner_joints(self, q_ambf):  # Converts AMBF's seven joint positions into the motion planner's six joint positions.
+
+        if len(q_ambf) != 7:
+            raise ValueError ("incorrect number of joint parameters")
+        yaw = q_ambf[0]
+        roll = q_ambf[1]
+        insertion = q_ambf[2]
+        gripper_1 = q_ambf[3]
+        gripper_2 = q_ambf[4]
+        wrist_pitch = q_ambf[5]
+        pitch = q_ambf[6]
+
+        wrist_yaw = (gripper_1 - gripper_2)/2
+
+        q_mp = np.array([yaw, pitch, insertion, roll, wrist_pitch, wrist_yaw])
+
+        return q_mp
+
+    def planner_to_ambf_joints(self, q_mp):# Converts the motion planner's six joint positions into AMBF's seven joint positions with closed jaws.
+
+        if len(q_mp) != 6:
+            raise ValueError("Incorrect number of joint parameters")
+
+        yaw = q_mp[0]
+        pitch = q_mp[1]
+        insertion = q_mp[2]
+        roll = q_mp[3]
+        wrist_pitch = q_mp[4]
+        wrist_yaw = q_mp[5]
+
+        gripper_1 = wrist_yaw
+        gripper_2 = -wrist_yaw
+
+        q_ambf = np.array([yaw, roll, insertion, gripper_1,
+                        gripper_2, wrist_pitch, pitch])
+
+        return q_ambf
+
+    def get_planner_joint_positions(self, arm_id): # Retrieves the robot's current joint positions in planner order.
+
+        joint_positions_in_ambf = self.get_joint_positions(arm_id)
+
+        joint_positions_in_mp = self.ambf_to_planner_joints(joint_positions_in_ambf)
+
+        return joint_positions_in_mp
+
+    def set_planner_joint_positions(self, arm_id, q_mp): #Sets joint positions for an arm in mp format
+
+        mp_joints_in_ambf = self.planner_to_ambf_joints(q_mp)
+
+        self.set_joint_positions(arm_id, mp_joints_in_ambf)
+
+        
+
+
+
+        
+
+
+
+
