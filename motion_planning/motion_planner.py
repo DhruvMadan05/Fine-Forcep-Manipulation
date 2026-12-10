@@ -21,13 +21,15 @@ class MotionPlanner:
         self.setup.setPlanner(self.planner) #Tells SimpleSetup to use the RRT-Connect Planner
 
 
-    def plan_joint_path(self, q_start, q_goal): # Generates a joint-space path between two robot configurations.
+    def plan_joint_path(self, q_start, q_goal, is_collision_free=None): # Generates a joint-space path between two robot configurations. is_collision_free: optional function q -> bool (e.g. CollisionChecker.is_collision_free)
 
         if not self.configSpace.is_within_bounds(q_start):
             raise ValueError("Starting joint configuration is not in bounds")
 
         if not self.configSpace.is_within_bounds(q_goal):
                 raise ValueError("Goal joint configuration is not in bounds")
+
+        self.configSpace.collision_checker = is_collision_free #used by is_state_valid
 
         self.setup.clear() #clears any previous planning results
 

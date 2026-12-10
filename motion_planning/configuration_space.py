@@ -31,6 +31,8 @@ class ConfigurationSpace:
             1.39626
         ])
 
+        self.collision_checker = None #Optional function q_mp -> True if collision free (see collision_checker.py)
+
 
     def is_within_bounds(self, q_mp): # Checks whether all joint positions are within their allowable limits.
 
@@ -84,6 +86,12 @@ class ConfigurationSpace:
 
             q_mp = np.array([state1,state2,state3, state4,state5,state6])
 
-            return self.is_within_bounds(q_mp)
+            if not self.is_within_bounds(q_mp):
+                return False
+
+            if self.collision_checker is not None and not self.collision_checker(q_mp):
+                return False
+
+            return True
                  
     
