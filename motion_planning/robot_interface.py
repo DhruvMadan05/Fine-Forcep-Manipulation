@@ -8,6 +8,17 @@ from .transforms import (
     quaternion_to_rotation_matrix,
     create_homogeneous_transformation_matrix
 )
+# AMBF joint names in the order ambf_to_planner_joints / planner_to_ambf_joints use
+AMBF_JOINT_NAMES = [
+    "baselink-yawlink",
+    "maininsertionlink-toolrolllink",
+    "pitchendlink-maininsertionlink",
+    "toolpitchlink-toolgripper1link",
+    "toolpitchlink-toolgripper2link",
+    "toolrolllink-toolpitchlink",
+    "yawlink-pitchbacklink"
+]
+
 class RobotInterface:
     def __init__(self):
 
@@ -45,6 +56,10 @@ class RobotInterface:
                 raise RuntimeError( f"could not connect to {arm_id}")
             
             self.arms[arm_id] = handle #sets the key "psmX" to the object handle in the arms dictionary
+
+            missing = set(AMBF_JOINT_NAMES) - set(self.get_joint_names(arm_id)) #waits for joint data and checks every expected joint exists
+            if missing:
+                raise RuntimeError(f"{arm_id} is missing joints {sorted(missing)}")
             
             print(f"connected to arm{arm_id}")
 
@@ -73,7 +88,7 @@ class RobotInterface:
 
         arm_handle = self.arms[arm_id] #grabs handle for arm 
 
-        joint_names = self.get_joint_names(arm_id) #grabs joint names for specified arm
+        joint_names = AMBF_JOINT_NAMES #fixed order expected by ambf_to_planner_joints
 
         joint_positions = []
 
@@ -89,7 +104,7 @@ class RobotInterface:
         
         arm_handle = self.arms[arm_id] #grabs handle for arm 
 
-        joint_names = self.get_joint_names(arm_id) #grabs joint names for specified arm
+        joint_names = AMBF_JOINT_NAMES #fixed order expected by planner_to_ambf_joints
 
         if len(positions) != len(joint_names): #Ensures right number of positions are passed 
             raise ValueError(f"incorrect number of positions passed")
