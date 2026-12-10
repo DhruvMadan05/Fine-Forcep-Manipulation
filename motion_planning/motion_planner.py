@@ -16,12 +16,14 @@ class MotionPlanner:
 
         self.setup.setStateValidityChecker(self.configSpace.is_state_valid) #Tells it what function to use to see if a state is valid
 
+        self.setup.getSpaceInformation().setStateValidityCheckingResolution(0.003) #check edges every 0.3% of the space extent (~0.025 rad) so thin parts can't pass through each other
+
         self.planner = og.RRTConnect(self.setup.getSpaceInformation())#Create the RRT Connect Planner
 
         self.setup.setPlanner(self.planner) #Tells SimpleSetup to use the RRT-Connect Planner
 
 
-    def plan_joint_path(self, q_start, q_goal, is_collision_free=None): # Generates a joint-space path between two robot configurations. is_collision_free: optional function q -> bool (e.g. CollisionChecker.is_collision_free)
+    def plan_joint_path(self, q_start, q_goal, is_collision_free=None, timeout=5.0): # Generates a joint-space path between two robot configurations. is_collision_free: optional function q -> bool (e.g. CollisionChecker.is_collision_free); timeout in seconds
 
         if not self.configSpace.is_within_bounds(q_start):
             raise ValueError("Starting joint configuration is not in bounds")
@@ -31,33 +33,32 @@ class MotionPlanner:
 
         self.configSpace.collision_checker = is_collision_free #used by is_state_valid
 
+        if is_collision_free is not None and not is_collision_free(q_start):
+            print("Starting joint configuration is in collision")
+            return None
+
+        if is_collision_free is not None and not is_collision_free(q_goal):
+            print("Goal joint configuration is in collision")
+            return None
+
         self.setup.clear() #clears any previous planning results
 
         start_state = self.space.allocState() #Creates an OMPL state object for starting position
         goal_state = self.space.allocState() #Creates an OMPL state object for goal position
 
-        i = 0
-
-        for q in q_start: #populate both OMPL states
-             start_state[i] = float(q)
-             i+=1
-
-
-        i = 0     
-
-        for q in q_goal:
-                     goal_state[i] = float(q)
-                     i+=1
+        for i in range(self.configSpace.dimension): #populate both OMPL states in scaled joints
+             start_state[i] = float(q_start[i] * self.configSpace.scale[i])
+             goal_state[i] = float(q_goal[i] * self.configSpace.scale[i])
 
         self.setup.setStartAndGoalStates(start_state, goal_state)#register the start and goal state
 
-        self.setup.solve(5.0) #Attempts to solve for 5 seconds
+        self.setup.solve(timeout) #Attempts to solve for timeout seconds
 
         if self.setup.haveExactSolutionPath():
             print("Path found successfully")
 
         else:
-            print("Failed to find an exact path")
+            print(f"Failed to find an exact path within {timeout} s")
             return None
 
         self.setup.simplifySolution() #removes any uneccesary movement
@@ -75,7 +76,7 @@ class MotionPlanner:
 
             for j in range(self.configSpace.dimension):
 
-                joint_pos.append(state[j])
+                joint_pos.append(state[j] / self.configSpace.scale[j]) #scaled -> joints
 
             joint_path.append(joint_pos)
 

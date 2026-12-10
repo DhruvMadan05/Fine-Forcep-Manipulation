@@ -31,6 +31,9 @@ class ConfigurationSpace:
             1.39626
         ])
 
+        # OMPL works in scaled joints so insertion (m) and the rotations (rad) count comparably in distances: 1 rad ~ 0.1 m
+        self.scale = np.array([1.0, 1.0, 10.0, 1.0, 1.0, 1.0])
+
         self.collision_checker = None #Optional function q_mp -> True if collision free (see collision_checker.py)
 
 
@@ -52,23 +55,23 @@ class ConfigurationSpace:
 
         vector_bounds = ob.RealVectorBounds(self.dimension)
 
-        vector_bounds.setLow(0, self.lower_bounds[0])
-        vector_bounds.setHigh(0, self.upper_bounds[0])
+        vector_bounds.setLow(0, self.lower_bounds[0] * self.scale[0])
+        vector_bounds.setHigh(0, self.upper_bounds[0] * self.scale[0])
 
-        vector_bounds.setLow(1, self.lower_bounds[1])
-        vector_bounds.setHigh(1, self.upper_bounds[1])
+        vector_bounds.setLow(1, self.lower_bounds[1] * self.scale[1])
+        vector_bounds.setHigh(1, self.upper_bounds[1] * self.scale[1])
 
-        vector_bounds.setLow(2, self.lower_bounds[2])
-        vector_bounds.setHigh(2, self.upper_bounds[2])
+        vector_bounds.setLow(2, self.lower_bounds[2] * self.scale[2])
+        vector_bounds.setHigh(2, self.upper_bounds[2] * self.scale[2])
 
-        vector_bounds.setLow(3, self.lower_bounds[3])
-        vector_bounds.setHigh(3, self.upper_bounds[3])
+        vector_bounds.setLow(3, self.lower_bounds[3] * self.scale[3])
+        vector_bounds.setHigh(3, self.upper_bounds[3] * self.scale[3])
 
-        vector_bounds.setLow(4, self.lower_bounds[4])
-        vector_bounds.setHigh(4, self.upper_bounds[4])
+        vector_bounds.setLow(4, self.lower_bounds[4] * self.scale[4])
+        vector_bounds.setHigh(4, self.upper_bounds[4] * self.scale[4])
 
-        vector_bounds.setLow(5, self.lower_bounds[5])
-        vector_bounds.setHigh(5, self.upper_bounds[5])
+        vector_bounds.setLow(5, self.lower_bounds[5] * self.scale[5])
+        vector_bounds.setHigh(5, self.upper_bounds[5] * self.scale[5])
 
         state_space.setBounds(vector_bounds)
 
@@ -84,7 +87,7 @@ class ConfigurationSpace:
             state5 = state[4]
             state6 = state[5]
 
-            q_mp = np.array([state1,state2,state3, state4,state5,state6])
+            q_mp = np.array([state1,state2,state3, state4,state5,state6]) / self.scale #OMPL state -> joints
 
             if not self.is_within_bounds(q_mp):
                 return False
