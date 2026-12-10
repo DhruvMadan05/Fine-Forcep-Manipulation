@@ -8,6 +8,17 @@ from .transforms import (
     quaternion_to_rotation_matrix,
     create_homogeneous_transformation_matrix
 )
+# AMBF joint names in the order ambf_to_planner_joints / planner_to_ambf_joints use
+AMBF_JOINT_NAMES = [
+    "baselink-yawlink",
+    "maininsertionlink-toolrolllink",
+    "pitchendlink-maininsertionlink",
+    "toolpitchlink-toolgripper1link",
+    "toolpitchlink-toolgripper2link",
+    "toolrolllink-toolpitchlink",
+    "yawlink-pitchbacklink"
+]
+
 class RobotInterface:
     def __init__(self):
 
@@ -19,6 +30,8 @@ class RobotInterface:
             "psm1": "psm1/baselink", 
             "psm2": "psm2/baselink"
         }
+
+        self.jaw_angles = {"psm1": 0.0, "psm2": 0.0} #jaw opening (rad) applied on every joint command; 0 = closed
 
     def connect(self, timeout = 10.0):
         self.client.connect() #Connects to ambf
@@ -43,6 +56,10 @@ class RobotInterface:
                 raise RuntimeError( f"could not connect to {arm_id}")
             
             self.arms[arm_id] = handle #sets the key "psmX" to the object handle in the arms dictionary
+
+            missing = set(AMBF_JOINT_NAMES) - set(self.get_joint_names(arm_id)) #waits for joint data and checks every expected joint exists
+            if missing:
+                raise RuntimeError(f"{arm_id} is missing joints {sorted(missing)}")
             
             print(f"connected to arm{arm_id}")
 
@@ -71,7 +88,7 @@ class RobotInterface:
 
         arm_handle = self.arms[arm_id] #grabs handle for arm 
 
-        joint_names = self.get_joint_names(arm_id) #grabs joint names for specified arm
+        joint_names = AMBF_JOINT_NAMES #fixed order expected by ambf_to_planner_joints
 
         joint_positions = []
 
@@ -87,7 +104,7 @@ class RobotInterface:
         
         arm_handle = self.arms[arm_id] #grabs handle for arm 
 
-        joint_names = self.get_joint_names(arm_id) #grabs joint names for specified arm
+        joint_names = AMBF_JOINT_NAMES #fixed order expected by planner_to_ambf_joints
 
         if len(positions) != len(joint_names): #Ensures right number of positions are passed 
             raise ValueError(f"incorrect number of positions passed")
@@ -163,7 +180,7 @@ class RobotInterface:
 
         return q_mp
 
-    def planner_to_ambf_joints(self, q_mp):# Converts the motion planner's six joint positions into AMBF's seven joint positions with closed jaws.
+    def planner_to_ambf_joints(self, q_mp, jaw_angle=0.0):# Converts the motion planner's six joint positions into AMBF's seven joint positions, jaws opened by jaw_angle (0 = closed).
 
         if len(q_mp) != 6:
             raise ValueError("Incorrect number of joint parameters")
@@ -175,8 +192,9 @@ class RobotInterface:
         wrist_pitch = q_mp[4]
         wrist_yaw = q_mp[5]
 
-        gripper_1 = wrist_yaw
-        gripper_2 = -wrist_yaw
+        # gripper2's joint axis is flipped in AMBF, so g1 = w, g2 = -w is closed jaws yawed by w; each jaw then opens by half the jaw angle
+        gripper_1 = wrist_yaw + jaw_angle / 2
+        gripper_2 = -wrist_yaw + jaw_angle / 2
 
         q_ambf = np.array([yaw, roll, insertion, gripper_1,
                         gripper_2, wrist_pitch, pitch])
@@ -193,9 +211,15 @@ class RobotInterface:
 
     def set_planner_joint_positions(self, arm_id, q_mp): #Sets joint positions for an arm in mp format
 
-        mp_joints_in_ambf = self.planner_to_ambf_joints(q_mp)
+        mp_joints_in_ambf = self.planner_to_ambf_joints(q_mp, self.jaw_angles[arm_id])
 
         self.set_joint_positions(arm_id, mp_joints_in_ambf)
+
+    def set_jaw_angle(self, arm_id, jaw_angle): #Opens (jaw_angle > 0) or closes (0) an arm's jaws without moving the other joints
+
+        self.jaw_angles[arm_id] = jaw_angle
+
+        self.set_planner_joint_positions(arm_id, self.get_planner_joint_positions(arm_id))
 
         
 
