@@ -28,6 +28,7 @@
     (unthreaded ?n - needle)
     (inserted ?n - needle)
     (threaded ?n - needle)
+    (active-threading ?n - needle)
 
     ; Thread handoff state
     (pushed-by ?a - arm ?n - needle)
@@ -42,36 +43,29 @@
 
     ; Arm movement state
     (available ?a - arm)
-    (initial-position ?a - arm)
     (at-insertion ?a - arm ?n - needle)
-
+    (at-pull-through ?a - arm ?n - needle)
 )
 
 ; pushes the thread through the needle eye
 (:action push
-
-    :parameters (?a - arm ?n - needle)
-
-    :precondition (and (holding ?a)(at-entry ?a ?n)(reachable-entry ?a ?n)(unthreaded ?n)(can-thread ?n))
-
-    :effect (and (inserted ?n)(pushed-by ?a ?n)(not (unthreaded ?n))(not (at-entry ?a ?n))(at-insertion ?a ?n))
+    :parameters (?a1 - arm ?a2 - arm ?n - needle)
+    :precondition (and (different-arm ?a1 ?a2)(holding ?a1)(empty ?a2)(at-entry ?a1 ?n)(at-exit ?a2 ?n)(reachable-entry ?a1 ?n)
+        (unthreaded ?n)(can-thread ?n))
+    :effect (and (inserted ?n)(pushed-by ?a1 ?n)(not (unthreaded ?n))(not (at-entry ?a1 ?n))
+        (at-insertion ?a1 ?n))
 )
-
 ; moves the specified arm to the entry point
 (:action move-entry
-
     :parameters(?a - arm ?n - needle)
-
-    :precondition(and (holding ?a)(available ?a)(initial-position ?a)(reachable-entry ?a ?n)(unthreaded ?n)(can-thread ?n))
-
-    :effect(and (at-entry ?a ?n)(not (initial-position ?a))(not (available ?a)))
+    :precondition(and (holding ?a)(available ?a)(reachable-entry ?a ?n)(unthreaded ?n)(can-thread ?n))
+    :effect(and (at-entry ?a ?n)(not (available ?a)))
 )
 ; moves specified arm to the exit point
-(:action move-exit 
-
+(:action move-exit
     :parameters(?a - arm ?n - needle)
-    :precondition(and (empty ?a)(available ?a)(initial-position ?a)(reachable-exit ?a ?n)(can-thread ?n))
-    :effect(and (at-exit ?a ?n)(not (initial-position ?a))(not (available ?a)))
+    :precondition(and (empty ?a)(available ?a)(reachable-exit ?a ?n)(can-thread ?n)(active-threading ?n))
+    :effect(and (at-exit ?a ?n)(not (available ?a)))
 )
 ; grasps the thread from the exit point after inserting
 (:action grasp
@@ -87,24 +81,27 @@
     :effect(and (not (holding ?a1))(empty ?a1))
 )
 ; threads thread through needle eye
-; ensures arms are not in pushing, insertion, or receiving phases
 (:action thread-needle-through
     :parameters(?a1 - arm ?a2 - arm ?n - needle)
     :precondition(and (different-arm ?a1 ?a2)(pushed-by ?a1 ?n)(holding ?a2)(inserted ?n)(empty ?a1)(can-thread ?n)(received-by ?a2 ?n)(at-insertion ?a1 ?n)(at-exit ?a2 ?n))
-    :effect(and (threaded ?n)(not (inserted ?n))(not (pushed-by ?a1 ?n))(not (received-by ?a2 ?n))(not (at-exit ?a2 ?n))(at-pull-through ?a2 ?n))
-    )
+    :effect(and (threaded ?n)(not (inserted ?n))(not (pushed-by ?a1 ?n))(not (received-by ?a2 ?n))(not (at-exit ?a2 ?n))(at-pull-through ?a2 ?n)(not (active-threading ?n)))
+)
 ; moves pushing arm away from needle
 (:action move-back-pushing
     :parameters(?a - arm ?n - needle)
     :precondition(and (empty ?a)(threaded ?n)(at-insertion ?a ?n))
     :effect(and (available ?a)(not (at-insertion ?a ?n)))
     )
-)
 ; moves receiving arm away from needle
-(:action retreat-receiving-arm
+(:action move-back-receiving
     :parameters(?a - arm ?n - needle)
-
     :precondition(and (holding ?a)(threaded ?n)(at-pull-through ?a ?n))
-
     :effect(and (available ?a)(not (at-pull-through ?a ?n)))
+)
+;advances process to next needle
+(:action advance-needle
+    :parameters(?a1 - arm ?a2 - arm ?n1 - needle ?n2 - needle)
+    :precondition(and (different-arm ?a1 ?a2)(available ?a1)(available ?a2)(threaded ?n1)(can-thread ?n1)(next-needle ?n1 ?n2)(unthreaded ?n2))
+    :effect(and (not (can-thread ?n1))(can-thread ?n2)(active-threading ?n2))
+)
 )
