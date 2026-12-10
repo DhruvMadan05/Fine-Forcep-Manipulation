@@ -58,6 +58,8 @@ class MotionPlanner:
             print("Failed to find an exact path")
             return None
 
+        self.setup.simplifySolution() #removes any uneccesary movement
+
         solution = self.setup.getSolutionPath() #grabs solution
         num_waypoints = solution.getStateCount() #gets number of waypoints in solution
 
@@ -78,3 +80,21 @@ class MotionPlanner:
         joint_path = np.array(joint_path)
 
         return joint_path
+
+
+    def interpolate_path(self, joint_path): #Takes in a joint path and returns a path with intermediate configurations for smooth movement
+        
+        interpolated_path = []
+
+        interpolated_path.append(joint_path[0]) #Add starting waypoint
+
+        for i in range(len(joint_path)-1): #Add 11 waypoints inbetween every set of waypoints
+             
+             intermediate_points = np.linspace(joint_path[i],joint_path[i+1], 11)
+
+             interpolated_path.extend(intermediate_points[1:])
+
+        interpolated_path = np.array(interpolated_path)
+
+        return interpolated_path
+             
