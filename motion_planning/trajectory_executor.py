@@ -2,10 +2,11 @@ import time
 import numpy as np
 
 from .configuration_space import ConfigurationSpace
+from .robot_interface import RobotInterface
 
 class TrajectoryExecutor:
 
-    def __init__(self, robot):
+    def __init__(self, robot: RobotInterface):
 
         self.robot = robot #Allows communication with robot interface class
         self.configSpace = ConfigurationSpace()
@@ -25,7 +26,28 @@ class TrajectoryExecutor:
             0.01, 0.01, 0.001, 0.01, 0.01, 0.01
         ])
 
+    def execute_path(self, arm_id, joint_path):
+
+        if joint_path is  None:
+
+            return False
+
+        if joint_path.ndim != 2 or joint_path.shape[1] != 6:
+            return False
+
+        if len(joint_path) == 0:
+            return False
+
+        if not np.all(np.isfinite(joint_path)):
+            return False
+
+
+        q_current = self.robot.get_planner_joint_positions(arm_id) #gets current robot joint positions
 
         
+        
+            
+
+
 
         
