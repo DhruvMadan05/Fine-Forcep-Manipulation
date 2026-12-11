@@ -36,6 +36,16 @@ class ConfigurationSpace:
 
         self.collision_checker = None #Optional function q_mp -> True if collision free (see collision_checker.py)
 
+        # Below this insertion (m) the wrist is still inside the cannula (the wrist pitch axis leaves it at ~0.062 m in AMBF),
+        # so the wrist must stay straight there or the jaws jam against the cannula
+        self.min_wrist_insertion = 0.065
+        self.max_wrist_bend_in_cannula = 0.1 #rad, wrist pitch and wrist yaw
+
+
+    def is_wrist_clear_of_cannula(self, q_mp): # False if the wrist is bent while still inside the cannula
+
+        return q_mp[2] >= self.min_wrist_insertion or bool(np.all(np.abs(q_mp[4:6]) <= self.max_wrist_bend_in_cannula))
+
 
     def is_within_bounds(self, q_mp): # Checks whether all joint positions are within their allowable limits.
 
@@ -90,6 +100,9 @@ class ConfigurationSpace:
             q_mp = np.array([state1,state2,state3, state4,state5,state6]) / self.scale #OMPL state -> joints
 
             if not self.is_within_bounds(q_mp):
+                return False
+
+            if not self.is_wrist_clear_of_cannula(q_mp):
                 return False
 
             if self.collision_checker is not None and not self.collision_checker(q_mp):

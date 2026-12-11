@@ -33,6 +33,14 @@ class MotionPlanner:
 
         self.configSpace.collision_checker = is_collision_free #used by is_state_valid
 
+        if not self.configSpace.is_wrist_clear_of_cannula(q_start):
+            print("Starting joint configuration bends the wrist inside the cannula")
+            return None
+
+        if not self.configSpace.is_wrist_clear_of_cannula(q_goal):
+            print("Goal joint configuration bends the wrist inside the cannula")
+            return None
+
         if is_collision_free is not None and not is_collision_free(q_start):
             print("Starting joint configuration is in collision")
             return None
