@@ -69,9 +69,9 @@ def ring_clearance(points, centre, axis): # signed distance (m) of points (..., 
     return np.linalg.norm(np.maximum(q, 0.0), axis=-1) + np.minimum(q.max(axis=-1), 0.0)
 
 
-def tool_segments(robot, model, arm): # world (a, b, radius) of the jaw (to the very tip), wrist and shaft from the measured joints
+def tool_segments(robot, model, arm, read_joints): # world (a, b, radius) of the jaw (to the very tip), wrist and shaft from the measured joints
 
-    q = robot.get_planner_joint_positions(arm)
+    q = read_joints(arm)
     q[2] -= AMBF_INSERTION_OFFSET
     T = robot.get_link_transform(arm, "baselink")
     caps = arm_capsules(model, q[None], T[None, :3, :3], T[None, :3, 3], dict(CAPSULE_CONFIG, tip_clearance_m=0.0))
@@ -132,21 +132,30 @@ def run_trial(robot, noise_m, rng):
     record = {"noise_mm": 1e3 * noise_m, "handoffs": {}, "min_ring_clearance_mm": {}, "error": None}
     model = None
 
-    # clearance from the true rings, sampled as the executor commands the arms
+    # clearance from the true rings, sampled whenever the executor commands an arm or reads it while it settles
     set_joints = robot.set_planner_joint_positions
+    read_joints = robot.get_planner_joint_positions
     calls = [0]
 
-    def sampling_set(arm, q, *args, **kwargs):
-        set_joints(arm, q, *args, **kwargs)
+    def sample(arm):
         calls[0] += 1
         if model is None or calls[0] % SAMPLE_EVERY:
             return
-        segments = tool_segments(robot, model, arm)
+        segments = tool_segments(robot, model, arm, read_joints)
         for needle, eye in eyes.items():
             c, part = tool_clearance(segments, eye)
             key = f"{arm}-{needle}"
-            if c < record["min_ring_clearance_mm"].get(key, (np.inf,))[0]:
+            if 1e3 * c < record["min_ring_clearance_mm"].get(key, (np.inf,))[0]:
                 record["min_ring_clearance_mm"][key] = (1e3 * c, part)
+
+    def sampling_set(arm, q, *args, **kwargs):
+        set_joints(arm, q, *args, **kwargs)
+        sample(arm)
+
+    def sampling_read(arm, *args, **kwargs):
+        q = read_joints(arm, *args, **kwargs)
+        sample(arm)
+        return q
 
     # score each handoff when the receiving arm closes its jaws
     execute_command = TaskMotionInterface.execute_command
@@ -158,8 +167,8 @@ def run_trial(robot, noise_m, rng):
             push_tip = interface.read_tool_pose(pusher)[0]
             receive_tip = interface.read_tool_pose(receiver)[0]
             score = score_handoff(push_tip, receive_tip, eyes[needle], step["direction_world"])
-            clear = {arm: tool_clearance(tool_segments(robot, model, arm), eyes[needle]) for arm in (pusher, receiver)}
-            score["jaw_ring_clearance_mm"] = {arm: 1e3 * c for arm, (c, _) in clear.items()}
+            clear = {arm: tool_clearance(tool_segments(robot, model, arm, read_joints), eyes[needle]) for arm in (pusher, receiver)}
+            score["tool_ring_clearance_mm"] = {arm: 1e3 * c for arm, (c, _) in clear.items()}
             score["pusher"], score["receiver"] = pusher, receiver
             score["threaded"] = bool(score["opposite_sides"] and (score["margin_mm"] or -1) > 0 and min(c for c, _ in clear.values()) >= 0)
             record["handoffs"][needle] = score
@@ -174,6 +183,7 @@ def run_trial(robot, noise_m, rng):
 
     robot.get_object_transform = noisy_transform
     robot.set_planner_joint_positions = sampling_set
+    robot.get_planner_joint_positions = sampling_read
     TaskMotionInterface.execute_command = scoring_execute
     StateMachine.Enter_ERROR = recording_error
     from motion_planning.inverse_kinematics import PSMKinematics
@@ -186,7 +196,7 @@ def run_trial(robot, noise_m, rng):
         record["completed"] = False
         record["error"] = record["error"] or repr(error)
     finally:
-        del robot.get_object_transform, robot.set_planner_joint_positions
+        del robot.get_object_transform, robot.set_planner_joint_positions, robot.get_planner_joint_positions
         TaskMotionInterface.execute_command = execute_command
         StateMachine.Enter_ERROR = enter_error
 
@@ -208,7 +218,7 @@ def wilson(k, n, z=1.96): # 95% interval for a success rate
 
 def summarise(trials):
 
-    lines = ["| perception error | trials | task success (95% CI) | eyes threaded | off-centre mean / max (mm) | worst margin (mm) | worst jaw-ring clearance (mm) | worst tool-ring clearance in motion (mm) | time (min) |",
+    lines = ["| perception error | trials | task success (95% CI) | eyes threaded | off-centre mean / max (mm) | worst margin (mm) | worst tool-ring clearance at handoff (mm) | worst tool-ring clearance in motion (mm) | time (min) |",
              "|---|---|---|---|---|---|---|---|---|"]
     for noise in sorted({t["noise_mm"] for t in trials}):
         group = [t for t in trials if t["noise_mm"] == noise]
@@ -217,7 +227,7 @@ def summarise(trials):
         lo, hi = wilson(k, len(group))
         off = [h["off_centre_mm"] for h in handoffs if h["off_centre_mm"] is not None]
         margins = [h["margin_mm"] for h in handoffs if h["margin_mm"] is not None]
-        jaw = [c for h in handoffs for c in h["jaw_ring_clearance_mm"].values()]
+        jaw = [c for h in handoffs for c in h["tool_ring_clearance_mm"].values()]
         motion = [c for t in group for c, _ in t["min_ring_clearance_mm"].values()]
         fmt = lambda xs, f: f(xs) if xs else float("nan")
         lines.append(f"| {noise:.1f} mm | {len(group)} | {k}/{len(group)} ({100 * lo:.0f}–{100 * hi:.0f}%) | "
