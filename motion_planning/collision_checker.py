@@ -11,7 +11,7 @@ CAPSULE_CONFIG = {"shaft_radius_m": 0.0042, "wrist_radius_m": 0.0025, "tip_clear
 
 class CollisionChecker:
 
-    def __init__(self, robot, arm_id, other_arm_id, arm_clearance=0.005, table_z=None, table_center=(0.0, 0.0), table_half_size=0.30):
+    def __init__(self, robot, arm_id, other_arm_id, arm_clearance=0.005, table_z=None, table_center=(0.0, 0.0), table_half_size=0.30, scene=None):
 
         self.model = PSMKinematics.load()
 
@@ -19,6 +19,9 @@ class CollisionChecker:
 
         self.table_z = table_z #world height of the table top; None skips the table check
         self.table_half_size = table_half_size
+
+        self.scene = scene #optional SceneObstacles (bracket plates, eye hooks); checked in world coordinates
+        self.shift = np.array([table_center[0], table_center[1], 0.0])
 
         # Capsules are computed in a world frame shifted so the table is centred on the origin (what capsule_below expects)
         shift = np.array([table_center[0], table_center[1], 0.0])
@@ -65,5 +68,10 @@ class CollisionChecker:
 
         if self.table_z is not None and capsule_below(capsules, self.table_z, half_size=self.table_half_size)[0]:
             return False
+
+        if self.scene is not None:
+            world = {name: (a + self.shift, b + self.shift, r) for name, (a, b, r) in capsules.items()} #undo the table-centred shift
+            if not self.scene.is_clear(world):
+                return False
 
         return True

@@ -10,15 +10,20 @@ from interfaces import MotionResult
 from .collision_checker import CollisionChecker
 from .inverse_kinematics import InverseKinematics, AMBF_INSERTION_OFFSET
 from .motion_planner import MotionPlanner
+from .scene_obstacles import SceneObstacles
 from .trajectory_executor import TrajectoryExecutor
 
 # The jaw axis may lie this far (deg) from a request's approach direction; IK uses the slack to keep the wrist straighter
 APPROACH_CONE_DEG = 20.0
 
+# Retreats only need to back the jaws away from the eye, so their direction may be much looser
+RETREAT_ACTIONS = ("move-back-pushing", "move-back-receiving")
+RETREAT_CONE_DEG = 45.0
+
 
 class TaskMotionInterface:
 
-    def __init__(self, robot, table_z=None, jaw_open_angle=0.6):
+    def __init__(self, robot, table_z=None, jaw_open_angle=0.6, avoid_scene=True):
 
         self.robot = robot #connected RobotInterface
 
@@ -27,6 +32,7 @@ class TaskMotionInterface:
         self.executor = TrajectoryExecutor(robot)
 
         self.table_z = table_z #world height of the table top for collision checking; None skips it
+        self.scene = SceneObstacles(robot) if avoid_scene else None #bracket plates and eye hooks
         self.jaw_open_angle = jaw_open_angle #rad
         self.jaw_wait = 0.5 #seconds for the jaws to open or close
 
@@ -41,12 +47,14 @@ class TaskMotionInterface:
 
         q_start = self.robot.get_planner_joint_positions(arm_id)
 
-        q_goal = self.ik.solve(arm_id, request.target_position, approach, q_seed=q_start, cone_deg=APPROACH_CONE_DEG)
+        cone_deg = RETREAT_CONE_DEG if request.motion_type in RETREAT_ACTIONS else APPROACH_CONE_DEG
+
+        q_goal = self.ik.solve(arm_id, request.target_position, approach, q_seed=q_start, cone_deg=cone_deg)
 
         if q_goal is None:
             return MotionResult(success=False, message=f"No IK solution for {request.motion_type} ({arm_id})")
 
-        checker = CollisionChecker(self.robot, arm_id, other_arm_id, table_z=self.table_z) #against the other arm where it is now
+        checker = CollisionChecker(self.robot, arm_id, other_arm_id, table_z=self.table_z, scene=self.scene) #against the other arm where it is now, and the scene
 
         joint_path = self.planner.plan_joint_path(q_start, q_goal, checker.is_collision_free)
 
