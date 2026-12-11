@@ -1,0 +1,671 @@
+[
+ {
+  "noise_mm": 0.0,
+  "handoffs": {
+   "needle3": {
+    "push_tip_depth_mm": -2.8411881112993993,
+    "receive_tip_depth_mm": 4.901579231839031,
+    "angle_to_axis_deg": 0.38907255877106345,
+    "opposite_sides": true,
+    "off_centre_mm": 0.175637845278513,
+    "margin_mm": 4.471362154721487,
+    "jaw_ring_clearance_mm": {
+     "psm1": 2.933166409045521,
+     "psm2": 3.4953413025016977
+    },
+    "pusher": "psm1",
+    "receiver": "psm2",
+    "threaded": true
+   },
+   "needle2": {
+    "push_tip_depth_mm": -2.00966626567474,
+    "receive_tip_depth_mm": 4.949946505075138,
+    "angle_to_axis_deg": 1.1689073960396905,
+    "opposite_sides": true,
+    "off_centre_mm": 0.19634120480166192,
+    "margin_mm": 4.450658795198338,
+    "jaw_ring_clearance_mm": {
+     "psm2": 2.7370276458405165,
+     "psm1": 3.607001458995792
+    },
+    "pusher": "psm2",
+    "receiver": "psm1",
+    "threaded": true
+   },
+   "needle1": {
+    "push_tip_depth_mm": -2.6564164581246494,
+    "receive_tip_depth_mm": 5.00180122373891,
+    "angle_to_axis_deg": 0.7591174493868995,
+    "opposite_sides": true,
+    "off_centre_mm": 0.09253964547186058,
+    "margin_mm": 4.554460354528139,
+    "jaw_ring_clearance_mm": {
+     "psm1": 2.8752899048591574,
+     "psm2": 3.6693829352837066
+    },
+    "pusher": "psm1",
+    "receiver": "psm2",
+    "threaded": true
+   }
+  },
+  "min_ring_clearance_mm": {
+   "psm1-needle1": [
+    3.0618611005102743,
+    "jaw"
+   ],
+   "psm1-needle2": [
+    -0.20680935990962301,
+    "jaw"
+   ],
+   "psm1-needle3": [
+    88.36521767543698,
+    "shaft"
+   ],
+   "psm2-needle1": [
+    8.852473788537674,
+    "jaw"
+   ],
+   "psm2-needle2": [
+    -0.11534831911083447,
+    "jaw"
+   ],
+   "psm2-needle3": [
+    49.421217575906745,
+    "shaft"
+   ]
+  },
+  "error": null,
+  "completed": true,
+  "time_s": 535.9228315490036,
+  "eyes_threaded": 3,
+  "success": true
+ },
+ {
+  "noise_mm": 0.0,
+  "handoffs": {
+   "needle3": {
+    "push_tip_depth_mm": -2.9134978336813644,
+    "receive_tip_depth_mm": 4.901579231839031,
+    "angle_to_axis_deg": 0.4619354069015694,
+    "opposite_sides": true,
+    "off_centre_mm": 0.18987657400154884,
+    "margin_mm": 4.457123425998451,
+    "jaw_ring_clearance_mm": {
+     "psm1": 2.9466454094030956,
+     "psm2": 3.4953413025016977
+    },
+    "pusher": "psm1",
+    "receiver": "psm2",
+    "threaded": true
+   },
+   "needle2": {
+    "push_tip_depth_mm": -2.0113573027059597,
+    "receive_tip_depth_mm": 4.949946505075138,
+    "angle_to_axis_deg": 1.279704439742075,
+    "opposite_sides": true,
+    "off_centre_mm": 0.2109821270463418,
+    "margin_mm": 4.436017872953658,
+    "jaw_ring_clearance_mm": {
+     "psm2": 2.744988984951484,
+     "psm1": 3.607001458995792
+    },
+    "pusher": "psm2",
+    "receiver": "psm1",
+    "threaded": true
+   },
+   "needle1": {
+    "push_tip_depth_mm": -2.7173885530764443,
+    "receive_tip_depth_mm": 5.00180122373891,
+    "angle_to_axis_deg": 0.8149598749249927,
+    "opposite_sides": true,
+    "off_centre_mm": 0.09991964773167099,
+    "margin_mm": 4.547080352268329,
+    "jaw_ring_clearance_mm": {
+     "psm1": 2.8874258819475864,
+     "psm2": 3.6693829352837066
+    },
+    "pusher": "psm1",
+    "receiver": "psm2",
+    "threaded": true
+   }
+  },
+  "min_ring_clearance_mm": {
+   "psm1-needle1": [
+    3.1502820158673868,
+    "jaw"
+   ],
+   "psm1-needle2": [
+    -0.4635937831512409,
+    "jaw"
+   ],
+   "psm1-needle3": [
+    88.50655953953532,
+    "shaft"
+   ],
+   "psm2-needle1": [
+    8.510109994842717,
+    "jaw"
+   ],
+   "psm2-needle2": [
+    -0.22581458951602146,
+    "jaw"
+   ],
+   "psm2-needle3": [
+    49.662440703161366,
+    "shaft"
+   ]
+  },
+  "error": null,
+  "completed": true,
+  "time_s": 531.311054802005,
+  "eyes_threaded": 3,
+  "success": true
+ },
+ {
+  "noise_mm": 0.0,
+  "handoffs": {
+   "needle3": {
+    "push_tip_depth_mm": -2.955208616925729,
+    "receive_tip_depth_mm": 4.901579231839031,
+    "angle_to_axis_deg": 0.5058365203869056,
+    "opposite_sides": true,
+    "off_centre_mm": 0.19782080833956392,
+    "margin_mm": 4.449179191660436,
+    "jaw_ring_clearance_mm": {
+     "psm1": 2.9565544244001805,
+     "psm2": 3.4953413025016977
+    },
+    "pusher": "psm1",
+    "receiver": "psm2",
+    "threaded": true
+   },
+   "needle2": {
+    "push_tip_depth_mm": -2.011867529657525,
+    "receive_tip_depth_mm": 4.949946505075138,
+    "angle_to_axis_deg": 1.3088486347499815,
+    "opposite_sides": true,
+    "off_centre_mm": 0.21481992855126436,
+    "margin_mm": 4.432180071448736,
+    "jaw_ring_clearance_mm": {
+     "psm2": 2.7453624951979347,
+     "psm1": 3.607001458995792
+    },
+    "pusher": "psm2",
+    "receiver": "psm1",
+    "threaded": true
+   },
+   "needle1": {
+    "push_tip_depth_mm": -2.6679935214165136,
+    "receive_tip_depth_mm": 5.00180122373891,
+    "angle_to_axis_deg": 0.7708212495155196,
+    "opposite_sides": true,
+    "off_centre_mm": 0.09408344376366731,
+    "margin_mm": 4.552916556236333,
+    "jaw_ring_clearance_mm": {
+     "psm1": 2.8740355138171965,
+     "psm2": 3.6693829352837066
+    },
+    "pusher": "psm1",
+    "receiver": "psm2",
+    "threaded": true
+   }
+  },
+  "min_ring_clearance_mm": {
+   "psm1-needle1": [
+    -0.23945418161962262,
+    "jaw"
+   ],
+   "psm1-needle2": [
+    -0.05842431583786807,
+    "jaw"
+   ],
+   "psm1-needle3": [
+    87.92238468886686,
+    "shaft"
+   ],
+   "psm2-needle1": [
+    9.37073568867009,
+    "jaw"
+   ],
+   "psm2-needle2": [
+    -0.12974712505642566,
+    "jaw"
+   ],
+   "psm2-needle3": [
+    49.053268997440505,
+    "shaft"
+   ]
+  },
+  "error": null,
+  "completed": true,
+  "time_s": 439.6107750049996,
+  "eyes_threaded": 3,
+  "success": true
+ },
+ {
+  "noise_mm": 1.0,
+  "handoffs": {
+   "needle3": {
+    "push_tip_depth_mm": -3.288294842982361,
+    "receive_tip_depth_mm": 4.5644404261282,
+    "angle_to_axis_deg": 0.5057340496963041,
+    "opposite_sides": true,
+    "off_centre_mm": 0.8675224623477965,
+    "margin_mm": 3.7794775376522036,
+    "jaw_ring_clearance_mm": {
+     "psm1": 2.2552499212877097,
+     "psm2": 2.7264104647087732
+    },
+    "pusher": "psm1",
+    "receiver": "psm2",
+    "threaded": true
+   },
+   "needle2": {
+    "push_tip_depth_mm": -2.9633680378005365,
+    "receive_tip_depth_mm": 4.798473662493286,
+    "angle_to_axis_deg": 1.3911043007119643,
+    "opposite_sides": true,
+    "off_centre_mm": 0.943948357636914,
+    "margin_mm": 3.703051642363086,
+    "jaw_ring_clearance_mm": {
+     "psm2": 2.3372623154174725,
+     "psm1": 2.6909737420713093
+    },
+    "pusher": "psm2",
+    "receiver": "psm1",
+    "threaded": true
+   },
+   "needle1": {
+    "push_tip_depth_mm": -1.500138768959567,
+    "receive_tip_depth_mm": 5.929112211058598,
+    "angle_to_axis_deg": 0.5825484829102663,
+    "opposite_sides": true,
+    "off_centre_mm": 0.3966056268779137,
+    "margin_mm": 4.250394373122086,
+    "jaw_ring_clearance_mm": {
+     "psm1": 2.150768586990113,
+     "psm2": 3.7869659512747798
+    },
+    "pusher": "psm1",
+    "receiver": "psm2",
+    "threaded": true
+   }
+  },
+  "min_ring_clearance_mm": {
+   "psm1-needle1": [
+    -0.07895941666813053,
+    "jaw"
+   ],
+   "psm1-needle2": [
+    -0.5717390626002584,
+    "jaw"
+   ],
+   "psm1-needle3": [
+    87.61230627464256,
+    "shaft"
+   ],
+   "psm2-needle1": [
+    12.107145665963312,
+    "jaw"
+   ],
+   "psm2-needle2": [
+    3.303899812514472,
+    "wrist"
+   ],
+   "psm2-needle3": [
+    47.45380638939785,
+    "shaft"
+   ]
+  },
+  "error": null,
+  "completed": true,
+  "time_s": 535.2716265959971,
+  "eyes_threaded": 3,
+  "success": true
+ },
+ {
+  "noise_mm": 1.0,
+  "handoffs": {
+   "needle3": {
+    "push_tip_depth_mm": -3.169223762617881,
+    "receive_tip_depth_mm": 4.650191358795124,
+    "angle_to_axis_deg": 0.4694834535252013,
+    "opposite_sides": true,
+    "off_centre_mm": 0.8304608326453411,
+    "margin_mm": 3.816539167354659,
+    "jaw_ring_clearance_mm": {
+     "psm1": 2.2709748512813377,
+     "psm2": 2.7732487414202738
+    },
+    "pusher": "psm1",
+    "receiver": "psm2",
+    "threaded": true
+   },
+   "needle2": {
+    "push_tip_depth_mm": -1.4489402320869393,
+    "receive_tip_depth_mm": 5.560270779439563,
+    "angle_to_axis_deg": 1.3155718781060741,
+    "opposite_sides": true,
+    "off_centre_mm": 0.9633137401085382,
+    "margin_mm": 3.683686259891462,
+    "jaw_ring_clearance_mm": {
+     "psm2": 2.223593471969382,
+     "psm1": 3.203837794909009
+    },
+    "pusher": "psm2",
+    "receiver": "psm1",
+    "threaded": true
+   },
+   "needle1": {
+    "push_tip_depth_mm": -2.1203765102007943,
+    "receive_tip_depth_mm": 5.540524498912004,
+    "angle_to_axis_deg": 0.767014831721794,
+    "opposite_sides": true,
+    "off_centre_mm": 0.8361320353155731,
+    "margin_mm": 3.810867964684427,
+    "jaw_ring_clearance_mm": {
+     "psm1": 1.8915514149618362,
+     "psm2": 3.1808432872505894
+    },
+    "pusher": "psm1",
+    "receiver": "psm2",
+    "threaded": true
+   }
+  },
+  "min_ring_clearance_mm": {
+   "psm1-needle1": [
+    -0.02758498597182262,
+    "jaw"
+   ],
+   "psm1-needle2": [
+    38.957463705852376,
+    "jaw"
+   ],
+   "psm1-needle3": [
+    88.37061992810831,
+    "shaft"
+   ],
+   "psm2-needle1": [
+    8.797998265483445,
+    "jaw"
+   ],
+   "psm2-needle2": [
+    -0.2333134743323839,
+    "jaw"
+   ],
+   "psm2-needle3": [
+    49.21756150185701,
+    "shaft"
+   ]
+  },
+  "error": null,
+  "completed": true,
+  "time_s": 627.0113321929966,
+  "eyes_threaded": 3,
+  "success": true
+ },
+ {
+  "noise_mm": 1.0,
+  "handoffs": {
+   "needle3": {
+    "push_tip_depth_mm": -2.2602547819568035,
+    "receive_tip_depth_mm": 5.518503508996306,
+    "angle_to_axis_deg": 0.42114805294754376,
+    "opposite_sides": true,
+    "off_centre_mm": 0.9713999431614162,
+    "margin_mm": 3.675600056838584,
+    "jaw_ring_clearance_mm": {
+     "psm1": 2.176799745689915,
+     "psm2": 3.098238366394256
+    },
+    "pusher": "psm1",
+    "receiver": "psm2",
+    "threaded": true
+   },
+   "needle2": {
+    "push_tip_depth_mm": -2.6534942096768805,
+    "receive_tip_depth_mm": 5.107684779879298,
+    "angle_to_axis_deg": 1.396008251368822,
+    "opposite_sides": true,
+    "off_centre_mm": 1.1475497681383449,
+    "margin_mm": 3.499450231861655,
+    "jaw_ring_clearance_mm": {
+     "psm2": 1.9955143608680264,
+     "psm1": 2.85928540444701
+    },
+    "pusher": "psm2",
+    "receiver": "psm1",
+    "threaded": true
+   },
+   "needle1": {
+    "push_tip_depth_mm": -2.71102524229617,
+    "receive_tip_depth_mm": 4.6733459693831945,
+    "angle_to_axis_deg": 0.5091749271443016,
+    "opposite_sides": true,
+    "off_centre_mm": 0.9431708698134945,
+    "margin_mm": 3.7038291301865054,
+    "jaw_ring_clearance_mm": {
+     "psm1": 2.0007801318951626,
+     "psm2": 2.676303516077258
+    },
+    "pusher": "psm1",
+    "receiver": "psm2",
+    "threaded": true
+   }
+  },
+  "min_ring_clearance_mm": {
+   "psm1-needle1": [
+    -0.10501295534185882,
+    "jaw"
+   ],
+   "psm1-needle2": [
+    -0.09639027108507714,
+    "jaw"
+   ],
+   "psm1-needle3": [
+    88.41497115963324,
+    "shaft"
+   ],
+   "psm2-needle1": [
+    8.285013269505384,
+    "jaw"
+   ],
+   "psm2-needle2": [
+    -0.27848400179600635,
+    "jaw"
+   ],
+   "psm2-needle3": [
+    49.54720647466485,
+    "shaft"
+   ]
+  },
+  "error": null,
+  "completed": true,
+  "time_s": 545.6495641319998,
+  "eyes_threaded": 3,
+  "success": true
+ },
+ {
+  "noise_mm": 2.0,
+  "handoffs": {
+   "needle3": {
+    "push_tip_depth_mm": -3.4608492588319666,
+    "receive_tip_depth_mm": 4.415328664029216,
+    "angle_to_axis_deg": 0.521398559883716,
+    "opposite_sides": true,
+    "off_centre_mm": 2.1192972421809557,
+    "margin_mm": 2.527702757819044,
+    "jaw_ring_clearance_mm": {
+     "psm1": 1.1451462392176346,
+     "psm2": 1.5667223028641295
+    },
+    "pusher": "psm1",
+    "receiver": "psm2",
+    "threaded": true
+   }
+  },
+  "min_ring_clearance_mm": {
+   "psm1-needle1": [
+    80.17529065628048,
+    "shaft"
+   ],
+   "psm1-needle2": [
+    48.9418152935751,
+    "shaft"
+   ],
+   "psm1-needle3": [
+    1.626947598375238,
+    "jaw"
+   ],
+   "psm2-needle1": [
+    108.31837318641158,
+    "jaw"
+   ],
+   "psm2-needle2": [
+    91.17577521798275,
+    "jaw"
+   ],
+   "psm2-needle3": [
+    25.415807909162975,
+    "jaw"
+   ]
+  },
+  "error": "action 6 {'action': 'thread-needle-through', 'parameters': ['psm1', 'psm2', 'needle3']}: Step execution failed or goal was not reached",
+  "completed": false,
+  "time_s": 277.93571634899854,
+  "eyes_threaded": 1,
+  "success": false
+ },
+ {
+  "noise_mm": 2.0,
+  "handoffs": {
+   "needle3": {
+    "push_tip_depth_mm": -1.5086217325331255,
+    "receive_tip_depth_mm": 6.279599662990415,
+    "angle_to_axis_deg": 0.29125972142817064,
+    "opposite_sides": true,
+    "off_centre_mm": 1.5896262346282666,
+    "margin_mm": 3.057373765371733,
+    "jaw_ring_clearance_mm": {
+     "psm1": 1.5887199299434358,
+     "psm2": 3.0327271433572958
+    },
+    "pusher": "psm1",
+    "receiver": "psm2",
+    "threaded": true
+   }
+  },
+  "min_ring_clearance_mm": {
+   "psm1-needle1": [
+    80.70828639516925,
+    "shaft"
+   ],
+   "psm1-needle2": [
+    50.272325506966155,
+    "shaft"
+   ],
+   "psm1-needle3": [
+    1.4987923144934887,
+    "jaw"
+   ],
+   "psm2-needle1": [
+    108.79208356639259,
+    "jaw"
+   ],
+   "psm2-needle2": [
+    81.66584365264295,
+    "jaw"
+   ],
+   "psm2-needle3": [
+    8.297594847663127,
+    "jaw"
+   ]
+  },
+  "error": "action 7 {'action': 'move-back-pushing', 'parameters': ['psm1', 'needle3']}: Invalid measured starting configuration",
+  "completed": false,
+  "time_s": 226.12908438800514,
+  "eyes_threaded": 1,
+  "success": false
+ },
+ {
+  "noise_mm": 2.0,
+  "handoffs": {
+   "needle3": {
+    "push_tip_depth_mm": -1.5501329252233527,
+    "receive_tip_depth_mm": 6.274375859094566,
+    "angle_to_axis_deg": 0.4486267083389979,
+    "opposite_sides": true,
+    "off_centre_mm": 1.3046205345209005,
+    "margin_mm": 3.3423794654790995,
+    "jaw_ring_clearance_mm": {
+     "psm1": 1.3380605242619046,
+     "psm2": 3.2477710700885787
+    },
+    "pusher": "psm1",
+    "receiver": "psm2",
+    "threaded": true
+   },
+   "needle2": {
+    "push_tip_depth_mm": -1.7942654872533015,
+    "receive_tip_depth_mm": 6.019265031505486,
+    "angle_to_axis_deg": 1.5846279020298253,
+    "opposite_sides": true,
+    "off_centre_mm": 1.6134080710055685,
+    "margin_mm": 3.033591928994431,
+    "jaw_ring_clearance_mm": {
+     "psm2": 1.6170843293588344,
+     "psm1": 2.7820539399409463
+    },
+    "pusher": "psm2",
+    "receiver": "psm1",
+    "threaded": true
+   },
+   "needle1": {
+    "push_tip_depth_mm": -2.5993092280933094,
+    "receive_tip_depth_mm": 4.750312322737321,
+    "angle_to_axis_deg": 0.4615356307765813,
+    "opposite_sides": true,
+    "off_centre_mm": 1.9735850877463643,
+    "margin_mm": 2.673414912253636,
+    "jaw_ring_clearance_mm": {
+     "psm1": 1.1614435793830795,
+     "psm2": 1.7924459280002336
+    },
+    "pusher": "psm1",
+    "receiver": "psm2",
+    "threaded": true
+   }
+  },
+  "min_ring_clearance_mm": {
+   "psm1-needle1": [
+    -0.03855382389442337,
+    "jaw"
+   ],
+   "psm1-needle2": [
+    38.65323439948106,
+    "jaw"
+   ],
+   "psm1-needle3": [
+    -0.20974791975272639,
+    "jaw"
+   ],
+   "psm2-needle1": [
+    7.8838331067182175,
+    "jaw"
+   ],
+   "psm2-needle2": [
+    -0.20720061785139443,
+    "jaw"
+   ],
+   "psm2-needle3": [
+    49.55510407179929,
+    "shaft"
+   ]
+  },
+  "error": null,
+  "completed": true,
+  "time_s": 656.9731716360038,
+  "eyes_threaded": 3,
+  "success": true
+ }
+]

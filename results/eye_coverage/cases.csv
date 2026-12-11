@@ -1,0 +1,1685 @@
+id,hole,orientation,height_mm,psm1_pushes,psm2_pushes,covered
+plate_x_hole_000_h+,plate_x_hole_000,horizontal,10.0,IK move-exit,IK move-exit,False
+plate_x_hole_000_h-,plate_x_hole_000,horizontal,10.0,IK move-entry,IK move-entry,False
+plate_x_hole_000_v+,plate_x_hole_000,vertical,10.0,IK move-entry,IK move-entry,False
+plate_x_hole_000_v-,plate_x_hole_000,vertical,10.0,IK move-exit,IK move-exit,False
+plate_x_hole_001_h+,plate_x_hole_001,horizontal,10.0,IK thread-needle-through,IK move-exit,False
+plate_x_hole_001_h-,plate_x_hole_001,horizontal,10.0,IK move-entry,ok,True
+plate_x_hole_001_v+,plate_x_hole_001,vertical,10.0,IK move-entry,IK move-entry,False
+plate_x_hole_001_v-,plate_x_hole_001,vertical,10.0,IK move-exit,IK move-exit,False
+plate_x_hole_002_h+,plate_x_hole_002,horizontal,10.0,ok,IK thread-needle-through,True
+plate_x_hole_002_h-,plate_x_hole_002,horizontal,10.0,ok,ok,True
+plate_x_hole_002_v+,plate_x_hole_002,vertical,10.0,IK move-entry,IK move-entry,False
+plate_x_hole_002_v-,plate_x_hole_002,vertical,10.0,IK move-exit,IK move-exit,False
+plate_x_hole_003_h+,plate_x_hole_003,horizontal,10.0,ok,ok,True
+plate_x_hole_003_h-,plate_x_hole_003,horizontal,10.0,ok,ok,True
+plate_x_hole_003_v+,plate_x_hole_003,vertical,10.0,IK move-entry,IK move-entry,False
+plate_x_hole_003_v-,plate_x_hole_003,vertical,10.0,IK move-exit,IK move-exit,False
+plate_x_hole_004_h+,plate_x_hole_004,horizontal,10.0,ok,ok,True
+plate_x_hole_004_h-,plate_x_hole_004,horizontal,10.0,ok,ok,True
+plate_x_hole_004_v+,plate_x_hole_004,vertical,10.0,IK move-entry,IK move-entry,False
+plate_x_hole_004_v-,plate_x_hole_004,vertical,10.0,IK move-exit,IK move-exit,False
+plate_x_hole_005_h+,plate_x_hole_005,horizontal,10.0,ok,ok,True
+plate_x_hole_005_h-,plate_x_hole_005,horizontal,10.0,ok,ok,True
+plate_x_hole_005_v+,plate_x_hole_005,vertical,10.0,IK move-entry,IK move-entry,False
+plate_x_hole_005_v-,plate_x_hole_005,vertical,10.0,IK move-exit,IK move-exit,False
+plate_x_hole_006_h+,plate_x_hole_006,horizontal,10.0,ok,ok,True
+plate_x_hole_006_h-,plate_x_hole_006,horizontal,10.0,IK thread-needle-through,ok,True
+plate_x_hole_006_v+,plate_x_hole_006,vertical,10.0,IK move-entry,IK move-entry,False
+plate_x_hole_006_v-,plate_x_hole_006,vertical,10.0,IK move-exit,IK move-exit,False
+plate_x_hole_007_h+,plate_x_hole_007,horizontal,10.0,ok,ok,True
+plate_x_hole_007_h-,plate_x_hole_007,horizontal,10.0,IK thread-needle-through,IK thread-needle-through,False
+plate_x_hole_007_v+,plate_x_hole_007,vertical,10.0,IK move-entry,IK move-entry,False
+plate_x_hole_007_v-,plate_x_hole_007,vertical,10.0,IK move-exit,IK move-exit,False
+plate_x_hole_008_h+,plate_x_hole_008,horizontal,10.0,IK move-entry,IK move-entry,False
+plate_x_hole_008_h-,plate_x_hole_008,horizontal,10.0,IK move-exit,IK move-exit,False
+plate_x_hole_008_v+,plate_x_hole_008,vertical,10.0,IK move-entry,IK move-entry,False
+plate_x_hole_008_v-,plate_x_hole_008,vertical,10.0,IK move-exit,IK move-exit,False
+plate_x_hole_009_h+,plate_x_hole_009,horizontal,10.0,IK move-entry,IK move-entry,False
+plate_x_hole_009_h-,plate_x_hole_009,horizontal,10.0,IK move-exit,IK move-exit,False
+plate_x_hole_009_v+,plate_x_hole_009,vertical,10.0,IK move-entry,IK move-entry,False
+plate_x_hole_009_v-,plate_x_hole_009,vertical,10.0,IK move-exit,IK move-exit,False
+plate_x_hole_010_h+,plate_x_hole_010,horizontal,10.0,IK move-entry,IK move-entry,False
+plate_x_hole_010_h-,plate_x_hole_010,horizontal,10.0,IK move-exit,IK move-exit,False
+plate_x_hole_010_v+,plate_x_hole_010,vertical,10.0,IK move-entry,IK move-entry,False
+plate_x_hole_010_v-,plate_x_hole_010,vertical,10.0,IK move-exit,IK move-exit,False
+plate_x_hole_011_h+,plate_x_hole_011,horizontal,10.0,IK move-entry,IK move-entry,False
+plate_x_hole_011_h-,plate_x_hole_011,horizontal,10.0,IK move-exit,IK move-exit,False
+plate_x_hole_011_v+,plate_x_hole_011,vertical,10.0,IK move-entry,IK move-entry,False
+plate_x_hole_011_v-,plate_x_hole_011,vertical,10.0,IK move-exit,IK move-exit,False
+plate_x_hole_012_h+,plate_x_hole_012,horizontal,10.0,IK move-entry,IK move-entry,False
+plate_x_hole_012_h-,plate_x_hole_012,horizontal,10.0,IK move-exit,IK move-exit,False
+plate_x_hole_012_v+,plate_x_hole_012,vertical,10.0,IK move-entry,IK move-entry,False
+plate_x_hole_012_v-,plate_x_hole_012,vertical,10.0,IK move-exit,IK move-exit,False
+plate_x_hole_013_h+,plate_x_hole_013,horizontal,10.0,IK move-entry,IK move-entry,False
+plate_x_hole_013_h-,plate_x_hole_013,horizontal,10.0,IK move-exit,IK move-exit,False
+plate_x_hole_013_v+,plate_x_hole_013,vertical,10.0,IK move-entry,IK move-entry,False
+plate_x_hole_013_v-,plate_x_hole_013,vertical,10.0,IK move-exit,IK move-exit,False
+plate_x_hole_014_h+,plate_x_hole_014,horizontal,10.0,IK move-entry,IK move-entry,False
+plate_x_hole_014_h-,plate_x_hole_014,horizontal,10.0,IK move-exit,IK move-exit,False
+plate_x_hole_014_v+,plate_x_hole_014,vertical,10.0,IK move-entry,IK move-entry,False
+plate_x_hole_014_v-,plate_x_hole_014,vertical,10.0,IK move-exit,IK move-exit,False
+plate_x_hole_015_h+,plate_x_hole_015,horizontal,17.9,IK move-exit,IK move-exit,False
+plate_x_hole_015_h-,plate_x_hole_015,horizontal,17.9,IK move-entry,IK move-entry,False
+plate_x_hole_015_v+,plate_x_hole_015,vertical,17.9,IK move-entry,IK move-entry,False
+plate_x_hole_015_v-,plate_x_hole_015,vertical,17.9,IK move-exit,IK move-exit,False
+plate_x_hole_016_h+,plate_x_hole_016,horizontal,17.9,IK thread-needle-through,IK move-exit,False
+plate_x_hole_016_h-,plate_x_hole_016,horizontal,17.9,IK move-entry,ok,True
+plate_x_hole_016_v+,plate_x_hole_016,vertical,17.9,IK move-entry,IK move-entry,False
+plate_x_hole_016_v-,plate_x_hole_016,vertical,17.9,IK move-exit,IK move-exit,False
+plate_x_hole_017_h+,plate_x_hole_017,horizontal,17.9,ok,IK thread-needle-through,True
+plate_x_hole_017_h-,plate_x_hole_017,horizontal,17.9,ok,ok,True
+plate_x_hole_017_v+,plate_x_hole_017,vertical,17.9,IK move-entry,IK move-entry,False
+plate_x_hole_017_v-,plate_x_hole_017,vertical,17.9,IK move-exit,IK move-exit,False
+plate_x_hole_018_h+,plate_x_hole_018,horizontal,17.9,ok,ok,True
+plate_x_hole_018_h-,plate_x_hole_018,horizontal,17.9,ok,ok,True
+plate_x_hole_018_v+,plate_x_hole_018,vertical,17.9,IK move-entry,IK move-entry,False
+plate_x_hole_018_v-,plate_x_hole_018,vertical,17.9,IK move-exit,IK move-exit,False
+plate_x_hole_019_h+,plate_x_hole_019,horizontal,17.9,ok,ok,True
+plate_x_hole_019_h-,plate_x_hole_019,horizontal,17.9,ok,ok,True
+plate_x_hole_019_v+,plate_x_hole_019,vertical,17.9,IK move-entry,IK move-entry,False
+plate_x_hole_019_v-,plate_x_hole_019,vertical,17.9,IK move-exit,IK move-exit,False
+plate_x_hole_020_h+,plate_x_hole_020,horizontal,17.9,ok,ok,True
+plate_x_hole_020_h-,plate_x_hole_020,horizontal,17.9,ok,ok,True
+plate_x_hole_020_v+,plate_x_hole_020,vertical,17.9,IK move-entry,IK move-entry,False
+plate_x_hole_020_v-,plate_x_hole_020,vertical,17.9,IK move-exit,IK move-exit,False
+plate_x_hole_021_h+,plate_x_hole_021,horizontal,17.9,ok,ok,True
+plate_x_hole_021_h-,plate_x_hole_021,horizontal,17.9,IK thread-needle-through,ok,True
+plate_x_hole_021_v+,plate_x_hole_021,vertical,17.9,IK move-entry,IK move-entry,False
+plate_x_hole_021_v-,plate_x_hole_021,vertical,17.9,IK move-exit,IK move-exit,False
+plate_x_hole_022_h+,plate_x_hole_022,horizontal,17.9,ok,ok,True
+plate_x_hole_022_h-,plate_x_hole_022,horizontal,17.9,IK thread-needle-through,IK thread-needle-through,False
+plate_x_hole_022_v+,plate_x_hole_022,vertical,17.9,IK move-entry,IK move-entry,False
+plate_x_hole_022_v-,plate_x_hole_022,vertical,17.9,IK move-exit,IK move-exit,False
+plate_x_hole_023_h+,plate_x_hole_023,horizontal,17.9,IK move-entry,IK move-entry,False
+plate_x_hole_023_h-,plate_x_hole_023,horizontal,17.9,IK move-exit,IK move-exit,False
+plate_x_hole_023_v+,plate_x_hole_023,vertical,17.9,IK move-entry,IK move-entry,False
+plate_x_hole_023_v-,plate_x_hole_023,vertical,17.9,IK move-exit,IK move-exit,False
+plate_x_hole_024_h+,plate_x_hole_024,horizontal,17.9,IK move-entry,IK move-entry,False
+plate_x_hole_024_h-,plate_x_hole_024,horizontal,17.9,IK move-exit,IK move-exit,False
+plate_x_hole_024_v+,plate_x_hole_024,vertical,17.9,IK move-entry,IK move-entry,False
+plate_x_hole_024_v-,plate_x_hole_024,vertical,17.9,IK move-exit,IK move-exit,False
+plate_x_hole_025_h+,plate_x_hole_025,horizontal,17.9,IK move-entry,IK move-entry,False
+plate_x_hole_025_h-,plate_x_hole_025,horizontal,17.9,IK move-exit,IK move-exit,False
+plate_x_hole_025_v+,plate_x_hole_025,vertical,17.9,IK move-entry,IK move-entry,False
+plate_x_hole_025_v-,plate_x_hole_025,vertical,17.9,IK move-exit,IK move-exit,False
+plate_x_hole_026_h+,plate_x_hole_026,horizontal,17.9,IK move-entry,IK move-entry,False
+plate_x_hole_026_h-,plate_x_hole_026,horizontal,17.9,IK move-exit,IK move-exit,False
+plate_x_hole_026_v+,plate_x_hole_026,vertical,17.9,IK move-entry,IK move-entry,False
+plate_x_hole_026_v-,plate_x_hole_026,vertical,17.9,IK move-exit,IK move-exit,False
+plate_x_hole_027_h+,plate_x_hole_027,horizontal,17.9,IK move-entry,IK move-entry,False
+plate_x_hole_027_h-,plate_x_hole_027,horizontal,17.9,IK move-exit,IK move-exit,False
+plate_x_hole_027_v+,plate_x_hole_027,vertical,17.9,IK move-entry,IK move-entry,False
+plate_x_hole_027_v-,plate_x_hole_027,vertical,17.9,IK move-exit,IK move-exit,False
+plate_x_hole_028_h+,plate_x_hole_028,horizontal,17.9,IK move-entry,IK move-entry,False
+plate_x_hole_028_h-,plate_x_hole_028,horizontal,17.9,IK move-exit,IK move-exit,False
+plate_x_hole_028_v+,plate_x_hole_028,vertical,17.9,IK move-entry,IK move-entry,False
+plate_x_hole_028_v-,plate_x_hole_028,vertical,17.9,IK move-exit,IK move-exit,False
+plate_x_hole_029_h+,plate_x_hole_029,horizontal,17.9,IK move-entry,IK move-entry,False
+plate_x_hole_029_h-,plate_x_hole_029,horizontal,17.9,IK move-exit,IK move-exit,False
+plate_x_hole_029_v+,plate_x_hole_029,vertical,17.9,IK move-entry,IK move-entry,False
+plate_x_hole_029_v-,plate_x_hole_029,vertical,17.9,IK move-exit,IK move-exit,False
+plate_x_hole_030_h+,plate_x_hole_030,horizontal,25.7,IK move-exit,IK move-exit,False
+plate_x_hole_030_h-,plate_x_hole_030,horizontal,25.7,IK move-entry,IK move-entry,False
+plate_x_hole_030_v+,plate_x_hole_030,vertical,25.7,IK move-entry,IK move-entry,False
+plate_x_hole_030_v-,plate_x_hole_030,vertical,25.7,IK move-exit,IK move-exit,False
+plate_x_hole_031_h+,plate_x_hole_031,horizontal,25.7,IK thread-needle-through,IK move-exit,False
+plate_x_hole_031_h-,plate_x_hole_031,horizontal,25.7,IK move-entry,ok,True
+plate_x_hole_031_v+,plate_x_hole_031,vertical,25.7,IK move-entry,IK move-entry,False
+plate_x_hole_031_v-,plate_x_hole_031,vertical,25.7,IK move-exit,IK move-exit,False
+plate_x_hole_032_h+,plate_x_hole_032,horizontal,25.7,ok,IK thread-needle-through,True
+plate_x_hole_032_h-,plate_x_hole_032,horizontal,25.7,ok,ok,True
+plate_x_hole_032_v+,plate_x_hole_032,vertical,25.7,IK move-entry,IK move-entry,False
+plate_x_hole_032_v-,plate_x_hole_032,vertical,25.7,IK move-exit,IK move-exit,False
+plate_x_hole_033_h+,plate_x_hole_033,horizontal,25.7,ok,ok,True
+plate_x_hole_033_h-,plate_x_hole_033,horizontal,25.7,ok,ok,True
+plate_x_hole_033_v+,plate_x_hole_033,vertical,25.7,IK move-entry,IK move-entry,False
+plate_x_hole_033_v-,plate_x_hole_033,vertical,25.7,IK move-exit,IK move-exit,False
+plate_x_hole_034_h+,plate_x_hole_034,horizontal,25.7,ok,ok,True
+plate_x_hole_034_h-,plate_x_hole_034,horizontal,25.7,ok,ok,True
+plate_x_hole_034_v+,plate_x_hole_034,vertical,25.7,IK move-entry,IK move-entry,False
+plate_x_hole_034_v-,plate_x_hole_034,vertical,25.7,IK move-exit,IK move-exit,False
+plate_x_hole_035_h+,plate_x_hole_035,horizontal,25.7,ok,ok,True
+plate_x_hole_035_h-,plate_x_hole_035,horizontal,25.7,ok,ok,True
+plate_x_hole_035_v+,plate_x_hole_035,vertical,25.7,IK move-entry,IK move-entry,False
+plate_x_hole_035_v-,plate_x_hole_035,vertical,25.7,IK move-exit,IK move-exit,False
+plate_x_hole_036_h+,plate_x_hole_036,horizontal,25.7,ok,ok,True
+plate_x_hole_036_h-,plate_x_hole_036,horizontal,25.7,IK thread-needle-through,ok,True
+plate_x_hole_036_v+,plate_x_hole_036,vertical,25.7,IK move-entry,IK move-entry,False
+plate_x_hole_036_v-,plate_x_hole_036,vertical,25.7,IK move-exit,IK move-exit,False
+plate_x_hole_037_h+,plate_x_hole_037,horizontal,25.7,ok,ok,True
+plate_x_hole_037_h-,plate_x_hole_037,horizontal,25.7,IK thread-needle-through,IK thread-needle-through,False
+plate_x_hole_037_v+,plate_x_hole_037,vertical,25.7,IK move-entry,IK move-entry,False
+plate_x_hole_037_v-,plate_x_hole_037,vertical,25.7,IK move-exit,IK move-exit,False
+plate_x_hole_038_h+,plate_x_hole_038,horizontal,25.7,IK move-entry,IK move-entry,False
+plate_x_hole_038_h-,plate_x_hole_038,horizontal,25.7,IK move-exit,IK move-exit,False
+plate_x_hole_038_v+,plate_x_hole_038,vertical,25.7,IK move-entry,IK move-entry,False
+plate_x_hole_038_v-,plate_x_hole_038,vertical,25.7,IK move-exit,IK move-exit,False
+plate_x_hole_039_h+,plate_x_hole_039,horizontal,25.7,IK move-entry,IK move-entry,False
+plate_x_hole_039_h-,plate_x_hole_039,horizontal,25.7,IK move-exit,IK move-exit,False
+plate_x_hole_039_v+,plate_x_hole_039,vertical,25.7,IK move-entry,IK move-entry,False
+plate_x_hole_039_v-,plate_x_hole_039,vertical,25.7,IK move-exit,IK move-exit,False
+plate_x_hole_040_h+,plate_x_hole_040,horizontal,25.7,IK move-entry,IK move-entry,False
+plate_x_hole_040_h-,plate_x_hole_040,horizontal,25.7,IK move-exit,IK move-exit,False
+plate_x_hole_040_v+,plate_x_hole_040,vertical,25.7,IK move-entry,IK move-entry,False
+plate_x_hole_040_v-,plate_x_hole_040,vertical,25.7,IK move-exit,IK move-exit,False
+plate_x_hole_041_h+,plate_x_hole_041,horizontal,25.7,IK move-entry,IK move-entry,False
+plate_x_hole_041_h-,plate_x_hole_041,horizontal,25.7,IK move-exit,IK move-exit,False
+plate_x_hole_041_v+,plate_x_hole_041,vertical,25.7,IK move-entry,IK move-entry,False
+plate_x_hole_041_v-,plate_x_hole_041,vertical,25.7,IK move-exit,IK move-exit,False
+plate_x_hole_042_h+,plate_x_hole_042,horizontal,25.7,IK move-entry,IK move-entry,False
+plate_x_hole_042_h-,plate_x_hole_042,horizontal,25.7,IK move-exit,IK move-exit,False
+plate_x_hole_042_v+,plate_x_hole_042,vertical,25.7,IK move-entry,IK move-entry,False
+plate_x_hole_042_v-,plate_x_hole_042,vertical,25.7,IK move-exit,IK move-exit,False
+plate_x_hole_043_h+,plate_x_hole_043,horizontal,25.7,IK move-entry,IK move-entry,False
+plate_x_hole_043_h-,plate_x_hole_043,horizontal,25.7,IK move-exit,IK move-exit,False
+plate_x_hole_043_v+,plate_x_hole_043,vertical,25.7,IK move-entry,IK move-entry,False
+plate_x_hole_043_v-,plate_x_hole_043,vertical,25.7,IK move-exit,IK move-exit,False
+plate_x_hole_044_h+,plate_x_hole_044,horizontal,25.7,IK move-entry,IK move-entry,False
+plate_x_hole_044_h-,plate_x_hole_044,horizontal,25.7,IK move-exit,IK move-exit,False
+plate_x_hole_044_v+,plate_x_hole_044,vertical,25.7,IK move-entry,IK move-entry,False
+plate_x_hole_044_v-,plate_x_hole_044,vertical,25.7,IK move-exit,IK move-exit,False
+plate_x_hole_045_h+,plate_x_hole_045,horizontal,33.6,IK move-exit,IK move-exit,False
+plate_x_hole_045_h-,plate_x_hole_045,horizontal,33.6,IK move-entry,IK move-entry,False
+plate_x_hole_045_v+,plate_x_hole_045,vertical,33.6,IK move-entry,IK move-entry,False
+plate_x_hole_045_v-,plate_x_hole_045,vertical,33.6,IK move-exit,IK move-exit,False
+plate_x_hole_046_h+,plate_x_hole_046,horizontal,33.6,IK thread-needle-through,IK move-exit,False
+plate_x_hole_046_h-,plate_x_hole_046,horizontal,33.6,IK move-entry,ok,True
+plate_x_hole_046_v+,plate_x_hole_046,vertical,33.6,IK move-entry,IK move-entry,False
+plate_x_hole_046_v-,plate_x_hole_046,vertical,33.6,IK move-exit,IK move-exit,False
+plate_x_hole_047_h+,plate_x_hole_047,horizontal,33.6,ok,IK thread-needle-through,True
+plate_x_hole_047_h-,plate_x_hole_047,horizontal,33.6,ok,ok,True
+plate_x_hole_047_v+,plate_x_hole_047,vertical,33.6,IK move-entry,IK move-entry,False
+plate_x_hole_047_v-,plate_x_hole_047,vertical,33.6,IK move-exit,IK move-exit,False
+plate_x_hole_048_h+,plate_x_hole_048,horizontal,33.6,ok,IK thread-needle-through,True
+plate_x_hole_048_h-,plate_x_hole_048,horizontal,33.6,ok,ok,True
+plate_x_hole_048_v+,plate_x_hole_048,vertical,33.6,IK move-entry,IK move-entry,False
+plate_x_hole_048_v-,plate_x_hole_048,vertical,33.6,IK move-exit,IK move-exit,False
+plate_x_hole_049_h+,plate_x_hole_049,horizontal,33.6,ok,ok,True
+plate_x_hole_049_h-,plate_x_hole_049,horizontal,33.6,ok,ok,True
+plate_x_hole_049_v+,plate_x_hole_049,vertical,33.6,IK move-entry,IK move-entry,False
+plate_x_hole_049_v-,plate_x_hole_049,vertical,33.6,IK move-exit,IK move-exit,False
+plate_x_hole_050_h+,plate_x_hole_050,horizontal,33.6,ok,ok,True
+plate_x_hole_050_h-,plate_x_hole_050,horizontal,33.6,ok,ok,True
+plate_x_hole_050_v+,plate_x_hole_050,vertical,33.6,IK move-entry,IK move-entry,False
+plate_x_hole_050_v-,plate_x_hole_050,vertical,33.6,IK move-exit,IK move-exit,False
+plate_x_hole_051_h+,plate_x_hole_051,horizontal,33.6,ok,ok,True
+plate_x_hole_051_h-,plate_x_hole_051,horizontal,33.6,IK thread-needle-through,IK thread-needle-through,False
+plate_x_hole_051_v+,plate_x_hole_051,vertical,33.6,IK move-entry,IK move-entry,False
+plate_x_hole_051_v-,plate_x_hole_051,vertical,33.6,IK move-exit,IK move-exit,False
+plate_x_hole_052_h+,plate_x_hole_052,horizontal,33.6,ok,ok,True
+plate_x_hole_052_h-,plate_x_hole_052,horizontal,33.6,IK thread-needle-through,IK thread-needle-through,False
+plate_x_hole_052_v+,plate_x_hole_052,vertical,33.6,IK move-entry,IK move-entry,False
+plate_x_hole_052_v-,plate_x_hole_052,vertical,33.6,IK move-exit,IK move-exit,False
+plate_x_hole_053_h+,plate_x_hole_053,horizontal,33.6,IK move-entry,IK move-entry,False
+plate_x_hole_053_h-,plate_x_hole_053,horizontal,33.6,IK move-exit,IK move-exit,False
+plate_x_hole_053_v+,plate_x_hole_053,vertical,33.6,IK move-entry,IK move-entry,False
+plate_x_hole_053_v-,plate_x_hole_053,vertical,33.6,IK move-exit,IK move-exit,False
+plate_x_hole_054_h+,plate_x_hole_054,horizontal,33.6,IK move-entry,IK move-entry,False
+plate_x_hole_054_h-,plate_x_hole_054,horizontal,33.6,IK move-exit,IK move-exit,False
+plate_x_hole_054_v+,plate_x_hole_054,vertical,33.6,IK move-entry,IK move-entry,False
+plate_x_hole_054_v-,plate_x_hole_054,vertical,33.6,IK move-exit,IK move-exit,False
+plate_x_hole_055_h+,plate_x_hole_055,horizontal,33.6,IK move-entry,IK move-entry,False
+plate_x_hole_055_h-,plate_x_hole_055,horizontal,33.6,IK move-exit,IK move-exit,False
+plate_x_hole_055_v+,plate_x_hole_055,vertical,33.6,IK move-entry,IK move-entry,False
+plate_x_hole_055_v-,plate_x_hole_055,vertical,33.6,IK move-exit,IK move-exit,False
+plate_x_hole_056_h+,plate_x_hole_056,horizontal,33.6,IK move-entry,IK move-entry,False
+plate_x_hole_056_h-,plate_x_hole_056,horizontal,33.6,IK move-exit,IK move-exit,False
+plate_x_hole_056_v+,plate_x_hole_056,vertical,33.6,IK move-entry,IK move-entry,False
+plate_x_hole_056_v-,plate_x_hole_056,vertical,33.6,IK move-exit,IK move-exit,False
+plate_x_hole_057_h+,plate_x_hole_057,horizontal,33.6,IK move-entry,IK move-entry,False
+plate_x_hole_057_h-,plate_x_hole_057,horizontal,33.6,IK move-exit,IK move-exit,False
+plate_x_hole_057_v+,plate_x_hole_057,vertical,33.6,IK move-entry,IK move-entry,False
+plate_x_hole_057_v-,plate_x_hole_057,vertical,33.6,IK move-exit,IK move-exit,False
+plate_x_hole_058_h+,plate_x_hole_058,horizontal,33.6,IK move-entry,IK move-entry,False
+plate_x_hole_058_h-,plate_x_hole_058,horizontal,33.6,IK move-exit,IK move-exit,False
+plate_x_hole_058_v+,plate_x_hole_058,vertical,33.6,IK move-entry,IK move-entry,False
+plate_x_hole_058_v-,plate_x_hole_058,vertical,33.6,IK move-exit,IK move-exit,False
+plate_x_hole_059_h+,plate_x_hole_059,horizontal,33.6,IK move-entry,IK move-entry,False
+plate_x_hole_059_h-,plate_x_hole_059,horizontal,33.6,IK move-exit,IK move-exit,False
+plate_x_hole_059_v+,plate_x_hole_059,vertical,33.6,IK move-entry,IK move-entry,False
+plate_x_hole_059_v-,plate_x_hole_059,vertical,33.6,IK move-exit,IK move-exit,False
+plate_x_hole_060_h+,plate_x_hole_060,horizontal,41.4,IK move-exit,IK move-exit,False
+plate_x_hole_060_h-,plate_x_hole_060,horizontal,41.4,IK move-entry,IK move-entry,False
+plate_x_hole_060_v+,plate_x_hole_060,vertical,41.4,IK move-entry,IK move-entry,False
+plate_x_hole_060_v-,plate_x_hole_060,vertical,41.4,IK move-exit,IK move-exit,False
+plate_x_hole_061_h+,plate_x_hole_061,horizontal,41.4,IK thread-needle-through,IK move-exit,False
+plate_x_hole_061_h-,plate_x_hole_061,horizontal,41.4,IK move-entry,ok,True
+plate_x_hole_061_v+,plate_x_hole_061,vertical,41.4,IK move-entry,IK move-entry,False
+plate_x_hole_061_v-,plate_x_hole_061,vertical,41.4,IK move-exit,IK move-exit,False
+plate_x_hole_062_h+,plate_x_hole_062,horizontal,41.4,ok,IK move-exit,True
+plate_x_hole_062_h-,plate_x_hole_062,horizontal,41.4,IK move-entry,ok,True
+plate_x_hole_062_v+,plate_x_hole_062,vertical,41.4,IK move-entry,IK move-entry,False
+plate_x_hole_062_v-,plate_x_hole_062,vertical,41.4,IK move-exit,IK move-exit,False
+plate_x_hole_063_h+,plate_x_hole_063,horizontal,41.4,ok,IK thread-needle-through,True
+plate_x_hole_063_h-,plate_x_hole_063,horizontal,41.4,ok,ok,True
+plate_x_hole_063_v+,plate_x_hole_063,vertical,41.4,IK move-entry,IK move-entry,False
+plate_x_hole_063_v-,plate_x_hole_063,vertical,41.4,IK move-exit,IK move-exit,False
+plate_x_hole_064_h+,plate_x_hole_064,horizontal,41.4,ok,ok,True
+plate_x_hole_064_h-,plate_x_hole_064,horizontal,41.4,ok,ok,True
+plate_x_hole_064_v+,plate_x_hole_064,vertical,41.4,IK move-entry,IK move-entry,False
+plate_x_hole_064_v-,plate_x_hole_064,vertical,41.4,IK move-exit,IK move-exit,False
+plate_x_hole_065_h+,plate_x_hole_065,horizontal,41.4,ok,ok,True
+plate_x_hole_065_h-,plate_x_hole_065,horizontal,41.4,ok,ok,True
+plate_x_hole_065_v+,plate_x_hole_065,vertical,41.4,IK move-entry,IK move-entry,False
+plate_x_hole_065_v-,plate_x_hole_065,vertical,41.4,IK move-exit,IK move-exit,False
+plate_x_hole_066_h+,plate_x_hole_066,horizontal,41.4,ok,ok,True
+plate_x_hole_066_h-,plate_x_hole_066,horizontal,41.4,IK thread-needle-through,IK thread-needle-through,False
+plate_x_hole_066_v+,plate_x_hole_066,vertical,41.4,IK move-entry,IK move-entry,False
+plate_x_hole_066_v-,plate_x_hole_066,vertical,41.4,IK move-exit,IK move-exit,False
+plate_x_hole_067_h+,plate_x_hole_067,horizontal,41.4,ok,ok,True
+plate_x_hole_067_h-,plate_x_hole_067,horizontal,41.4,IK thread-needle-through,IK thread-needle-through,False
+plate_x_hole_067_v+,plate_x_hole_067,vertical,41.4,IK move-entry,IK move-entry,False
+plate_x_hole_067_v-,plate_x_hole_067,vertical,41.4,IK move-exit,IK move-exit,False
+plate_x_hole_068_h+,plate_x_hole_068,horizontal,41.4,IK move-entry,IK move-entry,False
+plate_x_hole_068_h-,plate_x_hole_068,horizontal,41.4,IK move-exit,IK move-exit,False
+plate_x_hole_068_v+,plate_x_hole_068,vertical,41.4,IK move-entry,IK move-entry,False
+plate_x_hole_068_v-,plate_x_hole_068,vertical,41.4,IK move-exit,IK move-exit,False
+plate_x_hole_069_h+,plate_x_hole_069,horizontal,41.4,IK move-entry,IK move-entry,False
+plate_x_hole_069_h-,plate_x_hole_069,horizontal,41.4,IK move-exit,IK move-exit,False
+plate_x_hole_069_v+,plate_x_hole_069,vertical,41.4,IK move-entry,IK move-entry,False
+plate_x_hole_069_v-,plate_x_hole_069,vertical,41.4,IK move-exit,IK move-exit,False
+plate_x_hole_070_h+,plate_x_hole_070,horizontal,41.4,IK move-entry,IK move-entry,False
+plate_x_hole_070_h-,plate_x_hole_070,horizontal,41.4,IK move-exit,IK move-exit,False
+plate_x_hole_070_v+,plate_x_hole_070,vertical,41.4,IK move-entry,IK move-entry,False
+plate_x_hole_070_v-,plate_x_hole_070,vertical,41.4,IK move-exit,IK move-exit,False
+plate_x_hole_071_h+,plate_x_hole_071,horizontal,41.4,IK move-entry,IK move-entry,False
+plate_x_hole_071_h-,plate_x_hole_071,horizontal,41.4,IK move-exit,IK move-exit,False
+plate_x_hole_071_v+,plate_x_hole_071,vertical,41.4,IK move-entry,IK move-entry,False
+plate_x_hole_071_v-,plate_x_hole_071,vertical,41.4,IK move-exit,IK move-exit,False
+plate_x_hole_072_h+,plate_x_hole_072,horizontal,41.4,IK move-entry,IK move-entry,False
+plate_x_hole_072_h-,plate_x_hole_072,horizontal,41.4,IK move-exit,IK move-exit,False
+plate_x_hole_072_v+,plate_x_hole_072,vertical,41.4,IK move-entry,IK move-entry,False
+plate_x_hole_072_v-,plate_x_hole_072,vertical,41.4,IK move-exit,IK move-exit,False
+plate_x_hole_073_h+,plate_x_hole_073,horizontal,41.4,IK move-entry,IK move-entry,False
+plate_x_hole_073_h-,plate_x_hole_073,horizontal,41.4,IK move-exit,IK move-exit,False
+plate_x_hole_073_v+,plate_x_hole_073,vertical,41.4,IK move-entry,IK move-entry,False
+plate_x_hole_073_v-,plate_x_hole_073,vertical,41.4,IK move-exit,IK move-exit,False
+plate_x_hole_074_h+,plate_x_hole_074,horizontal,41.4,IK move-entry,IK move-entry,False
+plate_x_hole_074_h-,plate_x_hole_074,horizontal,41.4,IK move-exit,IK move-exit,False
+plate_x_hole_074_v+,plate_x_hole_074,vertical,41.4,IK move-entry,IK move-entry,False
+plate_x_hole_074_v-,plate_x_hole_074,vertical,41.4,IK move-exit,IK move-exit,False
+plate_x_hole_075_h+,plate_x_hole_075,horizontal,49.3,IK move-exit,IK move-exit,False
+plate_x_hole_075_h-,plate_x_hole_075,horizontal,49.3,IK move-entry,IK move-entry,False
+plate_x_hole_075_v+,plate_x_hole_075,vertical,49.3,IK move-entry,IK move-entry,False
+plate_x_hole_075_v-,plate_x_hole_075,vertical,49.3,IK move-exit,IK move-exit,False
+plate_x_hole_076_h+,plate_x_hole_076,horizontal,49.3,IK thread-needle-through,IK move-exit,False
+plate_x_hole_076_h-,plate_x_hole_076,horizontal,49.3,IK move-entry,ok,True
+plate_x_hole_076_v+,plate_x_hole_076,vertical,49.3,IK move-entry,IK move-entry,False
+plate_x_hole_076_v-,plate_x_hole_076,vertical,49.3,IK move-exit,IK move-exit,False
+plate_x_hole_077_h+,plate_x_hole_077,horizontal,49.3,ok,IK move-exit,True
+plate_x_hole_077_h-,plate_x_hole_077,horizontal,49.3,IK move-entry,ok,True
+plate_x_hole_077_v+,plate_x_hole_077,vertical,49.3,IK move-entry,IK move-entry,False
+plate_x_hole_077_v-,plate_x_hole_077,vertical,49.3,IK move-exit,IK move-exit,False
+plate_x_hole_078_h+,plate_x_hole_078,horizontal,49.3,ok,IK thread-needle-through,True
+plate_x_hole_078_h-,plate_x_hole_078,horizontal,49.3,ok,ok,True
+plate_x_hole_078_v+,plate_x_hole_078,vertical,49.3,IK move-entry,IK move-entry,False
+plate_x_hole_078_v-,plate_x_hole_078,vertical,49.3,IK move-exit,IK move-exit,False
+plate_x_hole_079_h+,plate_x_hole_079,horizontal,49.3,ok,ok,True
+plate_x_hole_079_h-,plate_x_hole_079,horizontal,49.3,ok,ok,True
+plate_x_hole_079_v+,plate_x_hole_079,vertical,49.3,IK move-entry,IK move-entry,False
+plate_x_hole_079_v-,plate_x_hole_079,vertical,49.3,IK move-exit,IK move-exit,False
+plate_x_hole_080_h+,plate_x_hole_080,horizontal,49.3,ok,ok,True
+plate_x_hole_080_h-,plate_x_hole_080,horizontal,49.3,ok,ok,True
+plate_x_hole_080_v+,plate_x_hole_080,vertical,49.3,IK move-entry,IK move-entry,False
+plate_x_hole_080_v-,plate_x_hole_080,vertical,49.3,IK move-exit,IK move-exit,False
+plate_x_hole_081_h+,plate_x_hole_081,horizontal,49.3,ok,ok,True
+plate_x_hole_081_h-,plate_x_hole_081,horizontal,49.3,IK thread-needle-through,IK thread-needle-through,False
+plate_x_hole_081_v+,plate_x_hole_081,vertical,49.3,IK move-entry,IK move-entry,False
+plate_x_hole_081_v-,plate_x_hole_081,vertical,49.3,IK move-exit,IK move-exit,False
+plate_x_hole_082_h+,plate_x_hole_082,horizontal,49.3,IK move-entry,IK move-entry,False
+plate_x_hole_082_h-,plate_x_hole_082,horizontal,49.3,IK move-exit,IK move-exit,False
+plate_x_hole_082_v+,plate_x_hole_082,vertical,49.3,IK move-entry,IK move-entry,False
+plate_x_hole_082_v-,plate_x_hole_082,vertical,49.3,IK move-exit,IK move-exit,False
+plate_x_hole_083_h+,plate_x_hole_083,horizontal,49.3,IK move-entry,IK move-entry,False
+plate_x_hole_083_h-,plate_x_hole_083,horizontal,49.3,IK move-exit,IK move-exit,False
+plate_x_hole_083_v+,plate_x_hole_083,vertical,49.3,IK move-entry,IK move-entry,False
+plate_x_hole_083_v-,plate_x_hole_083,vertical,49.3,IK move-exit,IK move-exit,False
+plate_x_hole_084_h+,plate_x_hole_084,horizontal,49.3,IK move-entry,IK move-entry,False
+plate_x_hole_084_h-,plate_x_hole_084,horizontal,49.3,IK move-exit,IK move-exit,False
+plate_x_hole_084_v+,plate_x_hole_084,vertical,49.3,IK move-entry,IK move-entry,False
+plate_x_hole_084_v-,plate_x_hole_084,vertical,49.3,IK move-exit,IK move-exit,False
+plate_x_hole_085_h+,plate_x_hole_085,horizontal,49.3,IK move-entry,IK move-entry,False
+plate_x_hole_085_h-,plate_x_hole_085,horizontal,49.3,IK move-exit,IK move-exit,False
+plate_x_hole_085_v+,plate_x_hole_085,vertical,49.3,IK move-entry,IK move-entry,False
+plate_x_hole_085_v-,plate_x_hole_085,vertical,49.3,IK move-exit,IK move-exit,False
+plate_x_hole_086_h+,plate_x_hole_086,horizontal,49.3,IK move-entry,IK move-entry,False
+plate_x_hole_086_h-,plate_x_hole_086,horizontal,49.3,IK move-exit,IK move-exit,False
+plate_x_hole_086_v+,plate_x_hole_086,vertical,49.3,IK move-entry,IK move-entry,False
+plate_x_hole_086_v-,plate_x_hole_086,vertical,49.3,IK move-exit,IK move-exit,False
+plate_x_hole_087_h+,plate_x_hole_087,horizontal,49.3,IK move-entry,IK move-entry,False
+plate_x_hole_087_h-,plate_x_hole_087,horizontal,49.3,IK move-exit,IK move-exit,False
+plate_x_hole_087_v+,plate_x_hole_087,vertical,49.3,IK move-entry,IK move-entry,False
+plate_x_hole_087_v-,plate_x_hole_087,vertical,49.3,IK move-exit,IK move-exit,False
+plate_x_hole_088_h+,plate_x_hole_088,horizontal,49.3,IK move-entry,IK move-entry,False
+plate_x_hole_088_h-,plate_x_hole_088,horizontal,49.3,IK move-exit,IK move-exit,False
+plate_x_hole_088_v+,plate_x_hole_088,vertical,49.3,IK move-entry,IK move-entry,False
+plate_x_hole_088_v-,plate_x_hole_088,vertical,49.3,IK move-exit,IK move-exit,False
+plate_x_hole_089_h+,plate_x_hole_089,horizontal,49.3,IK move-entry,IK move-entry,False
+plate_x_hole_089_h-,plate_x_hole_089,horizontal,49.3,IK move-exit,IK move-exit,False
+plate_x_hole_089_v+,plate_x_hole_089,vertical,49.3,IK move-entry,IK move-entry,False
+plate_x_hole_089_v-,plate_x_hole_089,vertical,49.3,IK move-exit,IK move-exit,False
+plate_x_hole_090_h+,plate_x_hole_090,horizontal,57.1,IK move-exit,IK move-exit,False
+plate_x_hole_090_h-,plate_x_hole_090,horizontal,57.1,IK move-entry,IK move-entry,False
+plate_x_hole_090_v+,plate_x_hole_090,vertical,57.1,IK move-entry,IK move-entry,False
+plate_x_hole_090_v-,plate_x_hole_090,vertical,57.1,IK move-exit,IK move-exit,False
+plate_x_hole_091_h+,plate_x_hole_091,horizontal,57.1,IK thread-needle-through,IK move-exit,False
+plate_x_hole_091_h-,plate_x_hole_091,horizontal,57.1,IK move-entry,ok,True
+plate_x_hole_091_v+,plate_x_hole_091,vertical,57.1,IK move-entry,IK move-entry,False
+plate_x_hole_091_v-,plate_x_hole_091,vertical,57.1,IK move-exit,IK move-exit,False
+plate_x_hole_092_h+,plate_x_hole_092,horizontal,57.1,ok,IK move-exit,True
+plate_x_hole_092_h-,plate_x_hole_092,horizontal,57.1,IK move-entry,ok,True
+plate_x_hole_092_v+,plate_x_hole_092,vertical,57.1,IK move-entry,IK move-entry,False
+plate_x_hole_092_v-,plate_x_hole_092,vertical,57.1,IK move-exit,IK move-exit,False
+plate_x_hole_093_h+,plate_x_hole_093,horizontal,57.1,ok,IK thread-needle-through,True
+plate_x_hole_093_h-,plate_x_hole_093,horizontal,57.1,ok,ok,True
+plate_x_hole_093_v+,plate_x_hole_093,vertical,57.1,IK move-entry,IK move-entry,False
+plate_x_hole_093_v-,plate_x_hole_093,vertical,57.1,IK move-exit,IK move-exit,False
+plate_x_hole_094_h+,plate_x_hole_094,horizontal,57.1,ok,ok,True
+plate_x_hole_094_h-,plate_x_hole_094,horizontal,57.1,ok,ok,True
+plate_x_hole_094_v+,plate_x_hole_094,vertical,57.1,IK move-entry,IK move-entry,False
+plate_x_hole_094_v-,plate_x_hole_094,vertical,57.1,IK move-exit,IK move-exit,False
+plate_x_hole_095_h+,plate_x_hole_095,horizontal,57.1,ok,ok,True
+plate_x_hole_095_h-,plate_x_hole_095,horizontal,57.1,ok,ok,True
+plate_x_hole_095_v+,plate_x_hole_095,vertical,57.1,IK move-entry,IK move-entry,False
+plate_x_hole_095_v-,plate_x_hole_095,vertical,57.1,IK move-exit,IK move-exit,False
+plate_x_hole_096_h+,plate_x_hole_096,horizontal,57.1,ok,ok,True
+plate_x_hole_096_h-,plate_x_hole_096,horizontal,57.1,IK thread-needle-through,IK thread-needle-through,False
+plate_x_hole_096_v+,plate_x_hole_096,vertical,57.1,IK move-entry,IK move-entry,False
+plate_x_hole_096_v-,plate_x_hole_096,vertical,57.1,IK move-exit,IK move-exit,False
+plate_x_hole_097_h+,plate_x_hole_097,horizontal,57.1,IK move-entry,IK move-entry,False
+plate_x_hole_097_h-,plate_x_hole_097,horizontal,57.1,IK move-exit,IK move-exit,False
+plate_x_hole_097_v+,plate_x_hole_097,vertical,57.1,IK move-entry,IK move-entry,False
+plate_x_hole_097_v-,plate_x_hole_097,vertical,57.1,IK move-exit,IK move-exit,False
+plate_x_hole_098_h+,plate_x_hole_098,horizontal,57.1,IK move-entry,IK move-entry,False
+plate_x_hole_098_h-,plate_x_hole_098,horizontal,57.1,IK move-exit,IK move-exit,False
+plate_x_hole_098_v+,plate_x_hole_098,vertical,57.1,IK move-entry,IK move-entry,False
+plate_x_hole_098_v-,plate_x_hole_098,vertical,57.1,IK move-exit,IK move-exit,False
+plate_x_hole_099_h+,plate_x_hole_099,horizontal,57.1,IK move-entry,IK move-entry,False
+plate_x_hole_099_h-,plate_x_hole_099,horizontal,57.1,IK move-exit,IK move-exit,False
+plate_x_hole_099_v+,plate_x_hole_099,vertical,57.1,IK move-entry,IK move-entry,False
+plate_x_hole_099_v-,plate_x_hole_099,vertical,57.1,IK move-exit,IK move-exit,False
+plate_x_hole_100_h+,plate_x_hole_100,horizontal,57.1,IK move-entry,IK move-entry,False
+plate_x_hole_100_h-,plate_x_hole_100,horizontal,57.1,IK move-exit,IK move-exit,False
+plate_x_hole_100_v+,plate_x_hole_100,vertical,57.1,IK move-entry,IK move-entry,False
+plate_x_hole_100_v-,plate_x_hole_100,vertical,57.1,IK move-exit,IK move-exit,False
+plate_x_hole_101_h+,plate_x_hole_101,horizontal,57.1,IK move-entry,IK move-entry,False
+plate_x_hole_101_h-,plate_x_hole_101,horizontal,57.1,IK move-exit,IK move-exit,False
+plate_x_hole_101_v+,plate_x_hole_101,vertical,57.1,IK move-entry,IK move-entry,False
+plate_x_hole_101_v-,plate_x_hole_101,vertical,57.1,IK move-exit,IK move-exit,False
+plate_x_hole_102_h+,plate_x_hole_102,horizontal,57.1,IK move-entry,IK move-entry,False
+plate_x_hole_102_h-,plate_x_hole_102,horizontal,57.1,IK move-exit,IK move-exit,False
+plate_x_hole_102_v+,plate_x_hole_102,vertical,57.1,IK move-entry,IK move-entry,False
+plate_x_hole_102_v-,plate_x_hole_102,vertical,57.1,IK move-exit,IK move-exit,False
+plate_x_hole_103_h+,plate_x_hole_103,horizontal,57.1,IK move-entry,IK move-entry,False
+plate_x_hole_103_h-,plate_x_hole_103,horizontal,57.1,IK move-exit,IK move-exit,False
+plate_x_hole_103_v+,plate_x_hole_103,vertical,57.1,IK move-entry,IK move-entry,False
+plate_x_hole_103_v-,plate_x_hole_103,vertical,57.1,IK move-exit,IK move-exit,False
+plate_x_hole_104_h+,plate_x_hole_104,horizontal,57.1,IK move-entry,IK move-entry,False
+plate_x_hole_104_h-,plate_x_hole_104,horizontal,57.1,IK move-exit,IK move-exit,False
+plate_x_hole_104_v+,plate_x_hole_104,vertical,57.1,IK move-entry,IK move-entry,False
+plate_x_hole_104_v-,plate_x_hole_104,vertical,57.1,IK move-exit,IK move-exit,False
+plate_x_hole_105_h+,plate_x_hole_105,horizontal,65.0,IK move-exit,IK move-exit,False
+plate_x_hole_105_h-,plate_x_hole_105,horizontal,65.0,IK move-entry,IK move-entry,False
+plate_x_hole_105_v+,plate_x_hole_105,vertical,65.0,IK move-entry,IK move-entry,False
+plate_x_hole_105_v-,plate_x_hole_105,vertical,65.0,IK move-exit,IK move-exit,False
+plate_x_hole_106_h+,plate_x_hole_106,horizontal,65.0,IK thread-needle-through,IK move-exit,False
+plate_x_hole_106_h-,plate_x_hole_106,horizontal,65.0,IK move-entry,ok,True
+plate_x_hole_106_v+,plate_x_hole_106,vertical,65.0,IK move-entry,IK move-entry,False
+plate_x_hole_106_v-,plate_x_hole_106,vertical,65.0,IK move-exit,IK move-exit,False
+plate_x_hole_107_h+,plate_x_hole_107,horizontal,65.0,ok,IK move-exit,True
+plate_x_hole_107_h-,plate_x_hole_107,horizontal,65.0,IK move-entry,ok,True
+plate_x_hole_107_v+,plate_x_hole_107,vertical,65.0,IK move-entry,IK move-entry,False
+plate_x_hole_107_v-,plate_x_hole_107,vertical,65.0,IK move-exit,IK move-exit,False
+plate_x_hole_108_h+,plate_x_hole_108,horizontal,65.0,ok,IK thread-needle-through,True
+plate_x_hole_108_h-,plate_x_hole_108,horizontal,65.0,ok,ok,True
+plate_x_hole_108_v+,plate_x_hole_108,vertical,65.0,IK move-entry,IK move-entry,False
+plate_x_hole_108_v-,plate_x_hole_108,vertical,65.0,IK move-exit,IK move-exit,False
+plate_x_hole_109_h+,plate_x_hole_109,horizontal,65.0,ok,ok,True
+plate_x_hole_109_h-,plate_x_hole_109,horizontal,65.0,ok,ok,True
+plate_x_hole_109_v+,plate_x_hole_109,vertical,65.0,IK move-entry,IK move-entry,False
+plate_x_hole_109_v-,plate_x_hole_109,vertical,65.0,IK move-exit,IK move-exit,False
+plate_x_hole_110_h+,plate_x_hole_110,horizontal,65.0,ok,ok,True
+plate_x_hole_110_h-,plate_x_hole_110,horizontal,65.0,ok,ok,True
+plate_x_hole_110_v+,plate_x_hole_110,vertical,65.0,IK move-entry,IK move-entry,False
+plate_x_hole_110_v-,plate_x_hole_110,vertical,65.0,IK move-exit,IK move-exit,False
+plate_x_hole_111_h+,plate_x_hole_111,horizontal,65.0,ok,ok,True
+plate_x_hole_111_h-,plate_x_hole_111,horizontal,65.0,IK thread-needle-through,IK thread-needle-through,False
+plate_x_hole_111_v+,plate_x_hole_111,vertical,65.0,IK move-entry,IK move-entry,False
+plate_x_hole_111_v-,plate_x_hole_111,vertical,65.0,IK move-exit,IK move-exit,False
+plate_x_hole_112_h+,plate_x_hole_112,horizontal,65.0,IK move-entry,IK move-entry,False
+plate_x_hole_112_h-,plate_x_hole_112,horizontal,65.0,IK move-exit,IK move-exit,False
+plate_x_hole_112_v+,plate_x_hole_112,vertical,65.0,IK move-entry,IK move-entry,False
+plate_x_hole_112_v-,plate_x_hole_112,vertical,65.0,IK move-exit,IK move-exit,False
+plate_x_hole_113_h+,plate_x_hole_113,horizontal,65.0,IK move-entry,IK move-entry,False
+plate_x_hole_113_h-,plate_x_hole_113,horizontal,65.0,IK move-exit,IK move-exit,False
+plate_x_hole_113_v+,plate_x_hole_113,vertical,65.0,IK move-entry,IK move-entry,False
+plate_x_hole_113_v-,plate_x_hole_113,vertical,65.0,IK move-exit,IK move-exit,False
+plate_x_hole_114_h+,plate_x_hole_114,horizontal,65.0,IK move-entry,IK move-entry,False
+plate_x_hole_114_h-,plate_x_hole_114,horizontal,65.0,IK move-exit,IK move-exit,False
+plate_x_hole_114_v+,plate_x_hole_114,vertical,65.0,IK move-entry,IK move-entry,False
+plate_x_hole_114_v-,plate_x_hole_114,vertical,65.0,IK move-exit,IK move-exit,False
+plate_x_hole_115_h+,plate_x_hole_115,horizontal,65.0,IK move-entry,IK move-entry,False
+plate_x_hole_115_h-,plate_x_hole_115,horizontal,65.0,IK move-exit,IK move-exit,False
+plate_x_hole_115_v+,plate_x_hole_115,vertical,65.0,IK move-entry,IK move-entry,False
+plate_x_hole_115_v-,plate_x_hole_115,vertical,65.0,IK move-exit,IK move-exit,False
+plate_x_hole_116_h+,plate_x_hole_116,horizontal,65.0,IK move-entry,IK move-entry,False
+plate_x_hole_116_h-,plate_x_hole_116,horizontal,65.0,IK move-exit,IK move-exit,False
+plate_x_hole_116_v+,plate_x_hole_116,vertical,65.0,IK move-entry,IK move-entry,False
+plate_x_hole_116_v-,plate_x_hole_116,vertical,65.0,IK move-exit,IK move-exit,False
+plate_x_hole_117_h+,plate_x_hole_117,horizontal,65.0,IK move-entry,IK move-entry,False
+plate_x_hole_117_h-,plate_x_hole_117,horizontal,65.0,IK move-exit,IK move-exit,False
+plate_x_hole_117_v+,plate_x_hole_117,vertical,65.0,IK move-entry,IK move-entry,False
+plate_x_hole_117_v-,plate_x_hole_117,vertical,65.0,IK move-exit,IK move-exit,False
+plate_x_hole_118_h+,plate_x_hole_118,horizontal,65.0,IK move-entry,IK move-entry,False
+plate_x_hole_118_h-,plate_x_hole_118,horizontal,65.0,IK move-exit,IK move-exit,False
+plate_x_hole_118_v+,plate_x_hole_118,vertical,65.0,IK move-entry,IK move-entry,False
+plate_x_hole_118_v-,plate_x_hole_118,vertical,65.0,IK move-exit,IK move-exit,False
+plate_x_hole_119_h+,plate_x_hole_119,horizontal,65.0,IK move-entry,IK move-entry,False
+plate_x_hole_119_h-,plate_x_hole_119,horizontal,65.0,IK move-exit,IK move-exit,False
+plate_x_hole_119_v+,plate_x_hole_119,vertical,65.0,IK move-entry,IK move-entry,False
+plate_x_hole_119_v-,plate_x_hole_119,vertical,65.0,IK move-exit,IK move-exit,False
+plate_x_hole_120_h+,plate_x_hole_120,horizontal,72.9,IK move-exit,IK move-exit,False
+plate_x_hole_120_h-,plate_x_hole_120,horizontal,72.9,IK move-entry,IK move-entry,False
+plate_x_hole_120_v+,plate_x_hole_120,vertical,72.9,IK move-entry,IK move-entry,False
+plate_x_hole_120_v-,plate_x_hole_120,vertical,72.9,IK move-exit,IK move-exit,False
+plate_x_hole_121_h+,plate_x_hole_121,horizontal,72.9,IK thread-needle-through,IK move-exit,False
+plate_x_hole_121_h-,plate_x_hole_121,horizontal,72.9,IK move-entry,ok,True
+plate_x_hole_121_v+,plate_x_hole_121,vertical,72.9,IK move-entry,IK move-entry,False
+plate_x_hole_121_v-,plate_x_hole_121,vertical,72.9,IK move-exit,IK move-exit,False
+plate_x_hole_122_h+,plate_x_hole_122,horizontal,72.9,ok,IK move-exit,True
+plate_x_hole_122_h-,plate_x_hole_122,horizontal,72.9,IK move-entry,ok,True
+plate_x_hole_122_v+,plate_x_hole_122,vertical,72.9,IK move-entry,IK move-entry,False
+plate_x_hole_122_v-,plate_x_hole_122,vertical,72.9,IK move-exit,IK move-exit,False
+plate_x_hole_123_h+,plate_x_hole_123,horizontal,72.9,ok,IK thread-needle-through,True
+plate_x_hole_123_h-,plate_x_hole_123,horizontal,72.9,ok,ok,True
+plate_x_hole_123_v+,plate_x_hole_123,vertical,72.9,IK move-entry,IK move-entry,False
+plate_x_hole_123_v-,plate_x_hole_123,vertical,72.9,IK move-exit,IK move-exit,False
+plate_x_hole_124_h+,plate_x_hole_124,horizontal,72.9,ok,IK thread-needle-through,True
+plate_x_hole_124_h-,plate_x_hole_124,horizontal,72.9,ok,ok,True
+plate_x_hole_124_v+,plate_x_hole_124,vertical,72.9,IK move-entry,IK move-entry,False
+plate_x_hole_124_v-,plate_x_hole_124,vertical,72.9,IK move-exit,IK move-exit,False
+plate_x_hole_125_h+,plate_x_hole_125,horizontal,72.9,ok,ok,True
+plate_x_hole_125_h-,plate_x_hole_125,horizontal,72.9,ok,IK thread-needle-through,True
+plate_x_hole_125_v+,plate_x_hole_125,vertical,72.9,IK move-entry,IK move-entry,False
+plate_x_hole_125_v-,plate_x_hole_125,vertical,72.9,IK move-exit,IK move-exit,False
+plate_x_hole_126_h+,plate_x_hole_126,horizontal,72.9,ok,ok,True
+plate_x_hole_126_h-,plate_x_hole_126,horizontal,72.9,IK thread-needle-through,IK thread-needle-through,False
+plate_x_hole_126_v+,plate_x_hole_126,vertical,72.9,IK move-entry,IK move-entry,False
+plate_x_hole_126_v-,plate_x_hole_126,vertical,72.9,IK move-exit,IK move-exit,False
+plate_x_hole_127_h+,plate_x_hole_127,horizontal,72.9,IK move-entry,IK move-entry,False
+plate_x_hole_127_h-,plate_x_hole_127,horizontal,72.9,IK move-exit,IK move-exit,False
+plate_x_hole_127_v+,plate_x_hole_127,vertical,72.9,IK move-entry,IK move-entry,False
+plate_x_hole_127_v-,plate_x_hole_127,vertical,72.9,IK move-exit,IK move-exit,False
+plate_x_hole_128_h+,plate_x_hole_128,horizontal,72.9,IK move-entry,IK move-entry,False
+plate_x_hole_128_h-,plate_x_hole_128,horizontal,72.9,IK move-exit,IK move-exit,False
+plate_x_hole_128_v+,plate_x_hole_128,vertical,72.9,IK move-entry,IK move-entry,False
+plate_x_hole_128_v-,plate_x_hole_128,vertical,72.9,IK move-exit,IK move-exit,False
+plate_x_hole_129_h+,plate_x_hole_129,horizontal,72.9,IK move-entry,IK move-entry,False
+plate_x_hole_129_h-,plate_x_hole_129,horizontal,72.9,IK move-exit,IK move-exit,False
+plate_x_hole_129_v+,plate_x_hole_129,vertical,72.9,IK move-entry,IK move-entry,False
+plate_x_hole_129_v-,plate_x_hole_129,vertical,72.9,IK move-exit,IK move-exit,False
+plate_x_hole_130_h+,plate_x_hole_130,horizontal,72.9,IK move-entry,IK move-entry,False
+plate_x_hole_130_h-,plate_x_hole_130,horizontal,72.9,IK move-exit,IK move-exit,False
+plate_x_hole_130_v+,plate_x_hole_130,vertical,72.9,IK move-entry,IK move-entry,False
+plate_x_hole_130_v-,plate_x_hole_130,vertical,72.9,IK move-exit,IK move-exit,False
+plate_x_hole_131_h+,plate_x_hole_131,horizontal,72.9,IK move-entry,IK move-entry,False
+plate_x_hole_131_h-,plate_x_hole_131,horizontal,72.9,IK move-exit,IK move-exit,False
+plate_x_hole_131_v+,plate_x_hole_131,vertical,72.9,IK move-entry,IK move-entry,False
+plate_x_hole_131_v-,plate_x_hole_131,vertical,72.9,IK move-exit,IK move-exit,False
+plate_x_hole_132_h+,plate_x_hole_132,horizontal,72.9,IK move-entry,IK move-entry,False
+plate_x_hole_132_h-,plate_x_hole_132,horizontal,72.9,IK move-exit,IK move-exit,False
+plate_x_hole_132_v+,plate_x_hole_132,vertical,72.9,IK move-entry,IK move-entry,False
+plate_x_hole_132_v-,plate_x_hole_132,vertical,72.9,IK move-exit,IK move-exit,False
+plate_x_hole_133_h+,plate_x_hole_133,horizontal,72.9,IK move-entry,IK move-entry,False
+plate_x_hole_133_h-,plate_x_hole_133,horizontal,72.9,IK move-exit,IK move-exit,False
+plate_x_hole_133_v+,plate_x_hole_133,vertical,72.9,IK move-entry,IK move-entry,False
+plate_x_hole_133_v-,plate_x_hole_133,vertical,72.9,IK move-exit,IK move-exit,False
+plate_x_hole_134_h+,plate_x_hole_134,horizontal,72.9,IK move-entry,IK move-entry,False
+plate_x_hole_134_h-,plate_x_hole_134,horizontal,72.9,IK move-exit,IK move-exit,False
+plate_x_hole_134_v+,plate_x_hole_134,vertical,72.9,IK move-entry,IK move-entry,False
+plate_x_hole_134_v-,plate_x_hole_134,vertical,72.9,IK move-exit,IK move-exit,False
+plate_x_hole_135_h+,plate_x_hole_135,horizontal,80.7,IK move-exit,IK move-exit,False
+plate_x_hole_135_h-,plate_x_hole_135,horizontal,80.7,IK move-entry,IK move-entry,False
+plate_x_hole_135_v+,plate_x_hole_135,vertical,80.7,IK move-entry,IK move-entry,False
+plate_x_hole_135_v-,plate_x_hole_135,vertical,80.7,IK move-exit,IK move-exit,False
+plate_x_hole_136_h+,plate_x_hole_136,horizontal,80.7,IK thread-needle-through,IK move-exit,False
+plate_x_hole_136_h-,plate_x_hole_136,horizontal,80.7,IK move-entry,ok,True
+plate_x_hole_136_v+,plate_x_hole_136,vertical,80.7,IK move-entry,IK move-entry,False
+plate_x_hole_136_v-,plate_x_hole_136,vertical,80.7,IK move-exit,IK move-exit,False
+plate_x_hole_137_h+,plate_x_hole_137,horizontal,80.7,ok,IK move-exit,True
+plate_x_hole_137_h-,plate_x_hole_137,horizontal,80.7,IK move-entry,ok,True
+plate_x_hole_137_v+,plate_x_hole_137,vertical,80.7,IK move-entry,IK move-entry,False
+plate_x_hole_137_v-,plate_x_hole_137,vertical,80.7,IK move-exit,IK move-exit,False
+plate_x_hole_138_h+,plate_x_hole_138,horizontal,80.7,ok,IK thread-needle-through,True
+plate_x_hole_138_h-,plate_x_hole_138,horizontal,80.7,ok,ok,True
+plate_x_hole_138_v+,plate_x_hole_138,vertical,80.7,IK move-entry,IK move-entry,False
+plate_x_hole_138_v-,plate_x_hole_138,vertical,80.7,IK move-exit,IK move-exit,False
+plate_x_hole_139_h+,plate_x_hole_139,horizontal,80.7,ok,IK thread-needle-through,True
+plate_x_hole_139_h-,plate_x_hole_139,horizontal,80.7,ok,ok,True
+plate_x_hole_139_v+,plate_x_hole_139,vertical,80.7,IK move-entry,IK move-entry,False
+plate_x_hole_139_v-,plate_x_hole_139,vertical,80.7,IK move-exit,IK move-exit,False
+plate_x_hole_140_h+,plate_x_hole_140,horizontal,80.7,ok,ok,True
+plate_x_hole_140_h-,plate_x_hole_140,horizontal,80.7,ok,IK thread-needle-through,True
+plate_x_hole_140_v+,plate_x_hole_140,vertical,80.7,IK move-entry,IK move-entry,False
+plate_x_hole_140_v-,plate_x_hole_140,vertical,80.7,IK move-exit,IK move-exit,False
+plate_x_hole_141_h+,plate_x_hole_141,horizontal,80.7,ok,ok,True
+plate_x_hole_141_h-,plate_x_hole_141,horizontal,80.7,IK thread-needle-through,IK thread-needle-through,False
+plate_x_hole_141_v+,plate_x_hole_141,vertical,80.7,IK move-entry,IK move-entry,False
+plate_x_hole_141_v-,plate_x_hole_141,vertical,80.7,IK move-exit,IK move-exit,False
+plate_x_hole_142_h+,plate_x_hole_142,horizontal,80.7,IK move-entry,IK move-entry,False
+plate_x_hole_142_h-,plate_x_hole_142,horizontal,80.7,IK move-exit,IK move-exit,False
+plate_x_hole_142_v+,plate_x_hole_142,vertical,80.7,IK move-entry,IK move-entry,False
+plate_x_hole_142_v-,plate_x_hole_142,vertical,80.7,IK move-exit,IK move-exit,False
+plate_x_hole_143_h+,plate_x_hole_143,horizontal,80.7,IK move-entry,IK move-entry,False
+plate_x_hole_143_h-,plate_x_hole_143,horizontal,80.7,IK move-exit,IK move-exit,False
+plate_x_hole_143_v+,plate_x_hole_143,vertical,80.7,IK move-entry,ok,True
+plate_x_hole_143_v-,plate_x_hole_143,vertical,80.7,IK thread-needle-through,IK move-exit,False
+plate_x_hole_144_h+,plate_x_hole_144,horizontal,80.7,IK move-entry,IK move-entry,False
+plate_x_hole_144_h-,plate_x_hole_144,horizontal,80.7,IK move-exit,IK move-exit,False
+plate_x_hole_144_v+,plate_x_hole_144,vertical,80.7,IK move-entry,ok,True
+plate_x_hole_144_v-,plate_x_hole_144,vertical,80.7,IK thread-needle-through,IK move-exit,False
+plate_x_hole_145_h+,plate_x_hole_145,horizontal,80.7,IK move-entry,IK move-entry,False
+plate_x_hole_145_h-,plate_x_hole_145,horizontal,80.7,IK move-exit,IK move-exit,False
+plate_x_hole_145_v+,plate_x_hole_145,vertical,80.7,IK move-entry,ok,True
+plate_x_hole_145_v-,plate_x_hole_145,vertical,80.7,IK thread-needle-through,IK move-exit,False
+plate_x_hole_146_h+,plate_x_hole_146,horizontal,80.7,IK move-entry,IK move-entry,False
+plate_x_hole_146_h-,plate_x_hole_146,horizontal,80.7,IK move-exit,IK move-exit,False
+plate_x_hole_146_v+,plate_x_hole_146,vertical,80.7,IK move-entry,ok,True
+plate_x_hole_146_v-,plate_x_hole_146,vertical,80.7,IK thread-needle-through,IK move-exit,False
+plate_x_hole_147_h+,plate_x_hole_147,horizontal,80.7,IK move-entry,IK move-entry,False
+plate_x_hole_147_h-,plate_x_hole_147,horizontal,80.7,IK move-exit,IK move-exit,False
+plate_x_hole_147_v+,plate_x_hole_147,vertical,80.7,IK move-entry,ok,True
+plate_x_hole_147_v-,plate_x_hole_147,vertical,80.7,IK thread-needle-through,IK move-exit,False
+plate_x_hole_148_h+,plate_x_hole_148,horizontal,80.7,IK move-entry,IK move-entry,False
+plate_x_hole_148_h-,plate_x_hole_148,horizontal,80.7,IK move-exit,IK move-exit,False
+plate_x_hole_148_v+,plate_x_hole_148,vertical,80.7,IK move-entry,ok,True
+plate_x_hole_148_v-,plate_x_hole_148,vertical,80.7,IK thread-needle-through,IK move-exit,False
+plate_x_hole_149_h+,plate_x_hole_149,horizontal,80.7,IK move-entry,IK move-entry,False
+plate_x_hole_149_h-,plate_x_hole_149,horizontal,80.7,IK move-exit,IK move-exit,False
+plate_x_hole_149_v+,plate_x_hole_149,vertical,80.7,IK move-entry,ok,True
+plate_x_hole_149_v-,plate_x_hole_149,vertical,80.7,IK thread-needle-through,IK move-exit,False
+plate_x_hole_150_h+,plate_x_hole_150,horizontal,88.6,IK move-exit,IK move-exit,False
+plate_x_hole_150_h-,plate_x_hole_150,horizontal,88.6,IK move-entry,IK move-entry,False
+plate_x_hole_150_v+,plate_x_hole_150,vertical,88.6,IK move-entry,ok,True
+plate_x_hole_150_v-,plate_x_hole_150,vertical,88.6,IK thread-needle-through,IK move-exit,False
+plate_x_hole_151_h+,plate_x_hole_151,horizontal,88.6,IK thread-needle-through,IK move-exit,False
+plate_x_hole_151_h-,plate_x_hole_151,horizontal,88.6,IK move-entry,ok,True
+plate_x_hole_151_v+,plate_x_hole_151,vertical,88.6,IK move-entry,ok,True
+plate_x_hole_151_v-,plate_x_hole_151,vertical,88.6,IK thread-needle-through,IK move-exit,False
+plate_x_hole_152_h+,plate_x_hole_152,horizontal,88.6,ok,IK move-exit,True
+plate_x_hole_152_h-,plate_x_hole_152,horizontal,88.6,IK move-entry,ok,True
+plate_x_hole_152_v+,plate_x_hole_152,vertical,88.6,IK move-entry,ok,True
+plate_x_hole_152_v-,plate_x_hole_152,vertical,88.6,IK thread-needle-through,IK move-exit,False
+plate_x_hole_153_h+,plate_x_hole_153,horizontal,88.6,ok,IK move-exit,True
+plate_x_hole_153_h-,plate_x_hole_153,horizontal,88.6,IK move-entry,ok,True
+plate_x_hole_153_v+,plate_x_hole_153,vertical,88.6,IK move-entry,ok,True
+plate_x_hole_153_v-,plate_x_hole_153,vertical,88.6,IK thread-needle-through,IK move-exit,False
+plate_x_hole_154_h+,plate_x_hole_154,horizontal,88.6,ok,IK thread-needle-through,True
+plate_x_hole_154_h-,plate_x_hole_154,horizontal,88.6,ok,ok,True
+plate_x_hole_154_v+,plate_x_hole_154,vertical,88.6,IK move-entry,ok,True
+plate_x_hole_154_v-,plate_x_hole_154,vertical,88.6,IK thread-needle-through,IK move-exit,False
+plate_x_hole_155_h+,plate_x_hole_155,horizontal,88.6,ok,ok,True
+plate_x_hole_155_h-,plate_x_hole_155,horizontal,88.6,ok,IK thread-needle-through,True
+plate_x_hole_155_v+,plate_x_hole_155,vertical,88.6,IK move-entry,ok,True
+plate_x_hole_155_v-,plate_x_hole_155,vertical,88.6,IK thread-needle-through,IK move-exit,False
+plate_x_hole_156_h+,plate_x_hole_156,horizontal,88.6,IK move-entry,ok,True
+plate_x_hole_156_h-,plate_x_hole_156,horizontal,88.6,IK thread-needle-through,IK move-exit,False
+plate_x_hole_156_v+,plate_x_hole_156,vertical,88.6,IK move-entry,ok,True
+plate_x_hole_156_v-,plate_x_hole_156,vertical,88.6,IK thread-needle-through,IK move-exit,False
+plate_x_hole_157_h+,plate_x_hole_157,horizontal,88.6,IK move-entry,ok,True
+plate_x_hole_157_h-,plate_x_hole_157,horizontal,88.6,IK thread-needle-through,IK move-exit,False
+plate_x_hole_157_v+,plate_x_hole_157,vertical,88.6,IK move-entry,ok,True
+plate_x_hole_157_v-,plate_x_hole_157,vertical,88.6,IK thread-needle-through,IK move-exit,False
+plate_x_hole_158_h+,plate_x_hole_158,horizontal,88.6,IK move-entry,IK move-entry,False
+plate_x_hole_158_h-,plate_x_hole_158,horizontal,88.6,IK move-exit,IK move-exit,False
+plate_x_hole_158_v+,plate_x_hole_158,vertical,88.6,IK move-entry,ok,True
+plate_x_hole_158_v-,plate_x_hole_158,vertical,88.6,IK thread-needle-through,IK move-exit,False
+plate_x_hole_159_h+,plate_x_hole_159,horizontal,88.6,IK move-entry,IK move-entry,False
+plate_x_hole_159_h-,plate_x_hole_159,horizontal,88.6,IK move-exit,IK move-exit,False
+plate_x_hole_159_v+,plate_x_hole_159,vertical,88.6,IK move-entry,ok,True
+plate_x_hole_159_v-,plate_x_hole_159,vertical,88.6,IK thread-needle-through,IK move-exit,False
+plate_x_hole_160_h+,plate_x_hole_160,horizontal,88.6,IK move-entry,IK move-entry,False
+plate_x_hole_160_h-,plate_x_hole_160,horizontal,88.6,IK move-exit,IK move-exit,False
+plate_x_hole_160_v+,plate_x_hole_160,vertical,88.6,IK move-entry,ok,True
+plate_x_hole_160_v-,plate_x_hole_160,vertical,88.6,IK thread-needle-through,IK move-exit,False
+plate_x_hole_161_h+,plate_x_hole_161,horizontal,88.6,IK move-entry,IK move-entry,False
+plate_x_hole_161_h-,plate_x_hole_161,horizontal,88.6,IK move-exit,IK move-exit,False
+plate_x_hole_161_v+,plate_x_hole_161,vertical,88.6,IK move-entry,ok,True
+plate_x_hole_161_v-,plate_x_hole_161,vertical,88.6,ok,IK move-exit,True
+plate_x_hole_162_h+,plate_x_hole_162,horizontal,88.6,IK move-entry,IK move-entry,False
+plate_x_hole_162_h-,plate_x_hole_162,horizontal,88.6,IK move-exit,IK move-exit,False
+plate_x_hole_162_v+,plate_x_hole_162,vertical,88.6,IK move-entry,ok,True
+plate_x_hole_162_v-,plate_x_hole_162,vertical,88.6,ok,IK move-exit,True
+plate_x_hole_163_h+,plate_x_hole_163,horizontal,88.6,IK move-entry,IK move-entry,False
+plate_x_hole_163_h-,plate_x_hole_163,horizontal,88.6,IK move-exit,IK move-exit,False
+plate_x_hole_163_v+,plate_x_hole_163,vertical,88.6,IK move-entry,ok,True
+plate_x_hole_163_v-,plate_x_hole_163,vertical,88.6,ok,IK move-exit,True
+plate_x_hole_164_h+,plate_x_hole_164,horizontal,88.6,IK move-entry,IK move-entry,False
+plate_x_hole_164_h-,plate_x_hole_164,horizontal,88.6,IK move-exit,IK move-exit,False
+plate_x_hole_164_v+,plate_x_hole_164,vertical,88.6,IK move-entry,ok,True
+plate_x_hole_164_v-,plate_x_hole_164,vertical,88.6,ok,IK move-exit,True
+plate_x_hole_165_h+,plate_x_hole_165,horizontal,96.4,IK move-exit,IK move-exit,False
+plate_x_hole_165_h-,plate_x_hole_165,horizontal,96.4,IK move-entry,IK move-entry,False
+plate_x_hole_165_v+,plate_x_hole_165,vertical,96.4,IK move-entry,ok,True
+plate_x_hole_165_v-,plate_x_hole_165,vertical,96.4,ok,IK move-exit,True
+plate_x_hole_166_h+,plate_x_hole_166,horizontal,96.4,IK thread-needle-through,IK move-exit,False
+plate_x_hole_166_h-,plate_x_hole_166,horizontal,96.4,IK move-entry,ok,True
+plate_x_hole_166_v+,plate_x_hole_166,vertical,96.4,IK move-entry,ok,True
+plate_x_hole_166_v-,plate_x_hole_166,vertical,96.4,ok,IK move-exit,True
+plate_x_hole_167_h+,plate_x_hole_167,horizontal,96.4,ok,IK move-exit,True
+plate_x_hole_167_h-,plate_x_hole_167,horizontal,96.4,IK move-entry,ok,True
+plate_x_hole_167_v+,plate_x_hole_167,vertical,96.4,IK move-entry,ok,True
+plate_x_hole_167_v-,plate_x_hole_167,vertical,96.4,ok,IK move-exit,True
+plate_x_hole_168_h+,plate_x_hole_168,horizontal,96.4,ok,IK move-exit,True
+plate_x_hole_168_h-,plate_x_hole_168,horizontal,96.4,IK move-entry,ok,True
+plate_x_hole_168_v+,plate_x_hole_168,vertical,96.4,IK move-entry,ok,True
+plate_x_hole_168_v-,plate_x_hole_168,vertical,96.4,ok,IK move-exit,True
+plate_x_hole_169_h+,plate_x_hole_169,horizontal,96.4,ok,IK thread-needle-through,True
+plate_x_hole_169_h-,plate_x_hole_169,horizontal,96.4,ok,ok,True
+plate_x_hole_169_v+,plate_x_hole_169,vertical,96.4,IK move-entry,ok,True
+plate_x_hole_169_v-,plate_x_hole_169,vertical,96.4,ok,IK move-exit,True
+plate_x_hole_170_h+,plate_x_hole_170,horizontal,96.4,ok,ok,True
+plate_x_hole_170_h-,plate_x_hole_170,horizontal,96.4,ok,IK thread-needle-through,True
+plate_x_hole_170_v+,plate_x_hole_170,vertical,96.4,IK move-entry,ok,True
+plate_x_hole_170_v-,plate_x_hole_170,vertical,96.4,ok,IK move-exit,True
+plate_x_hole_171_h+,plate_x_hole_171,horizontal,96.4,IK move-entry,ok,True
+plate_x_hole_171_h-,plate_x_hole_171,horizontal,96.4,IK thread-needle-through,IK move-exit,False
+plate_x_hole_171_v+,plate_x_hole_171,vertical,96.4,IK move-entry,ok,True
+plate_x_hole_171_v-,plate_x_hole_171,vertical,96.4,ok,IK move-exit,True
+plate_x_hole_172_h+,plate_x_hole_172,horizontal,96.4,IK move-entry,ok,True
+plate_x_hole_172_h-,plate_x_hole_172,horizontal,96.4,IK thread-needle-through,IK move-exit,False
+plate_x_hole_172_v+,plate_x_hole_172,vertical,96.4,IK move-entry,ok,True
+plate_x_hole_172_v-,plate_x_hole_172,vertical,96.4,ok,IK move-exit,True
+plate_x_hole_173_h+,plate_x_hole_173,horizontal,96.4,IK move-entry,IK move-entry,False
+plate_x_hole_173_h-,plate_x_hole_173,horizontal,96.4,IK move-exit,IK move-exit,False
+plate_x_hole_173_v+,plate_x_hole_173,vertical,96.4,IK move-entry,ok,True
+plate_x_hole_173_v-,plate_x_hole_173,vertical,96.4,ok,IK move-exit,True
+plate_x_hole_174_h+,plate_x_hole_174,horizontal,96.4,IK move-entry,IK move-entry,False
+plate_x_hole_174_h-,plate_x_hole_174,horizontal,96.4,IK move-exit,IK move-exit,False
+plate_x_hole_174_v+,plate_x_hole_174,vertical,96.4,IK move-entry,ok,True
+plate_x_hole_174_v-,plate_x_hole_174,vertical,96.4,ok,IK move-exit,True
+plate_x_hole_175_h+,plate_x_hole_175,horizontal,96.4,IK move-entry,IK move-entry,False
+plate_x_hole_175_h-,plate_x_hole_175,horizontal,96.4,IK move-exit,IK move-exit,False
+plate_x_hole_175_v+,plate_x_hole_175,vertical,96.4,IK move-entry,scene thread-needle-through,False
+plate_x_hole_175_v-,plate_x_hole_175,vertical,96.4,ok,IK move-exit,True
+plate_x_hole_176_h+,plate_x_hole_176,horizontal,96.4,IK move-entry,IK move-entry,False
+plate_x_hole_176_h-,plate_x_hole_176,horizontal,96.4,IK move-exit,IK move-exit,False
+plate_x_hole_176_v+,plate_x_hole_176,vertical,96.4,IK move-entry,ok,True
+plate_x_hole_176_v-,plate_x_hole_176,vertical,96.4,ok,IK move-exit,True
+plate_x_hole_177_h+,plate_x_hole_177,horizontal,96.4,IK move-entry,IK move-entry,False
+plate_x_hole_177_h-,plate_x_hole_177,horizontal,96.4,IK move-exit,IK move-exit,False
+plate_x_hole_177_v+,plate_x_hole_177,vertical,96.4,IK move-entry,ok,True
+plate_x_hole_177_v-,plate_x_hole_177,vertical,96.4,ok,IK move-exit,True
+plate_x_hole_178_h+,plate_x_hole_178,horizontal,96.4,IK move-entry,IK move-entry,False
+plate_x_hole_178_h-,plate_x_hole_178,horizontal,96.4,IK move-exit,IK move-exit,False
+plate_x_hole_178_v+,plate_x_hole_178,vertical,96.4,IK move-entry,ok,True
+plate_x_hole_178_v-,plate_x_hole_178,vertical,96.4,ok,IK move-exit,True
+plate_x_hole_179_h+,plate_x_hole_179,horizontal,96.4,IK move-entry,IK move-entry,False
+plate_x_hole_179_h-,plate_x_hole_179,horizontal,96.4,IK move-exit,IK move-exit,False
+plate_x_hole_179_v+,plate_x_hole_179,vertical,96.4,IK move-entry,ok,True
+plate_x_hole_179_v-,plate_x_hole_179,vertical,96.4,ok,IK move-exit,True
+plate_x_hole_180_h+,plate_x_hole_180,horizontal,104.3,IK move-exit,IK move-exit,False
+plate_x_hole_180_h-,plate_x_hole_180,horizontal,104.3,IK move-entry,IK move-entry,False
+plate_x_hole_180_v+,plate_x_hole_180,vertical,104.3,IK move-entry,ok,True
+plate_x_hole_180_v-,plate_x_hole_180,vertical,104.3,ok,IK move-exit,True
+plate_x_hole_181_h+,plate_x_hole_181,horizontal,104.3,IK thread-needle-through,IK move-exit,False
+plate_x_hole_181_h-,plate_x_hole_181,horizontal,104.3,IK move-entry,ok,True
+plate_x_hole_181_v+,plate_x_hole_181,vertical,104.3,IK move-entry,ok,True
+plate_x_hole_181_v-,plate_x_hole_181,vertical,104.3,ok,IK move-exit,True
+plate_x_hole_182_h+,plate_x_hole_182,horizontal,104.3,ok,IK move-exit,True
+plate_x_hole_182_h-,plate_x_hole_182,horizontal,104.3,IK move-entry,ok,True
+plate_x_hole_182_v+,plate_x_hole_182,vertical,104.3,IK move-entry,ok,True
+plate_x_hole_182_v-,plate_x_hole_182,vertical,104.3,ok,IK move-exit,True
+plate_x_hole_183_h+,plate_x_hole_183,horizontal,104.3,ok,IK move-exit,True
+plate_x_hole_183_h-,plate_x_hole_183,horizontal,104.3,IK move-entry,ok,True
+plate_x_hole_183_v+,plate_x_hole_183,vertical,104.3,IK move-entry,ok,True
+plate_x_hole_183_v-,plate_x_hole_183,vertical,104.3,ok,IK move-exit,True
+plate_x_hole_184_h+,plate_x_hole_184,horizontal,104.3,ok,IK thread-needle-through,True
+plate_x_hole_184_h-,plate_x_hole_184,horizontal,104.3,ok,ok,True
+plate_x_hole_184_v+,plate_x_hole_184,vertical,104.3,IK move-entry,ok,True
+plate_x_hole_184_v-,plate_x_hole_184,vertical,104.3,ok,IK move-exit,True
+plate_x_hole_185_h+,plate_x_hole_185,horizontal,104.3,ok,ok,True
+plate_x_hole_185_h-,plate_x_hole_185,horizontal,104.3,ok,IK thread-needle-through,True
+plate_x_hole_185_v+,plate_x_hole_185,vertical,104.3,IK move-entry,ok,True
+plate_x_hole_185_v-,plate_x_hole_185,vertical,104.3,ok,IK move-exit,True
+plate_x_hole_186_h+,plate_x_hole_186,horizontal,104.3,IK move-entry,ok,True
+plate_x_hole_186_h-,plate_x_hole_186,horizontal,104.3,IK thread-needle-through,IK move-exit,False
+plate_x_hole_186_v+,plate_x_hole_186,vertical,104.3,IK move-entry,ok,True
+plate_x_hole_186_v-,plate_x_hole_186,vertical,104.3,ok,IK move-exit,True
+plate_x_hole_187_h+,plate_x_hole_187,horizontal,104.3,IK move-entry,ok,True
+plate_x_hole_187_h-,plate_x_hole_187,horizontal,104.3,IK thread-needle-through,IK move-exit,False
+plate_x_hole_187_v+,plate_x_hole_187,vertical,104.3,IK move-entry,scene thread-needle-through,False
+plate_x_hole_187_v-,plate_x_hole_187,vertical,104.3,scene move-back-pushing,IK move-exit,False
+plate_x_hole_188_h+,plate_x_hole_188,horizontal,104.3,IK move-entry,IK move-entry,False
+plate_x_hole_188_h-,plate_x_hole_188,horizontal,104.3,IK move-exit,IK move-exit,False
+plate_x_hole_188_v+,plate_x_hole_188,vertical,104.3,IK move-entry,scene thread-needle-through,False
+plate_x_hole_188_v-,plate_x_hole_188,vertical,104.3,scene move-back-pushing,IK move-exit,False
+plate_x_hole_189_h+,plate_x_hole_189,horizontal,104.3,IK move-entry,IK move-entry,False
+plate_x_hole_189_h-,plate_x_hole_189,horizontal,104.3,IK move-exit,IK move-exit,False
+plate_x_hole_189_v+,plate_x_hole_189,vertical,104.3,IK move-entry,scene thread-needle-through,False
+plate_x_hole_189_v-,plate_x_hole_189,vertical,104.3,scene move-back-pushing,IK move-exit,False
+plate_x_hole_190_h+,plate_x_hole_190,horizontal,104.3,IK move-entry,IK move-entry,False
+plate_x_hole_190_h-,plate_x_hole_190,horizontal,104.3,IK move-exit,IK move-exit,False
+plate_x_hole_190_v+,plate_x_hole_190,vertical,104.3,IK move-entry,scene thread-needle-through,False
+plate_x_hole_190_v-,plate_x_hole_190,vertical,104.3,scene move-back-pushing,IK move-exit,False
+plate_x_hole_191_h+,plate_x_hole_191,horizontal,104.3,IK move-entry,IK move-entry,False
+plate_x_hole_191_h-,plate_x_hole_191,horizontal,104.3,IK move-exit,IK move-exit,False
+plate_x_hole_191_v+,plate_x_hole_191,vertical,104.3,IK move-entry,scene thread-needle-through,False
+plate_x_hole_191_v-,plate_x_hole_191,vertical,104.3,scene move-back-pushing,IK move-exit,False
+plate_x_hole_192_h+,plate_x_hole_192,horizontal,104.3,IK move-entry,IK move-entry,False
+plate_x_hole_192_h-,plate_x_hole_192,horizontal,104.3,IK move-exit,IK move-exit,False
+plate_x_hole_192_v+,plate_x_hole_192,vertical,104.3,IK move-entry,scene thread-needle-through,False
+plate_x_hole_192_v-,plate_x_hole_192,vertical,104.3,scene move-back-pushing,IK move-exit,False
+plate_x_hole_193_h+,plate_x_hole_193,horizontal,104.3,IK move-entry,IK move-entry,False
+plate_x_hole_193_h-,plate_x_hole_193,horizontal,104.3,IK move-exit,IK move-exit,False
+plate_x_hole_193_v+,plate_x_hole_193,vertical,104.3,IK move-entry,ok,True
+plate_x_hole_193_v-,plate_x_hole_193,vertical,104.3,ok,IK move-exit,True
+plate_x_hole_194_h+,plate_x_hole_194,horizontal,104.3,IK move-entry,IK move-entry,False
+plate_x_hole_194_h-,plate_x_hole_194,horizontal,104.3,IK move-exit,IK move-exit,False
+plate_x_hole_194_v+,plate_x_hole_194,vertical,104.3,IK move-entry,ok,True
+plate_x_hole_194_v-,plate_x_hole_194,vertical,104.3,ok,IK move-exit,True
+plate_x_hole_195_h+,plate_x_hole_195,horizontal,112.1,IK move-exit,IK move-exit,False
+plate_x_hole_195_h-,plate_x_hole_195,horizontal,112.1,IK move-entry,IK move-entry,False
+plate_x_hole_195_v+,plate_x_hole_195,vertical,112.1,IK move-entry,scene thread-needle-through,False
+plate_x_hole_195_v-,plate_x_hole_195,vertical,112.1,scene move-back-pushing,IK move-exit,False
+plate_x_hole_196_h+,plate_x_hole_196,horizontal,112.1,IK thread-needle-through,IK move-exit,False
+plate_x_hole_196_h-,plate_x_hole_196,horizontal,112.1,IK move-entry,ok,True
+plate_x_hole_196_v+,plate_x_hole_196,vertical,112.1,IK move-entry,ok,True
+plate_x_hole_196_v-,plate_x_hole_196,vertical,112.1,ok,IK move-exit,True
+plate_x_hole_197_h+,plate_x_hole_197,horizontal,112.1,ok,IK move-exit,True
+plate_x_hole_197_h-,plate_x_hole_197,horizontal,112.1,IK move-entry,ok,True
+plate_x_hole_197_v+,plate_x_hole_197,vertical,112.1,IK move-entry,ok,True
+plate_x_hole_197_v-,plate_x_hole_197,vertical,112.1,ok,IK move-exit,True
+plate_x_hole_198_h+,plate_x_hole_198,horizontal,112.1,ok,IK move-exit,True
+plate_x_hole_198_h-,plate_x_hole_198,horizontal,112.1,IK move-entry,ok,True
+plate_x_hole_198_v+,plate_x_hole_198,vertical,112.1,IK move-entry,ok,True
+plate_x_hole_198_v-,plate_x_hole_198,vertical,112.1,ok,IK move-exit,True
+plate_x_hole_199_h+,plate_x_hole_199,horizontal,112.1,ok,IK thread-needle-through,True
+plate_x_hole_199_h-,plate_x_hole_199,horizontal,112.1,ok,ok,True
+plate_x_hole_199_v+,plate_x_hole_199,vertical,112.1,IK move-entry,ok,True
+plate_x_hole_199_v-,plate_x_hole_199,vertical,112.1,ok,IK move-exit,True
+plate_x_hole_200_h+,plate_x_hole_200,horizontal,112.1,ok,ok,True
+plate_x_hole_200_h-,plate_x_hole_200,horizontal,112.1,ok,IK thread-needle-through,True
+plate_x_hole_200_v+,plate_x_hole_200,vertical,112.1,IK move-entry,ok,True
+plate_x_hole_200_v-,plate_x_hole_200,vertical,112.1,ok,IK move-exit,True
+plate_x_hole_201_h+,plate_x_hole_201,horizontal,112.1,IK move-entry,ok,True
+plate_x_hole_201_h-,plate_x_hole_201,horizontal,112.1,IK thread-needle-through,IK move-exit,False
+plate_x_hole_201_v+,plate_x_hole_201,vertical,112.1,IK move-entry,scene thread-needle-through,False
+plate_x_hole_201_v-,plate_x_hole_201,vertical,112.1,scene move-back-pushing,IK move-exit,False
+plate_x_hole_202_h+,plate_x_hole_202,horizontal,112.1,IK move-entry,ok,True
+plate_x_hole_202_h-,plate_x_hole_202,horizontal,112.1,IK thread-needle-through,IK move-exit,False
+plate_x_hole_202_v+,plate_x_hole_202,vertical,112.1,IK move-entry,scene move-exit,False
+plate_x_hole_202_v-,plate_x_hole_202,vertical,112.1,scene move-entry,IK move-exit,False
+plate_x_hole_203_h+,plate_x_hole_203,horizontal,112.1,IK move-entry,IK move-entry,False
+plate_x_hole_203_h-,plate_x_hole_203,horizontal,112.1,IK move-exit,IK move-exit,False
+plate_x_hole_203_v+,plate_x_hole_203,vertical,112.1,IK move-entry,scene move-exit,False
+plate_x_hole_203_v-,plate_x_hole_203,vertical,112.1,scene move-entry,IK move-exit,False
+plate_x_hole_204_h+,plate_x_hole_204,horizontal,112.1,IK move-entry,IK move-entry,False
+plate_x_hole_204_h-,plate_x_hole_204,horizontal,112.1,IK move-exit,IK move-exit,False
+plate_x_hole_204_v+,plate_x_hole_204,vertical,112.1,IK move-entry,scene move-exit,False
+plate_x_hole_204_v-,plate_x_hole_204,vertical,112.1,scene move-entry,IK move-exit,False
+plate_x_hole_205_h+,plate_x_hole_205,horizontal,112.1,IK move-entry,IK move-entry,False
+plate_x_hole_205_h-,plate_x_hole_205,horizontal,112.1,IK move-exit,IK move-exit,False
+plate_x_hole_205_v+,plate_x_hole_205,vertical,112.1,IK move-entry,scene move-exit,False
+plate_x_hole_205_v-,plate_x_hole_205,vertical,112.1,scene move-entry,IK move-exit,False
+plate_x_hole_206_h+,plate_x_hole_206,horizontal,112.1,IK move-entry,IK move-entry,False
+plate_x_hole_206_h-,plate_x_hole_206,horizontal,112.1,IK move-exit,IK move-exit,False
+plate_x_hole_206_v+,plate_x_hole_206,vertical,112.1,IK move-entry,scene move-exit,False
+plate_x_hole_206_v-,plate_x_hole_206,vertical,112.1,scene move-entry,IK move-exit,False
+plate_x_hole_207_h+,plate_x_hole_207,horizontal,112.1,IK move-entry,IK move-entry,False
+plate_x_hole_207_h-,plate_x_hole_207,horizontal,112.1,IK move-exit,IK move-exit,False
+plate_x_hole_207_v+,plate_x_hole_207,vertical,112.1,IK move-entry,scene thread-needle-through,False
+plate_x_hole_207_v-,plate_x_hole_207,vertical,112.1,scene move-back-pushing,IK move-exit,False
+plate_x_hole_208_h+,plate_x_hole_208,horizontal,112.1,IK move-entry,IK move-entry,False
+plate_x_hole_208_h-,plate_x_hole_208,horizontal,112.1,IK move-exit,IK move-exit,False
+plate_x_hole_208_v+,plate_x_hole_208,vertical,112.1,IK move-entry,ok,True
+plate_x_hole_208_v-,plate_x_hole_208,vertical,112.1,ok,IK move-exit,True
+plate_x_hole_209_h+,plate_x_hole_209,horizontal,112.1,IK move-entry,IK move-entry,False
+plate_x_hole_209_h-,plate_x_hole_209,horizontal,112.1,IK move-exit,IK move-exit,False
+plate_x_hole_209_v+,plate_x_hole_209,vertical,112.1,IK move-entry,ok,True
+plate_x_hole_209_v-,plate_x_hole_209,vertical,112.1,ok,IK move-exit,True
+plate_x_hole_210_h+,plate_x_hole_210,horizontal,120.0,IK move-exit,IK move-exit,False
+plate_x_hole_210_h-,plate_x_hole_210,horizontal,120.0,IK move-entry,IK move-entry,False
+plate_x_hole_210_v+,plate_x_hole_210,vertical,120.0,IK move-entry,scene move-exit,False
+plate_x_hole_210_v-,plate_x_hole_210,vertical,120.0,scene move-entry,IK move-exit,False
+plate_x_hole_211_h+,plate_x_hole_211,horizontal,120.0,IK thread-needle-through,IK move-exit,False
+plate_x_hole_211_h-,plate_x_hole_211,horizontal,120.0,IK move-entry,ok,True
+plate_x_hole_211_v+,plate_x_hole_211,vertical,120.0,IK move-entry,scene thread-needle-through,False
+plate_x_hole_211_v-,plate_x_hole_211,vertical,120.0,scene move-back-pushing,IK move-exit,False
+plate_x_hole_212_h+,plate_x_hole_212,horizontal,120.0,ok,IK move-exit,True
+plate_x_hole_212_h-,plate_x_hole_212,horizontal,120.0,IK move-entry,ok,True
+plate_x_hole_212_v+,plate_x_hole_212,vertical,120.0,IK move-entry,scene thread-needle-through,False
+plate_x_hole_212_v-,plate_x_hole_212,vertical,120.0,ok,IK move-exit,True
+plate_x_hole_213_h+,plate_x_hole_213,horizontal,120.0,ok,IK move-exit,True
+plate_x_hole_213_h-,plate_x_hole_213,horizontal,120.0,IK move-entry,ok,True
+plate_x_hole_213_v+,plate_x_hole_213,vertical,120.0,IK move-entry,ok,True
+plate_x_hole_213_v-,plate_x_hole_213,vertical,120.0,ok,IK move-exit,True
+plate_x_hole_214_h+,plate_x_hole_214,horizontal,120.0,scene move-back-pushing,IK thread-needle-through,False
+plate_x_hole_214_h-,plate_x_hole_214,horizontal,120.0,ok,IK thread-needle-through,True
+plate_x_hole_214_v+,plate_x_hole_214,vertical,120.0,IK move-entry,ok,True
+plate_x_hole_214_v-,plate_x_hole_214,vertical,120.0,ok,IK move-exit,True
+plate_x_hole_215_h+,plate_x_hole_215,horizontal,120.0,scene move-entry,IK thread-needle-through,False
+plate_x_hole_215_h-,plate_x_hole_215,horizontal,120.0,ok,scene move-exit,True
+plate_x_hole_215_v+,plate_x_hole_215,vertical,120.0,IK move-entry,scene thread-needle-through,False
+plate_x_hole_215_v-,plate_x_hole_215,vertical,120.0,scene move-back-pushing,IK move-exit,False
+plate_x_hole_216_h+,plate_x_hole_216,horizontal,120.0,IK move-entry,ok,True
+plate_x_hole_216_h-,plate_x_hole_216,horizontal,120.0,IK thread-needle-through,IK move-exit,False
+plate_x_hole_216_v+,plate_x_hole_216,vertical,120.0,IK move-entry,scene move-exit,False
+plate_x_hole_216_v-,plate_x_hole_216,vertical,120.0,scene move-entry,IK move-exit,False
+plate_x_hole_217_h+,plate_x_hole_217,horizontal,120.0,IK move-entry,ok,True
+plate_x_hole_217_h-,plate_x_hole_217,horizontal,120.0,IK thread-needle-through,IK move-exit,False
+plate_x_hole_217_v+,plate_x_hole_217,vertical,120.0,IK move-entry,scene move-exit,False
+plate_x_hole_217_v-,plate_x_hole_217,vertical,120.0,scene move-entry,IK move-exit,False
+plate_x_hole_218_h+,plate_x_hole_218,horizontal,120.0,IK move-entry,IK move-entry,False
+plate_x_hole_218_h-,plate_x_hole_218,horizontal,120.0,IK move-exit,IK move-exit,False
+plate_x_hole_218_v+,plate_x_hole_218,vertical,120.0,IK move-entry,scene move-exit,False
+plate_x_hole_218_v-,plate_x_hole_218,vertical,120.0,scene move-entry,IK move-exit,False
+plate_x_hole_219_h+,plate_x_hole_219,horizontal,120.0,IK move-entry,IK move-entry,False
+plate_x_hole_219_h-,plate_x_hole_219,horizontal,120.0,IK move-exit,IK move-exit,False
+plate_x_hole_219_v+,plate_x_hole_219,vertical,120.0,IK move-entry,scene move-exit,False
+plate_x_hole_219_v-,plate_x_hole_219,vertical,120.0,scene move-entry,IK move-exit,False
+plate_x_hole_220_h+,plate_x_hole_220,horizontal,120.0,IK move-entry,IK move-entry,False
+plate_x_hole_220_h-,plate_x_hole_220,horizontal,120.0,IK move-exit,IK move-exit,False
+plate_x_hole_220_v+,plate_x_hole_220,vertical,120.0,IK move-entry,scene move-exit,False
+plate_x_hole_220_v-,plate_x_hole_220,vertical,120.0,scene move-entry,IK move-exit,False
+plate_x_hole_221_h+,plate_x_hole_221,horizontal,120.0,IK move-entry,IK move-entry,False
+plate_x_hole_221_h-,plate_x_hole_221,horizontal,120.0,scene move-entry,IK move-exit,False
+plate_x_hole_221_v+,plate_x_hole_221,vertical,120.0,IK move-entry,scene move-exit,False
+plate_x_hole_221_v-,plate_x_hole_221,vertical,120.0,scene move-entry,IK move-exit,False
+plate_x_hole_222_h+,plate_x_hole_222,horizontal,120.0,IK move-entry,IK move-entry,False
+plate_x_hole_222_h-,plate_x_hole_222,horizontal,120.0,scene move-entry,IK move-exit,False
+plate_x_hole_222_v+,plate_x_hole_222,vertical,120.0,IK move-entry,scene move-exit,False
+plate_x_hole_222_v-,plate_x_hole_222,vertical,120.0,scene move-entry,IK move-exit,False
+plate_x_hole_223_h+,plate_x_hole_223,horizontal,120.0,IK move-entry,IK move-entry,False
+plate_x_hole_223_h-,plate_x_hole_223,horizontal,120.0,scene move-entry,IK move-exit,False
+plate_x_hole_223_v+,plate_x_hole_223,vertical,120.0,IK move-entry,ok,True
+plate_x_hole_223_v-,plate_x_hole_223,vertical,120.0,ok,IK move-exit,True
+plate_x_hole_224_h+,plate_x_hole_224,horizontal,120.0,IK move-entry,IK move-entry,False
+plate_x_hole_224_h-,plate_x_hole_224,horizontal,120.0,scene move-back-pushing,IK move-exit,False
+plate_x_hole_224_v+,plate_x_hole_224,vertical,120.0,IK move-entry,ok,True
+plate_x_hole_224_v-,plate_x_hole_224,vertical,120.0,ok,IK move-exit,True
+plate_y_hole_000_h+,plate_y_hole_000,horizontal,10.0,IK move-exit,IK move-exit,False
+plate_y_hole_000_h-,plate_y_hole_000,horizontal,10.0,IK move-entry,IK move-entry,False
+plate_y_hole_000_v+,plate_y_hole_000,vertical,10.0,IK move-entry,IK move-entry,False
+plate_y_hole_000_v-,plate_y_hole_000,vertical,10.0,IK move-exit,IK move-exit,False
+plate_y_hole_001_h+,plate_y_hole_001,horizontal,10.0,IK move-exit,IK move-exit,False
+plate_y_hole_001_h-,plate_y_hole_001,horizontal,10.0,IK move-entry,IK move-entry,False
+plate_y_hole_001_v+,plate_y_hole_001,vertical,10.0,IK move-entry,IK move-entry,False
+plate_y_hole_001_v-,plate_y_hole_001,vertical,10.0,IK move-exit,IK move-exit,False
+plate_y_hole_002_h+,plate_y_hole_002,horizontal,10.0,IK move-exit,IK move-exit,False
+plate_y_hole_002_h-,plate_y_hole_002,horizontal,10.0,IK move-entry,IK move-entry,False
+plate_y_hole_002_v+,plate_y_hole_002,vertical,10.0,IK move-entry,IK move-entry,False
+plate_y_hole_002_v-,plate_y_hole_002,vertical,10.0,IK move-exit,IK move-exit,False
+plate_y_hole_003_h+,plate_y_hole_003,horizontal,10.0,IK move-exit,IK move-exit,False
+plate_y_hole_003_h-,plate_y_hole_003,horizontal,10.0,IK move-entry,IK move-entry,False
+plate_y_hole_003_v+,plate_y_hole_003,vertical,10.0,IK move-entry,IK move-entry,False
+plate_y_hole_003_v-,plate_y_hole_003,vertical,10.0,IK move-exit,IK move-exit,False
+plate_y_hole_004_h+,plate_y_hole_004,horizontal,10.0,IK move-exit,IK thread-needle-through,False
+plate_y_hole_004_h-,plate_y_hole_004,horizontal,10.0,ok,IK move-entry,True
+plate_y_hole_004_v+,plate_y_hole_004,vertical,10.0,IK move-entry,IK move-entry,False
+plate_y_hole_004_v-,plate_y_hole_004,vertical,10.0,IK move-exit,IK move-exit,False
+plate_y_hole_005_h+,plate_y_hole_005,horizontal,10.0,IK move-exit,ok,True
+plate_y_hole_005_h-,plate_y_hole_005,horizontal,10.0,ok,IK move-entry,True
+plate_y_hole_005_v+,plate_y_hole_005,vertical,10.0,IK move-entry,IK move-entry,False
+plate_y_hole_005_v-,plate_y_hole_005,vertical,10.0,IK move-exit,IK move-exit,False
+plate_y_hole_006_h+,plate_y_hole_006,horizontal,10.0,IK move-exit,ok,True
+plate_y_hole_006_h-,plate_y_hole_006,horizontal,10.0,ok,IK move-entry,True
+plate_y_hole_006_v+,plate_y_hole_006,vertical,10.0,IK move-entry,IK move-entry,False
+plate_y_hole_006_v-,plate_y_hole_006,vertical,10.0,IK move-exit,IK move-exit,False
+plate_y_hole_007_h+,plate_y_hole_007,horizontal,10.0,IK move-exit,ok,True
+plate_y_hole_007_h-,plate_y_hole_007,horizontal,10.0,ok,IK move-entry,True
+plate_y_hole_007_v+,plate_y_hole_007,vertical,10.0,IK move-entry,IK move-entry,False
+plate_y_hole_007_v-,plate_y_hole_007,vertical,10.0,IK move-exit,IK move-exit,False
+plate_y_hole_008_h+,plate_y_hole_008,horizontal,10.0,IK move-exit,ok,True
+plate_y_hole_008_h-,plate_y_hole_008,horizontal,10.0,ok,IK move-entry,True
+plate_y_hole_008_v+,plate_y_hole_008,vertical,10.0,IK move-entry,IK move-entry,False
+plate_y_hole_008_v-,plate_y_hole_008,vertical,10.0,IK move-exit,IK move-exit,False
+plate_y_hole_009_h+,plate_y_hole_009,horizontal,10.0,IK move-exit,ok,True
+plate_y_hole_009_h-,plate_y_hole_009,horizontal,10.0,ok,IK move-entry,True
+plate_y_hole_009_v+,plate_y_hole_009,vertical,10.0,IK move-entry,IK move-entry,False
+plate_y_hole_009_v-,plate_y_hole_009,vertical,10.0,IK move-exit,IK move-exit,False
+plate_y_hole_010_h+,plate_y_hole_010,horizontal,10.0,IK move-exit,ok,True
+plate_y_hole_010_h-,plate_y_hole_010,horizontal,10.0,ok,IK move-entry,True
+plate_y_hole_010_v+,plate_y_hole_010,vertical,10.0,IK move-entry,IK move-entry,False
+plate_y_hole_010_v-,plate_y_hole_010,vertical,10.0,IK move-exit,IK move-exit,False
+plate_y_hole_011_h+,plate_y_hole_011,horizontal,10.0,IK move-exit,ok,True
+plate_y_hole_011_h-,plate_y_hole_011,horizontal,10.0,ok,IK move-entry,True
+plate_y_hole_011_v+,plate_y_hole_011,vertical,10.0,IK move-entry,IK move-entry,False
+plate_y_hole_011_v-,plate_y_hole_011,vertical,10.0,IK move-exit,IK move-exit,False
+plate_y_hole_012_h+,plate_y_hole_012,horizontal,10.0,IK move-entry,ok,True
+plate_y_hole_012_h-,plate_y_hole_012,horizontal,10.0,ok,IK move-entry,True
+plate_y_hole_012_v+,plate_y_hole_012,vertical,10.0,IK move-entry,IK move-entry,False
+plate_y_hole_012_v-,plate_y_hole_012,vertical,10.0,IK move-exit,IK move-exit,False
+plate_y_hole_013_h+,plate_y_hole_013,horizontal,10.0,IK move-entry,ok,True
+plate_y_hole_013_h-,plate_y_hole_013,horizontal,10.0,ok,IK move-entry,True
+plate_y_hole_013_v+,plate_y_hole_013,vertical,10.0,IK move-entry,IK move-entry,False
+plate_y_hole_013_v-,plate_y_hole_013,vertical,10.0,IK move-exit,IK move-exit,False
+plate_y_hole_014_h+,plate_y_hole_014,horizontal,18.5,IK move-exit,IK move-exit,False
+plate_y_hole_014_h-,plate_y_hole_014,horizontal,18.5,IK move-entry,IK move-entry,False
+plate_y_hole_014_v+,plate_y_hole_014,vertical,18.5,IK move-entry,IK move-entry,False
+plate_y_hole_014_v-,plate_y_hole_014,vertical,18.5,IK move-exit,IK move-exit,False
+plate_y_hole_015_h+,plate_y_hole_015,horizontal,18.5,IK move-exit,IK move-exit,False
+plate_y_hole_015_h-,plate_y_hole_015,horizontal,18.5,IK move-entry,IK move-entry,False
+plate_y_hole_015_v+,plate_y_hole_015,vertical,18.5,IK move-entry,IK move-entry,False
+plate_y_hole_015_v-,plate_y_hole_015,vertical,18.5,IK move-exit,IK move-exit,False
+plate_y_hole_016_h+,plate_y_hole_016,horizontal,18.5,IK move-exit,IK move-exit,False
+plate_y_hole_016_h-,plate_y_hole_016,horizontal,18.5,IK move-entry,IK move-entry,False
+plate_y_hole_016_v+,plate_y_hole_016,vertical,18.5,IK move-entry,IK move-entry,False
+plate_y_hole_016_v-,plate_y_hole_016,vertical,18.5,IK move-exit,IK move-exit,False
+plate_y_hole_017_h+,plate_y_hole_017,horizontal,18.5,IK move-exit,IK move-exit,False
+plate_y_hole_017_h-,plate_y_hole_017,horizontal,18.5,IK move-entry,IK move-entry,False
+plate_y_hole_017_v+,plate_y_hole_017,vertical,18.5,IK move-entry,IK move-entry,False
+plate_y_hole_017_v-,plate_y_hole_017,vertical,18.5,IK move-exit,IK move-exit,False
+plate_y_hole_018_h+,plate_y_hole_018,horizontal,18.5,IK move-exit,IK thread-needle-through,False
+plate_y_hole_018_h-,plate_y_hole_018,horizontal,18.5,ok,IK move-entry,True
+plate_y_hole_018_v+,plate_y_hole_018,vertical,18.5,IK move-entry,IK move-entry,False
+plate_y_hole_018_v-,plate_y_hole_018,vertical,18.5,IK move-exit,IK move-exit,False
+plate_y_hole_019_h+,plate_y_hole_019,horizontal,18.5,IK move-exit,IK thread-needle-through,False
+plate_y_hole_019_h-,plate_y_hole_019,horizontal,18.5,ok,IK move-entry,True
+plate_y_hole_019_v+,plate_y_hole_019,vertical,18.5,IK move-entry,IK move-entry,False
+plate_y_hole_019_v-,plate_y_hole_019,vertical,18.5,IK move-exit,IK move-exit,False
+plate_y_hole_020_h+,plate_y_hole_020,horizontal,18.5,IK move-exit,ok,True
+plate_y_hole_020_h-,plate_y_hole_020,horizontal,18.5,ok,IK move-entry,True
+plate_y_hole_020_v+,plate_y_hole_020,vertical,18.5,IK move-entry,IK move-entry,False
+plate_y_hole_020_v-,plate_y_hole_020,vertical,18.5,IK move-exit,IK move-exit,False
+plate_y_hole_021_h+,plate_y_hole_021,horizontal,18.5,IK move-exit,ok,True
+plate_y_hole_021_h-,plate_y_hole_021,horizontal,18.5,ok,IK move-entry,True
+plate_y_hole_021_v+,plate_y_hole_021,vertical,18.5,IK move-entry,IK move-entry,False
+plate_y_hole_021_v-,plate_y_hole_021,vertical,18.5,IK move-exit,IK move-exit,False
+plate_y_hole_022_h+,plate_y_hole_022,horizontal,18.5,IK move-exit,ok,True
+plate_y_hole_022_h-,plate_y_hole_022,horizontal,18.5,ok,IK move-entry,True
+plate_y_hole_022_v+,plate_y_hole_022,vertical,18.5,IK move-entry,IK move-entry,False
+plate_y_hole_022_v-,plate_y_hole_022,vertical,18.5,IK move-exit,IK move-exit,False
+plate_y_hole_023_h+,plate_y_hole_023,horizontal,18.5,IK move-exit,ok,True
+plate_y_hole_023_h-,plate_y_hole_023,horizontal,18.5,ok,IK move-entry,True
+plate_y_hole_023_v+,plate_y_hole_023,vertical,18.5,IK move-entry,IK move-entry,False
+plate_y_hole_023_v-,plate_y_hole_023,vertical,18.5,IK move-exit,IK move-exit,False
+plate_y_hole_024_h+,plate_y_hole_024,horizontal,18.5,IK move-exit,ok,True
+plate_y_hole_024_h-,plate_y_hole_024,horizontal,18.5,ok,IK move-entry,True
+plate_y_hole_024_v+,plate_y_hole_024,vertical,18.5,IK move-entry,IK move-entry,False
+plate_y_hole_024_v-,plate_y_hole_024,vertical,18.5,IK move-exit,IK move-exit,False
+plate_y_hole_025_h+,plate_y_hole_025,horizontal,18.5,IK move-exit,ok,True
+plate_y_hole_025_h-,plate_y_hole_025,horizontal,18.5,ok,IK move-entry,True
+plate_y_hole_025_v+,plate_y_hole_025,vertical,18.5,IK move-entry,IK move-entry,False
+plate_y_hole_025_v-,plate_y_hole_025,vertical,18.5,IK move-exit,IK move-exit,False
+plate_y_hole_026_h+,plate_y_hole_026,horizontal,18.5,IK move-entry,ok,True
+plate_y_hole_026_h-,plate_y_hole_026,horizontal,18.5,ok,IK move-entry,True
+plate_y_hole_026_v+,plate_y_hole_026,vertical,18.5,IK move-entry,IK move-entry,False
+plate_y_hole_026_v-,plate_y_hole_026,vertical,18.5,IK move-exit,IK move-exit,False
+plate_y_hole_027_h+,plate_y_hole_027,horizontal,18.5,IK move-entry,ok,True
+plate_y_hole_027_h-,plate_y_hole_027,horizontal,18.5,ok,IK move-entry,True
+plate_y_hole_027_v+,plate_y_hole_027,vertical,18.5,IK move-entry,IK move-entry,False
+plate_y_hole_027_v-,plate_y_hole_027,vertical,18.5,IK move-exit,IK move-exit,False
+plate_y_hole_028_h+,plate_y_hole_028,horizontal,26.9,IK move-exit,IK move-exit,False
+plate_y_hole_028_h-,plate_y_hole_028,horizontal,26.9,IK move-entry,IK move-entry,False
+plate_y_hole_028_v+,plate_y_hole_028,vertical,26.9,IK move-entry,IK move-entry,False
+plate_y_hole_028_v-,plate_y_hole_028,vertical,26.9,IK move-exit,IK move-exit,False
+plate_y_hole_029_h+,plate_y_hole_029,horizontal,26.9,IK move-exit,IK move-exit,False
+plate_y_hole_029_h-,plate_y_hole_029,horizontal,26.9,IK move-entry,IK move-entry,False
+plate_y_hole_029_v+,plate_y_hole_029,vertical,26.9,IK move-entry,IK move-entry,False
+plate_y_hole_029_v-,plate_y_hole_029,vertical,26.9,IK move-exit,IK move-exit,False
+plate_y_hole_030_h+,plate_y_hole_030,horizontal,26.9,IK move-exit,IK move-exit,False
+plate_y_hole_030_h-,plate_y_hole_030,horizontal,26.9,IK move-entry,IK move-entry,False
+plate_y_hole_030_v+,plate_y_hole_030,vertical,26.9,IK move-entry,IK move-entry,False
+plate_y_hole_030_v-,plate_y_hole_030,vertical,26.9,IK move-exit,IK move-exit,False
+plate_y_hole_031_h+,plate_y_hole_031,horizontal,26.9,IK move-exit,IK move-exit,False
+plate_y_hole_031_h-,plate_y_hole_031,horizontal,26.9,IK move-entry,IK move-entry,False
+plate_y_hole_031_v+,plate_y_hole_031,vertical,26.9,IK move-entry,IK move-entry,False
+plate_y_hole_031_v-,plate_y_hole_031,vertical,26.9,IK move-exit,IK move-exit,False
+plate_y_hole_032_h+,plate_y_hole_032,horizontal,26.9,IK move-exit,IK move-exit,False
+plate_y_hole_032_h-,plate_y_hole_032,horizontal,26.9,IK move-entry,IK move-entry,False
+plate_y_hole_032_v+,plate_y_hole_032,vertical,26.9,IK move-entry,IK move-entry,False
+plate_y_hole_032_v-,plate_y_hole_032,vertical,26.9,IK move-exit,IK move-exit,False
+plate_y_hole_033_h+,plate_y_hole_033,horizontal,26.9,IK move-exit,IK thread-needle-through,False
+plate_y_hole_033_h-,plate_y_hole_033,horizontal,26.9,ok,IK move-entry,True
+plate_y_hole_033_v+,plate_y_hole_033,vertical,26.9,IK move-entry,IK move-entry,False
+plate_y_hole_033_v-,plate_y_hole_033,vertical,26.9,IK move-exit,IK move-exit,False
+plate_y_hole_034_h+,plate_y_hole_034,horizontal,26.9,IK move-exit,ok,True
+plate_y_hole_034_h-,plate_y_hole_034,horizontal,26.9,ok,IK move-entry,True
+plate_y_hole_034_v+,plate_y_hole_034,vertical,26.9,IK move-entry,IK move-entry,False
+plate_y_hole_034_v-,plate_y_hole_034,vertical,26.9,IK move-exit,IK move-exit,False
+plate_y_hole_035_h+,plate_y_hole_035,horizontal,26.9,IK move-exit,ok,True
+plate_y_hole_035_h-,plate_y_hole_035,horizontal,26.9,ok,IK move-entry,True
+plate_y_hole_035_v+,plate_y_hole_035,vertical,26.9,IK move-entry,IK move-entry,False
+plate_y_hole_035_v-,plate_y_hole_035,vertical,26.9,IK move-exit,IK move-exit,False
+plate_y_hole_036_h+,plate_y_hole_036,horizontal,26.9,IK move-exit,ok,True
+plate_y_hole_036_h-,plate_y_hole_036,horizontal,26.9,ok,IK move-entry,True
+plate_y_hole_036_v+,plate_y_hole_036,vertical,26.9,IK move-entry,IK move-entry,False
+plate_y_hole_036_v-,plate_y_hole_036,vertical,26.9,IK move-exit,IK move-exit,False
+plate_y_hole_037_h+,plate_y_hole_037,horizontal,26.9,IK move-exit,ok,True
+plate_y_hole_037_h-,plate_y_hole_037,horizontal,26.9,ok,IK move-entry,True
+plate_y_hole_037_v+,plate_y_hole_037,vertical,26.9,IK move-entry,IK move-entry,False
+plate_y_hole_037_v-,plate_y_hole_037,vertical,26.9,IK move-exit,IK move-exit,False
+plate_y_hole_038_h+,plate_y_hole_038,horizontal,26.9,IK move-exit,ok,True
+plate_y_hole_038_h-,plate_y_hole_038,horizontal,26.9,ok,IK move-entry,True
+plate_y_hole_038_v+,plate_y_hole_038,vertical,26.9,IK move-entry,IK move-entry,False
+plate_y_hole_038_v-,plate_y_hole_038,vertical,26.9,IK move-exit,IK move-exit,False
+plate_y_hole_039_h+,plate_y_hole_039,horizontal,26.9,IK move-exit,ok,True
+plate_y_hole_039_h-,plate_y_hole_039,horizontal,26.9,ok,IK move-entry,True
+plate_y_hole_039_v+,plate_y_hole_039,vertical,26.9,IK move-entry,IK move-entry,False
+plate_y_hole_039_v-,plate_y_hole_039,vertical,26.9,IK move-exit,IK move-exit,False
+plate_y_hole_040_h+,plate_y_hole_040,horizontal,26.9,IK move-entry,ok,True
+plate_y_hole_040_h-,plate_y_hole_040,horizontal,26.9,ok,IK move-entry,True
+plate_y_hole_040_v+,plate_y_hole_040,vertical,26.9,IK move-entry,IK move-entry,False
+plate_y_hole_040_v-,plate_y_hole_040,vertical,26.9,IK move-exit,IK move-exit,False
+plate_y_hole_041_h+,plate_y_hole_041,horizontal,26.9,IK move-entry,ok,True
+plate_y_hole_041_h-,plate_y_hole_041,horizontal,26.9,ok,IK move-entry,True
+plate_y_hole_041_v+,plate_y_hole_041,vertical,26.9,IK move-entry,IK move-entry,False
+plate_y_hole_041_v-,plate_y_hole_041,vertical,26.9,IK move-exit,IK move-exit,False
+plate_y_hole_042_h+,plate_y_hole_042,horizontal,35.4,IK move-exit,IK move-exit,False
+plate_y_hole_042_h-,plate_y_hole_042,horizontal,35.4,IK move-entry,IK move-entry,False
+plate_y_hole_042_v+,plate_y_hole_042,vertical,35.4,IK move-entry,IK move-entry,False
+plate_y_hole_042_v-,plate_y_hole_042,vertical,35.4,IK move-exit,IK move-exit,False
+plate_y_hole_043_h+,plate_y_hole_043,horizontal,35.4,IK move-exit,IK move-exit,False
+plate_y_hole_043_h-,plate_y_hole_043,horizontal,35.4,IK move-entry,IK move-entry,False
+plate_y_hole_043_v+,plate_y_hole_043,vertical,35.4,IK move-entry,IK move-entry,False
+plate_y_hole_043_v-,plate_y_hole_043,vertical,35.4,IK move-exit,IK move-exit,False
+plate_y_hole_044_h+,plate_y_hole_044,horizontal,35.4,IK move-exit,IK move-exit,False
+plate_y_hole_044_h-,plate_y_hole_044,horizontal,35.4,IK move-entry,IK move-entry,False
+plate_y_hole_044_v+,plate_y_hole_044,vertical,35.4,IK move-entry,IK move-entry,False
+plate_y_hole_044_v-,plate_y_hole_044,vertical,35.4,IK move-exit,IK move-exit,False
+plate_y_hole_045_h+,plate_y_hole_045,horizontal,35.4,IK move-exit,IK move-exit,False
+plate_y_hole_045_h-,plate_y_hole_045,horizontal,35.4,IK move-entry,IK move-entry,False
+plate_y_hole_045_v+,plate_y_hole_045,vertical,35.4,IK move-entry,IK move-entry,False
+plate_y_hole_045_v-,plate_y_hole_045,vertical,35.4,IK move-exit,IK move-exit,False
+plate_y_hole_046_h+,plate_y_hole_046,horizontal,35.4,IK move-exit,IK move-exit,False
+plate_y_hole_046_h-,plate_y_hole_046,horizontal,35.4,IK move-entry,IK move-entry,False
+plate_y_hole_046_v+,plate_y_hole_046,vertical,35.4,IK move-entry,IK move-entry,False
+plate_y_hole_046_v-,plate_y_hole_046,vertical,35.4,IK move-exit,IK move-exit,False
+plate_y_hole_047_h+,plate_y_hole_047,horizontal,35.4,IK move-exit,IK thread-needle-through,False
+plate_y_hole_047_h-,plate_y_hole_047,horizontal,35.4,ok,IK move-entry,True
+plate_y_hole_047_v+,plate_y_hole_047,vertical,35.4,IK move-entry,IK move-entry,False
+plate_y_hole_047_v-,plate_y_hole_047,vertical,35.4,IK move-exit,IK move-exit,False
+plate_y_hole_048_h+,plate_y_hole_048,horizontal,35.4,IK move-exit,ok,True
+plate_y_hole_048_h-,plate_y_hole_048,horizontal,35.4,ok,IK move-entry,True
+plate_y_hole_048_v+,plate_y_hole_048,vertical,35.4,IK move-entry,IK move-entry,False
+plate_y_hole_048_v-,plate_y_hole_048,vertical,35.4,IK move-exit,IK move-exit,False
+plate_y_hole_049_h+,plate_y_hole_049,horizontal,35.4,IK move-exit,ok,True
+plate_y_hole_049_h-,plate_y_hole_049,horizontal,35.4,ok,IK move-entry,True
+plate_y_hole_049_v+,plate_y_hole_049,vertical,35.4,IK move-entry,IK move-entry,False
+plate_y_hole_049_v-,plate_y_hole_049,vertical,35.4,IK move-exit,IK move-exit,False
+plate_y_hole_050_h+,plate_y_hole_050,horizontal,35.4,IK move-exit,ok,True
+plate_y_hole_050_h-,plate_y_hole_050,horizontal,35.4,ok,IK move-entry,True
+plate_y_hole_050_v+,plate_y_hole_050,vertical,35.4,IK move-entry,IK move-entry,False
+plate_y_hole_050_v-,plate_y_hole_050,vertical,35.4,IK move-exit,IK move-exit,False
+plate_y_hole_051_h+,plate_y_hole_051,horizontal,35.4,IK move-exit,ok,True
+plate_y_hole_051_h-,plate_y_hole_051,horizontal,35.4,ok,IK move-entry,True
+plate_y_hole_051_v+,plate_y_hole_051,vertical,35.4,IK move-entry,IK move-entry,False
+plate_y_hole_051_v-,plate_y_hole_051,vertical,35.4,IK move-exit,IK move-exit,False
+plate_y_hole_052_h+,plate_y_hole_052,horizontal,35.4,IK move-exit,ok,True
+plate_y_hole_052_h-,plate_y_hole_052,horizontal,35.4,ok,IK move-entry,True
+plate_y_hole_052_v+,plate_y_hole_052,vertical,35.4,IK move-entry,IK move-entry,False
+plate_y_hole_052_v-,plate_y_hole_052,vertical,35.4,IK move-exit,IK move-exit,False
+plate_y_hole_053_h+,plate_y_hole_053,horizontal,35.4,IK move-exit,ok,True
+plate_y_hole_053_h-,plate_y_hole_053,horizontal,35.4,ok,IK move-entry,True
+plate_y_hole_053_v+,plate_y_hole_053,vertical,35.4,IK move-entry,IK move-entry,False
+plate_y_hole_053_v-,plate_y_hole_053,vertical,35.4,IK move-exit,IK move-exit,False
+plate_y_hole_054_h+,plate_y_hole_054,horizontal,35.4,IK move-entry,ok,True
+plate_y_hole_054_h-,plate_y_hole_054,horizontal,35.4,ok,IK move-entry,True
+plate_y_hole_054_v+,plate_y_hole_054,vertical,35.4,IK move-entry,IK move-entry,False
+plate_y_hole_054_v-,plate_y_hole_054,vertical,35.4,IK move-exit,IK move-exit,False
+plate_y_hole_055_h+,plate_y_hole_055,horizontal,35.4,IK move-entry,ok,True
+plate_y_hole_055_h-,plate_y_hole_055,horizontal,35.4,ok,IK move-entry,True
+plate_y_hole_055_v+,plate_y_hole_055,vertical,35.4,IK move-entry,IK move-entry,False
+plate_y_hole_055_v-,plate_y_hole_055,vertical,35.4,IK move-exit,IK move-exit,False
+plate_y_hole_056_h+,plate_y_hole_056,horizontal,43.8,IK move-exit,IK move-exit,False
+plate_y_hole_056_h-,plate_y_hole_056,horizontal,43.8,IK move-entry,IK move-entry,False
+plate_y_hole_056_v+,plate_y_hole_056,vertical,43.8,IK move-entry,IK move-entry,False
+plate_y_hole_056_v-,plate_y_hole_056,vertical,43.8,IK move-exit,IK move-exit,False
+plate_y_hole_057_h+,plate_y_hole_057,horizontal,43.8,IK move-exit,IK move-exit,False
+plate_y_hole_057_h-,plate_y_hole_057,horizontal,43.8,IK move-entry,IK move-entry,False
+plate_y_hole_057_v+,plate_y_hole_057,vertical,43.8,IK move-entry,IK move-entry,False
+plate_y_hole_057_v-,plate_y_hole_057,vertical,43.8,IK move-exit,IK move-exit,False
+plate_y_hole_058_h+,plate_y_hole_058,horizontal,43.8,IK move-exit,IK move-exit,False
+plate_y_hole_058_h-,plate_y_hole_058,horizontal,43.8,IK move-entry,IK move-entry,False
+plate_y_hole_058_v+,plate_y_hole_058,vertical,43.8,IK move-entry,IK move-entry,False
+plate_y_hole_058_v-,plate_y_hole_058,vertical,43.8,IK move-exit,IK move-exit,False
+plate_y_hole_059_h+,plate_y_hole_059,horizontal,43.8,IK move-exit,IK move-exit,False
+plate_y_hole_059_h-,plate_y_hole_059,horizontal,43.8,IK move-entry,IK move-entry,False
+plate_y_hole_059_v+,plate_y_hole_059,vertical,43.8,IK move-entry,IK move-entry,False
+plate_y_hole_059_v-,plate_y_hole_059,vertical,43.8,IK move-exit,IK move-exit,False
+plate_y_hole_060_h+,plate_y_hole_060,horizontal,43.8,IK move-exit,IK move-exit,False
+plate_y_hole_060_h-,plate_y_hole_060,horizontal,43.8,IK move-entry,IK move-entry,False
+plate_y_hole_060_v+,plate_y_hole_060,vertical,43.8,IK move-entry,IK move-entry,False
+plate_y_hole_060_v-,plate_y_hole_060,vertical,43.8,IK move-exit,IK move-exit,False
+plate_y_hole_061_h+,plate_y_hole_061,horizontal,43.8,IK move-exit,IK thread-needle-through,False
+plate_y_hole_061_h-,plate_y_hole_061,horizontal,43.8,ok,IK move-entry,True
+plate_y_hole_061_v+,plate_y_hole_061,vertical,43.8,IK move-entry,IK move-entry,False
+plate_y_hole_061_v-,plate_y_hole_061,vertical,43.8,IK move-exit,IK move-exit,False
+plate_y_hole_062_h+,plate_y_hole_062,horizontal,43.8,IK move-exit,ok,True
+plate_y_hole_062_h-,plate_y_hole_062,horizontal,43.8,ok,IK move-entry,True
+plate_y_hole_062_v+,plate_y_hole_062,vertical,43.8,IK move-entry,IK move-entry,False
+plate_y_hole_062_v-,plate_y_hole_062,vertical,43.8,IK move-exit,IK move-exit,False
+plate_y_hole_063_h+,plate_y_hole_063,horizontal,43.8,IK move-exit,ok,True
+plate_y_hole_063_h-,plate_y_hole_063,horizontal,43.8,ok,IK move-entry,True
+plate_y_hole_063_v+,plate_y_hole_063,vertical,43.8,IK move-entry,IK move-entry,False
+plate_y_hole_063_v-,plate_y_hole_063,vertical,43.8,IK move-exit,IK move-exit,False
+plate_y_hole_064_h+,plate_y_hole_064,horizontal,43.8,IK move-exit,ok,True
+plate_y_hole_064_h-,plate_y_hole_064,horizontal,43.8,ok,IK move-entry,True
+plate_y_hole_064_v+,plate_y_hole_064,vertical,43.8,IK move-entry,IK move-entry,False
+plate_y_hole_064_v-,plate_y_hole_064,vertical,43.8,IK move-exit,IK move-exit,False
+plate_y_hole_065_h+,plate_y_hole_065,horizontal,43.8,IK move-exit,ok,True
+plate_y_hole_065_h-,plate_y_hole_065,horizontal,43.8,ok,IK move-entry,True
+plate_y_hole_065_v+,plate_y_hole_065,vertical,43.8,IK move-entry,IK move-entry,False
+plate_y_hole_065_v-,plate_y_hole_065,vertical,43.8,IK move-exit,IK move-exit,False
+plate_y_hole_066_h+,plate_y_hole_066,horizontal,43.8,IK move-exit,ok,True
+plate_y_hole_066_h-,plate_y_hole_066,horizontal,43.8,ok,IK move-entry,True
+plate_y_hole_066_v+,plate_y_hole_066,vertical,43.8,IK move-entry,IK move-entry,False
+plate_y_hole_066_v-,plate_y_hole_066,vertical,43.8,IK move-exit,IK move-exit,False
+plate_y_hole_067_h+,plate_y_hole_067,horizontal,43.8,IK move-exit,ok,True
+plate_y_hole_067_h-,plate_y_hole_067,horizontal,43.8,ok,IK move-entry,True
+plate_y_hole_067_v+,plate_y_hole_067,vertical,43.8,IK move-entry,IK move-entry,False
+plate_y_hole_067_v-,plate_y_hole_067,vertical,43.8,IK move-exit,IK move-exit,False
+plate_y_hole_068_h+,plate_y_hole_068,horizontal,43.8,IK move-entry,ok,True
+plate_y_hole_068_h-,plate_y_hole_068,horizontal,43.8,ok,IK move-entry,True
+plate_y_hole_068_v+,plate_y_hole_068,vertical,43.8,IK move-entry,IK move-entry,False
+plate_y_hole_068_v-,plate_y_hole_068,vertical,43.8,IK move-exit,IK move-exit,False
+plate_y_hole_069_h+,plate_y_hole_069,horizontal,43.8,IK move-entry,ok,True
+plate_y_hole_069_h-,plate_y_hole_069,horizontal,43.8,ok,IK move-entry,True
+plate_y_hole_069_v+,plate_y_hole_069,vertical,43.8,IK move-entry,IK move-entry,False
+plate_y_hole_069_v-,plate_y_hole_069,vertical,43.8,IK move-exit,IK move-exit,False
+plate_y_hole_070_h+,plate_y_hole_070,horizontal,52.3,IK move-exit,IK move-exit,False
+plate_y_hole_070_h-,plate_y_hole_070,horizontal,52.3,IK move-entry,IK move-entry,False
+plate_y_hole_070_v+,plate_y_hole_070,vertical,52.3,IK move-entry,IK move-entry,False
+plate_y_hole_070_v-,plate_y_hole_070,vertical,52.3,IK move-exit,IK move-exit,False
+plate_y_hole_071_h+,plate_y_hole_071,horizontal,52.3,IK move-exit,IK move-exit,False
+plate_y_hole_071_h-,plate_y_hole_071,horizontal,52.3,IK move-entry,IK move-entry,False
+plate_y_hole_071_v+,plate_y_hole_071,vertical,52.3,IK move-entry,IK move-entry,False
+plate_y_hole_071_v-,plate_y_hole_071,vertical,52.3,IK move-exit,IK move-exit,False
+plate_y_hole_072_h+,plate_y_hole_072,horizontal,52.3,IK move-exit,IK move-exit,False
+plate_y_hole_072_h-,plate_y_hole_072,horizontal,52.3,IK move-entry,IK move-entry,False
+plate_y_hole_072_v+,plate_y_hole_072,vertical,52.3,IK move-entry,IK move-entry,False
+plate_y_hole_072_v-,plate_y_hole_072,vertical,52.3,IK move-exit,IK move-exit,False
+plate_y_hole_073_h+,plate_y_hole_073,horizontal,52.3,IK move-exit,IK move-exit,False
+plate_y_hole_073_h-,plate_y_hole_073,horizontal,52.3,IK move-entry,IK move-entry,False
+plate_y_hole_073_v+,plate_y_hole_073,vertical,52.3,IK move-entry,IK move-entry,False
+plate_y_hole_073_v-,plate_y_hole_073,vertical,52.3,IK move-exit,IK move-exit,False
+plate_y_hole_074_h+,plate_y_hole_074,horizontal,52.3,IK move-exit,IK move-exit,False
+plate_y_hole_074_h-,plate_y_hole_074,horizontal,52.3,IK move-entry,IK move-entry,False
+plate_y_hole_074_v+,plate_y_hole_074,vertical,52.3,IK move-entry,IK move-entry,False
+plate_y_hole_074_v-,plate_y_hole_074,vertical,52.3,IK move-exit,IK move-exit,False
+plate_y_hole_075_h+,plate_y_hole_075,horizontal,52.3,IK move-exit,IK thread-needle-through,False
+plate_y_hole_075_h-,plate_y_hole_075,horizontal,52.3,ok,IK move-entry,True
+plate_y_hole_075_v+,plate_y_hole_075,vertical,52.3,IK move-entry,IK move-entry,False
+plate_y_hole_075_v-,plate_y_hole_075,vertical,52.3,IK move-exit,IK move-exit,False
+plate_y_hole_076_h+,plate_y_hole_076,horizontal,52.3,IK move-exit,ok,True
+plate_y_hole_076_h-,plate_y_hole_076,horizontal,52.3,ok,IK move-entry,True
+plate_y_hole_076_v+,plate_y_hole_076,vertical,52.3,IK move-entry,IK move-entry,False
+plate_y_hole_076_v-,plate_y_hole_076,vertical,52.3,IK move-exit,IK move-exit,False
+plate_y_hole_077_h+,plate_y_hole_077,horizontal,52.3,IK move-exit,ok,True
+plate_y_hole_077_h-,plate_y_hole_077,horizontal,52.3,ok,IK move-entry,True
+plate_y_hole_077_v+,plate_y_hole_077,vertical,52.3,IK move-entry,IK move-entry,False
+plate_y_hole_077_v-,plate_y_hole_077,vertical,52.3,IK move-exit,IK move-exit,False
+plate_y_hole_078_h+,plate_y_hole_078,horizontal,52.3,IK move-exit,ok,True
+plate_y_hole_078_h-,plate_y_hole_078,horizontal,52.3,ok,IK move-entry,True
+plate_y_hole_078_v+,plate_y_hole_078,vertical,52.3,IK move-entry,IK move-entry,False
+plate_y_hole_078_v-,plate_y_hole_078,vertical,52.3,IK move-exit,IK move-exit,False
+plate_y_hole_079_h+,plate_y_hole_079,horizontal,52.3,IK move-exit,ok,True
+plate_y_hole_079_h-,plate_y_hole_079,horizontal,52.3,ok,IK move-entry,True
+plate_y_hole_079_v+,plate_y_hole_079,vertical,52.3,IK move-entry,IK move-entry,False
+plate_y_hole_079_v-,plate_y_hole_079,vertical,52.3,IK move-exit,IK move-exit,False
+plate_y_hole_080_h+,plate_y_hole_080,horizontal,52.3,IK move-exit,ok,True
+plate_y_hole_080_h-,plate_y_hole_080,horizontal,52.3,ok,IK move-entry,True
+plate_y_hole_080_v+,plate_y_hole_080,vertical,52.3,IK move-entry,IK move-entry,False
+plate_y_hole_080_v-,plate_y_hole_080,vertical,52.3,IK move-exit,IK move-exit,False
+plate_y_hole_081_h+,plate_y_hole_081,horizontal,52.3,IK move-entry,ok,True
+plate_y_hole_081_h-,plate_y_hole_081,horizontal,52.3,ok,IK move-entry,True
+plate_y_hole_081_v+,plate_y_hole_081,vertical,52.3,IK move-entry,IK move-entry,False
+plate_y_hole_081_v-,plate_y_hole_081,vertical,52.3,IK move-exit,IK move-exit,False
+plate_y_hole_082_h+,plate_y_hole_082,horizontal,52.3,IK move-entry,ok,True
+plate_y_hole_082_h-,plate_y_hole_082,horizontal,52.3,ok,IK move-entry,True
+plate_y_hole_082_v+,plate_y_hole_082,vertical,52.3,IK move-entry,IK move-entry,False
+plate_y_hole_082_v-,plate_y_hole_082,vertical,52.3,IK move-exit,IK move-exit,False
+plate_y_hole_083_h+,plate_y_hole_083,horizontal,52.3,IK move-entry,ok,True
+plate_y_hole_083_h-,plate_y_hole_083,horizontal,52.3,ok,IK move-entry,True
+plate_y_hole_083_v+,plate_y_hole_083,vertical,52.3,IK move-entry,IK move-entry,False
+plate_y_hole_083_v-,plate_y_hole_083,vertical,52.3,IK move-exit,IK move-exit,False
+plate_y_hole_084_h+,plate_y_hole_084,horizontal,60.8,IK move-exit,IK move-exit,False
+plate_y_hole_084_h-,plate_y_hole_084,horizontal,60.8,IK move-entry,IK move-entry,False
+plate_y_hole_084_v+,plate_y_hole_084,vertical,60.8,IK move-entry,IK move-entry,False
+plate_y_hole_084_v-,plate_y_hole_084,vertical,60.8,IK move-exit,IK move-exit,False
+plate_y_hole_085_h+,plate_y_hole_085,horizontal,60.8,IK move-exit,IK move-exit,False
+plate_y_hole_085_h-,plate_y_hole_085,horizontal,60.8,IK move-entry,IK move-entry,False
+plate_y_hole_085_v+,plate_y_hole_085,vertical,60.8,IK move-entry,IK move-entry,False
+plate_y_hole_085_v-,plate_y_hole_085,vertical,60.8,IK move-exit,IK move-exit,False
+plate_y_hole_086_h+,plate_y_hole_086,horizontal,60.8,IK move-exit,IK move-exit,False
+plate_y_hole_086_h-,plate_y_hole_086,horizontal,60.8,IK move-entry,IK move-entry,False
+plate_y_hole_086_v+,plate_y_hole_086,vertical,60.8,IK move-entry,IK move-entry,False
+plate_y_hole_086_v-,plate_y_hole_086,vertical,60.8,IK move-exit,IK move-exit,False
+plate_y_hole_087_h+,plate_y_hole_087,horizontal,60.8,IK move-exit,IK move-exit,False
+plate_y_hole_087_h-,plate_y_hole_087,horizontal,60.8,IK move-entry,IK move-entry,False
+plate_y_hole_087_v+,plate_y_hole_087,vertical,60.8,IK move-entry,IK move-entry,False
+plate_y_hole_087_v-,plate_y_hole_087,vertical,60.8,IK move-exit,IK move-exit,False
+plate_y_hole_088_h+,plate_y_hole_088,horizontal,60.8,IK move-exit,IK move-exit,False
+plate_y_hole_088_h-,plate_y_hole_088,horizontal,60.8,IK move-entry,IK move-entry,False
+plate_y_hole_088_v+,plate_y_hole_088,vertical,60.8,IK move-entry,IK move-entry,False
+plate_y_hole_088_v-,plate_y_hole_088,vertical,60.8,IK move-exit,IK move-exit,False
+plate_y_hole_089_h+,plate_y_hole_089,horizontal,60.8,IK move-exit,IK thread-needle-through,False
+plate_y_hole_089_h-,plate_y_hole_089,horizontal,60.8,ok,IK move-entry,True
+plate_y_hole_089_v+,plate_y_hole_089,vertical,60.8,IK move-entry,IK move-entry,False
+plate_y_hole_089_v-,plate_y_hole_089,vertical,60.8,IK move-exit,IK move-exit,False
+plate_y_hole_090_h+,plate_y_hole_090,horizontal,60.8,IK move-exit,IK thread-needle-through,False
+plate_y_hole_090_h-,plate_y_hole_090,horizontal,60.8,ok,IK move-entry,True
+plate_y_hole_090_v+,plate_y_hole_090,vertical,60.8,IK move-entry,IK move-entry,False
+plate_y_hole_090_v-,plate_y_hole_090,vertical,60.8,IK move-exit,IK move-exit,False
+plate_y_hole_091_h+,plate_y_hole_091,horizontal,60.8,IK move-exit,ok,True
+plate_y_hole_091_h-,plate_y_hole_091,horizontal,60.8,ok,IK move-entry,True
+plate_y_hole_091_v+,plate_y_hole_091,vertical,60.8,IK move-entry,IK move-entry,False
+plate_y_hole_091_v-,plate_y_hole_091,vertical,60.8,IK move-exit,IK move-exit,False
+plate_y_hole_092_h+,plate_y_hole_092,horizontal,60.8,IK move-exit,ok,True
+plate_y_hole_092_h-,plate_y_hole_092,horizontal,60.8,ok,IK move-entry,True
+plate_y_hole_092_v+,plate_y_hole_092,vertical,60.8,IK move-entry,IK move-entry,False
+plate_y_hole_092_v-,plate_y_hole_092,vertical,60.8,IK move-exit,IK move-exit,False
+plate_y_hole_093_h+,plate_y_hole_093,horizontal,60.8,IK move-exit,ok,True
+plate_y_hole_093_h-,plate_y_hole_093,horizontal,60.8,ok,IK move-entry,True
+plate_y_hole_093_v+,plate_y_hole_093,vertical,60.8,IK move-entry,IK move-entry,False
+plate_y_hole_093_v-,plate_y_hole_093,vertical,60.8,IK move-exit,IK move-exit,False
+plate_y_hole_094_h+,plate_y_hole_094,horizontal,60.8,IK move-exit,ok,True
+plate_y_hole_094_h-,plate_y_hole_094,horizontal,60.8,ok,IK move-entry,True
+plate_y_hole_094_v+,plate_y_hole_094,vertical,60.8,IK move-entry,IK move-entry,False
+plate_y_hole_094_v-,plate_y_hole_094,vertical,60.8,IK move-exit,IK move-exit,False
+plate_y_hole_095_h+,plate_y_hole_095,horizontal,60.8,IK move-entry,ok,True
+plate_y_hole_095_h-,plate_y_hole_095,horizontal,60.8,ok,IK move-entry,True
+plate_y_hole_095_v+,plate_y_hole_095,vertical,60.8,IK move-entry,IK move-entry,False
+plate_y_hole_095_v-,plate_y_hole_095,vertical,60.8,IK move-exit,IK move-exit,False
+plate_y_hole_096_h+,plate_y_hole_096,horizontal,60.8,IK move-entry,ok,True
+plate_y_hole_096_h-,plate_y_hole_096,horizontal,60.8,ok,IK move-entry,True
+plate_y_hole_096_v+,plate_y_hole_096,vertical,60.8,IK move-entry,IK move-entry,False
+plate_y_hole_096_v-,plate_y_hole_096,vertical,60.8,IK move-exit,IK move-exit,False
+plate_y_hole_097_h+,plate_y_hole_097,horizontal,60.8,IK move-entry,ok,True
+plate_y_hole_097_h-,plate_y_hole_097,horizontal,60.8,ok,IK move-entry,True
+plate_y_hole_097_v+,plate_y_hole_097,vertical,60.8,IK move-entry,IK move-entry,False
+plate_y_hole_097_v-,plate_y_hole_097,vertical,60.8,IK move-exit,IK move-exit,False
+plate_y_hole_098_h+,plate_y_hole_098,horizontal,69.2,IK move-exit,IK move-exit,False
+plate_y_hole_098_h-,plate_y_hole_098,horizontal,69.2,IK move-entry,IK move-entry,False
+plate_y_hole_098_v+,plate_y_hole_098,vertical,69.2,IK move-entry,IK move-entry,False
+plate_y_hole_098_v-,plate_y_hole_098,vertical,69.2,IK move-exit,IK move-exit,False
+plate_y_hole_099_h+,plate_y_hole_099,horizontal,69.2,IK move-exit,IK move-exit,False
+plate_y_hole_099_h-,plate_y_hole_099,horizontal,69.2,IK move-entry,IK move-entry,False
+plate_y_hole_099_v+,plate_y_hole_099,vertical,69.2,IK move-entry,IK move-entry,False
+plate_y_hole_099_v-,plate_y_hole_099,vertical,69.2,IK move-exit,IK move-exit,False
+plate_y_hole_100_h+,plate_y_hole_100,horizontal,69.2,IK move-exit,IK move-exit,False
+plate_y_hole_100_h-,plate_y_hole_100,horizontal,69.2,IK move-entry,IK move-entry,False
+plate_y_hole_100_v+,plate_y_hole_100,vertical,69.2,IK move-entry,IK move-entry,False
+plate_y_hole_100_v-,plate_y_hole_100,vertical,69.2,IK move-exit,IK move-exit,False
+plate_y_hole_101_h+,plate_y_hole_101,horizontal,69.2,IK move-exit,IK move-exit,False
+plate_y_hole_101_h-,plate_y_hole_101,horizontal,69.2,IK move-entry,IK move-entry,False
+plate_y_hole_101_v+,plate_y_hole_101,vertical,69.2,IK move-entry,IK move-entry,False
+plate_y_hole_101_v-,plate_y_hole_101,vertical,69.2,IK move-exit,IK move-exit,False
+plate_y_hole_102_h+,plate_y_hole_102,horizontal,69.2,IK move-exit,IK move-exit,False
+plate_y_hole_102_h-,plate_y_hole_102,horizontal,69.2,IK move-entry,IK move-entry,False
+plate_y_hole_102_v+,plate_y_hole_102,vertical,69.2,IK move-entry,IK move-entry,False
+plate_y_hole_102_v-,plate_y_hole_102,vertical,69.2,IK move-exit,IK move-exit,False
+plate_y_hole_103_h+,plate_y_hole_103,horizontal,69.2,IK move-exit,IK move-exit,False
+plate_y_hole_103_h-,plate_y_hole_103,horizontal,69.2,IK move-entry,IK move-entry,False
+plate_y_hole_103_v+,plate_y_hole_103,vertical,69.2,IK move-entry,IK move-entry,False
+plate_y_hole_103_v-,plate_y_hole_103,vertical,69.2,IK move-exit,IK move-exit,False
+plate_y_hole_104_h+,plate_y_hole_104,horizontal,69.2,IK move-exit,IK thread-needle-through,False
+plate_y_hole_104_h-,plate_y_hole_104,horizontal,69.2,ok,IK move-entry,True
+plate_y_hole_104_v+,plate_y_hole_104,vertical,69.2,IK move-entry,IK move-entry,False
+plate_y_hole_104_v-,plate_y_hole_104,vertical,69.2,IK move-exit,IK move-exit,False
+plate_y_hole_105_h+,plate_y_hole_105,horizontal,69.2,IK move-exit,ok,True
+plate_y_hole_105_h-,plate_y_hole_105,horizontal,69.2,ok,IK move-entry,True
+plate_y_hole_105_v+,plate_y_hole_105,vertical,69.2,IK move-entry,IK move-entry,False
+plate_y_hole_105_v-,plate_y_hole_105,vertical,69.2,IK move-exit,IK move-exit,False
+plate_y_hole_106_h+,plate_y_hole_106,horizontal,69.2,IK move-exit,ok,True
+plate_y_hole_106_h-,plate_y_hole_106,horizontal,69.2,ok,IK move-entry,True
+plate_y_hole_106_v+,plate_y_hole_106,vertical,69.2,IK move-entry,IK move-entry,False
+plate_y_hole_106_v-,plate_y_hole_106,vertical,69.2,IK move-exit,IK move-exit,False
+plate_y_hole_107_h+,plate_y_hole_107,horizontal,69.2,IK move-exit,ok,True
+plate_y_hole_107_h-,plate_y_hole_107,horizontal,69.2,ok,IK move-entry,True
+plate_y_hole_107_v+,plate_y_hole_107,vertical,69.2,IK move-entry,IK move-entry,False
+plate_y_hole_107_v-,plate_y_hole_107,vertical,69.2,IK move-exit,IK move-exit,False
+plate_y_hole_108_h+,plate_y_hole_108,horizontal,69.2,IK move-exit,ok,True
+plate_y_hole_108_h-,plate_y_hole_108,horizontal,69.2,ok,IK move-entry,True
+plate_y_hole_108_v+,plate_y_hole_108,vertical,69.2,IK move-entry,IK move-entry,False
+plate_y_hole_108_v-,plate_y_hole_108,vertical,69.2,IK move-exit,IK move-exit,False
+plate_y_hole_109_h+,plate_y_hole_109,horizontal,69.2,IK move-entry,ok,True
+plate_y_hole_109_h-,plate_y_hole_109,horizontal,69.2,ok,IK move-entry,True
+plate_y_hole_109_v+,plate_y_hole_109,vertical,69.2,IK move-entry,IK move-entry,False
+plate_y_hole_109_v-,plate_y_hole_109,vertical,69.2,IK move-exit,IK move-exit,False
+plate_y_hole_110_h+,plate_y_hole_110,horizontal,69.2,IK move-entry,ok,True
+plate_y_hole_110_h-,plate_y_hole_110,horizontal,69.2,ok,IK move-entry,True
+plate_y_hole_110_v+,plate_y_hole_110,vertical,69.2,IK move-entry,IK move-entry,False
+plate_y_hole_110_v-,plate_y_hole_110,vertical,69.2,IK move-exit,IK move-exit,False
+plate_y_hole_111_h+,plate_y_hole_111,horizontal,69.2,IK move-entry,ok,True
+plate_y_hole_111_h-,plate_y_hole_111,horizontal,69.2,ok,IK move-entry,True
+plate_y_hole_111_v+,plate_y_hole_111,vertical,69.2,IK move-entry,IK move-entry,False
+plate_y_hole_111_v-,plate_y_hole_111,vertical,69.2,IK move-exit,IK move-exit,False
+plate_y_hole_112_h+,plate_y_hole_112,horizontal,77.7,IK move-exit,IK move-exit,False
+plate_y_hole_112_h-,plate_y_hole_112,horizontal,77.7,IK move-entry,IK move-entry,False
+plate_y_hole_112_v+,plate_y_hole_112,vertical,77.7,IK move-entry,ok,True
+plate_y_hole_112_v-,plate_y_hole_112,vertical,77.7,IK thread-needle-through,IK move-exit,False
+plate_y_hole_113_h+,plate_y_hole_113,horizontal,77.7,IK move-exit,IK move-exit,False
+plate_y_hole_113_h-,plate_y_hole_113,horizontal,77.7,IK move-entry,IK move-entry,False
+plate_y_hole_113_v+,plate_y_hole_113,vertical,77.7,IK move-entry,ok,True
+plate_y_hole_113_v-,plate_y_hole_113,vertical,77.7,IK thread-needle-through,IK move-exit,False
+plate_y_hole_114_h+,plate_y_hole_114,horizontal,77.7,IK move-exit,IK move-exit,False
+plate_y_hole_114_h-,plate_y_hole_114,horizontal,77.7,IK move-entry,IK move-entry,False
+plate_y_hole_114_v+,plate_y_hole_114,vertical,77.7,IK move-entry,IK move-entry,False
+plate_y_hole_114_v-,plate_y_hole_114,vertical,77.7,IK move-exit,IK move-exit,False
+plate_y_hole_115_h+,plate_y_hole_115,horizontal,77.7,IK move-exit,IK move-exit,False
+plate_y_hole_115_h-,plate_y_hole_115,horizontal,77.7,IK move-entry,IK move-entry,False
+plate_y_hole_115_v+,plate_y_hole_115,vertical,77.7,IK move-entry,IK move-entry,False
+plate_y_hole_115_v-,plate_y_hole_115,vertical,77.7,IK move-exit,IK move-exit,False
+plate_y_hole_116_h+,plate_y_hole_116,horizontal,77.7,IK move-exit,IK move-exit,False
+plate_y_hole_116_h-,plate_y_hole_116,horizontal,77.7,IK move-entry,IK move-entry,False
+plate_y_hole_116_v+,plate_y_hole_116,vertical,77.7,IK move-entry,IK move-entry,False
+plate_y_hole_116_v-,plate_y_hole_116,vertical,77.7,IK move-exit,IK move-exit,False
+plate_y_hole_117_h+,plate_y_hole_117,horizontal,77.7,IK move-exit,IK move-exit,False
+plate_y_hole_117_h-,plate_y_hole_117,horizontal,77.7,IK move-entry,IK move-entry,False
+plate_y_hole_117_v+,plate_y_hole_117,vertical,77.7,IK move-entry,IK move-entry,False
+plate_y_hole_117_v-,plate_y_hole_117,vertical,77.7,IK move-exit,IK move-exit,False
+plate_y_hole_118_h+,plate_y_hole_118,horizontal,77.7,IK move-exit,IK thread-needle-through,False
+plate_y_hole_118_h-,plate_y_hole_118,horizontal,77.7,ok,IK move-entry,True
+plate_y_hole_118_v+,plate_y_hole_118,vertical,77.7,IK move-entry,IK move-entry,False
+plate_y_hole_118_v-,plate_y_hole_118,vertical,77.7,IK move-exit,IK move-exit,False
+plate_y_hole_119_h+,plate_y_hole_119,horizontal,77.7,IK move-exit,ok,True
+plate_y_hole_119_h-,plate_y_hole_119,horizontal,77.7,ok,IK move-entry,True
+plate_y_hole_119_v+,plate_y_hole_119,vertical,77.7,IK move-entry,IK move-entry,False
+plate_y_hole_119_v-,plate_y_hole_119,vertical,77.7,IK move-exit,IK move-exit,False
+plate_y_hole_120_h+,plate_y_hole_120,horizontal,77.7,IK move-exit,ok,True
+plate_y_hole_120_h-,plate_y_hole_120,horizontal,77.7,ok,IK move-entry,True
+plate_y_hole_120_v+,plate_y_hole_120,vertical,77.7,IK move-entry,IK move-entry,False
+plate_y_hole_120_v-,plate_y_hole_120,vertical,77.7,IK move-exit,IK move-exit,False
+plate_y_hole_121_h+,plate_y_hole_121,horizontal,77.7,IK move-exit,ok,True
+plate_y_hole_121_h-,plate_y_hole_121,horizontal,77.7,ok,IK move-entry,True
+plate_y_hole_121_v+,plate_y_hole_121,vertical,77.7,IK move-entry,IK move-entry,False
+plate_y_hole_121_v-,plate_y_hole_121,vertical,77.7,IK move-exit,IK move-exit,False
+plate_y_hole_122_h+,plate_y_hole_122,horizontal,77.7,IK move-exit,ok,True
+plate_y_hole_122_h-,plate_y_hole_122,horizontal,77.7,ok,IK move-entry,True
+plate_y_hole_122_v+,plate_y_hole_122,vertical,77.7,IK move-entry,IK move-entry,False
+plate_y_hole_122_v-,plate_y_hole_122,vertical,77.7,IK move-exit,IK move-exit,False
+plate_y_hole_123_h+,plate_y_hole_123,horizontal,77.7,IK move-entry,ok,True
+plate_y_hole_123_h-,plate_y_hole_123,horizontal,77.7,ok,IK move-entry,True
+plate_y_hole_123_v+,plate_y_hole_123,vertical,77.7,IK move-entry,IK move-entry,False
+plate_y_hole_123_v-,plate_y_hole_123,vertical,77.7,IK move-exit,IK move-exit,False
+plate_y_hole_124_h+,plate_y_hole_124,horizontal,77.7,IK move-entry,ok,True
+plate_y_hole_124_h-,plate_y_hole_124,horizontal,77.7,ok,IK move-entry,True
+plate_y_hole_124_v+,plate_y_hole_124,vertical,77.7,IK move-entry,IK move-entry,False
+plate_y_hole_124_v-,plate_y_hole_124,vertical,77.7,IK move-exit,IK move-exit,False
+plate_y_hole_125_h+,plate_y_hole_125,horizontal,77.7,IK move-entry,ok,True
+plate_y_hole_125_h-,plate_y_hole_125,horizontal,77.7,ok,IK move-entry,True
+plate_y_hole_125_v+,plate_y_hole_125,vertical,77.7,IK move-entry,IK move-entry,False
+plate_y_hole_125_v-,plate_y_hole_125,vertical,77.7,IK move-exit,IK move-exit,False
+plate_y_hole_126_h+,plate_y_hole_126,horizontal,86.2,IK move-exit,IK move-exit,False
+plate_y_hole_126_h-,plate_y_hole_126,horizontal,86.2,IK move-entry,IK move-entry,False
+plate_y_hole_126_v+,plate_y_hole_126,vertical,86.2,IK move-entry,ok,True
+plate_y_hole_126_v-,plate_y_hole_126,vertical,86.2,ok,IK move-exit,True
+plate_y_hole_127_h+,plate_y_hole_127,horizontal,86.2,IK move-exit,IK move-exit,False
+plate_y_hole_127_h-,plate_y_hole_127,horizontal,86.2,IK move-entry,IK move-entry,False
+plate_y_hole_127_v+,plate_y_hole_127,vertical,86.2,IK move-entry,ok,True
+plate_y_hole_127_v-,plate_y_hole_127,vertical,86.2,IK thread-needle-through,IK move-exit,False
+plate_y_hole_128_h+,plate_y_hole_128,horizontal,86.2,IK move-exit,IK move-exit,False
+plate_y_hole_128_h-,plate_y_hole_128,horizontal,86.2,IK move-entry,IK move-entry,False
+plate_y_hole_128_v+,plate_y_hole_128,vertical,86.2,IK move-entry,ok,True
+plate_y_hole_128_v-,plate_y_hole_128,vertical,86.2,IK thread-needle-through,IK move-exit,False
+plate_y_hole_129_h+,plate_y_hole_129,horizontal,86.2,IK move-exit,IK move-exit,False
+plate_y_hole_129_h-,plate_y_hole_129,horizontal,86.2,IK move-entry,IK move-entry,False
+plate_y_hole_129_v+,plate_y_hole_129,vertical,86.2,IK move-entry,ok,True
+plate_y_hole_129_v-,plate_y_hole_129,vertical,86.2,IK thread-needle-through,IK move-exit,False
+plate_y_hole_130_h+,plate_y_hole_130,horizontal,86.2,IK move-exit,IK move-exit,False
+plate_y_hole_130_h-,plate_y_hole_130,horizontal,86.2,IK move-entry,IK move-entry,False
+plate_y_hole_130_v+,plate_y_hole_130,vertical,86.2,IK move-entry,ok,True
+plate_y_hole_130_v-,plate_y_hole_130,vertical,86.2,IK thread-needle-through,IK move-exit,False
+plate_y_hole_131_h+,plate_y_hole_131,horizontal,86.2,IK move-exit,IK move-exit,False
+plate_y_hole_131_h-,plate_y_hole_131,horizontal,86.2,IK move-entry,IK move-entry,False
+plate_y_hole_131_v+,plate_y_hole_131,vertical,86.2,IK move-entry,ok,True
+plate_y_hole_131_v-,plate_y_hole_131,vertical,86.2,IK thread-needle-through,IK move-exit,False
+plate_y_hole_132_h+,plate_y_hole_132,horizontal,86.2,IK move-exit,IK thread-needle-through,False
+plate_y_hole_132_h-,plate_y_hole_132,horizontal,86.2,ok,IK move-entry,True
+plate_y_hole_132_v+,plate_y_hole_132,vertical,86.2,IK move-entry,IK move-entry,False
+plate_y_hole_132_v-,plate_y_hole_132,vertical,86.2,IK move-exit,IK move-exit,False
+plate_y_hole_133_h+,plate_y_hole_133,horizontal,86.2,IK move-exit,ok,True
+plate_y_hole_133_h-,plate_y_hole_133,horizontal,86.2,ok,IK move-entry,True
+plate_y_hole_133_v+,plate_y_hole_133,vertical,86.2,IK move-entry,IK move-entry,False
+plate_y_hole_133_v-,plate_y_hole_133,vertical,86.2,IK move-exit,IK move-exit,False
+plate_y_hole_134_h+,plate_y_hole_134,horizontal,86.2,IK move-exit,ok,True
+plate_y_hole_134_h-,plate_y_hole_134,horizontal,86.2,ok,IK move-entry,True
+plate_y_hole_134_v+,plate_y_hole_134,vertical,86.2,IK move-entry,IK move-entry,False
+plate_y_hole_134_v-,plate_y_hole_134,vertical,86.2,IK move-exit,IK move-exit,False
+plate_y_hole_135_h+,plate_y_hole_135,horizontal,86.2,IK move-exit,ok,True
+plate_y_hole_135_h-,plate_y_hole_135,horizontal,86.2,ok,IK move-entry,True
+plate_y_hole_135_v+,plate_y_hole_135,vertical,86.2,IK move-entry,IK move-entry,False
+plate_y_hole_135_v-,plate_y_hole_135,vertical,86.2,IK move-exit,IK move-exit,False
+plate_y_hole_136_h+,plate_y_hole_136,horizontal,86.2,IK move-exit,ok,True
+plate_y_hole_136_h-,plate_y_hole_136,horizontal,86.2,ok,IK move-entry,True
+plate_y_hole_136_v+,plate_y_hole_136,vertical,86.2,IK move-entry,IK move-entry,False
+plate_y_hole_136_v-,plate_y_hole_136,vertical,86.2,IK move-exit,IK move-exit,False
+plate_y_hole_137_h+,plate_y_hole_137,horizontal,86.2,IK move-entry,ok,True
+plate_y_hole_137_h-,plate_y_hole_137,horizontal,86.2,ok,IK move-entry,True
+plate_y_hole_137_v+,plate_y_hole_137,vertical,86.2,IK move-entry,IK move-entry,False
+plate_y_hole_137_v-,plate_y_hole_137,vertical,86.2,IK move-exit,IK move-exit,False
+plate_y_hole_138_h+,plate_y_hole_138,horizontal,86.2,IK move-entry,ok,True
+plate_y_hole_138_h-,plate_y_hole_138,horizontal,86.2,ok,IK move-entry,True
+plate_y_hole_138_v+,plate_y_hole_138,vertical,86.2,IK move-entry,IK move-entry,False
+plate_y_hole_138_v-,plate_y_hole_138,vertical,86.2,IK move-exit,IK move-exit,False
+plate_y_hole_139_h+,plate_y_hole_139,horizontal,86.2,IK move-entry,ok,True
+plate_y_hole_139_h-,plate_y_hole_139,horizontal,86.2,ok,IK move-entry,True
+plate_y_hole_139_v+,plate_y_hole_139,vertical,86.2,IK move-entry,IK move-entry,False
+plate_y_hole_139_v-,plate_y_hole_139,vertical,86.2,IK move-exit,IK move-exit,False
+plate_y_hole_140_h+,plate_y_hole_140,horizontal,94.6,IK move-exit,IK move-exit,False
+plate_y_hole_140_h-,plate_y_hole_140,horizontal,94.6,IK move-entry,IK move-entry,False
+plate_y_hole_140_v+,plate_y_hole_140,vertical,94.6,IK move-entry,ok,True
+plate_y_hole_140_v-,plate_y_hole_140,vertical,94.6,ok,IK move-exit,True
+plate_y_hole_141_h+,plate_y_hole_141,horizontal,94.6,IK move-exit,IK move-exit,False
+plate_y_hole_141_h-,plate_y_hole_141,horizontal,94.6,IK move-entry,IK move-entry,False
+plate_y_hole_141_v+,plate_y_hole_141,vertical,94.6,IK move-entry,ok,True
+plate_y_hole_141_v-,plate_y_hole_141,vertical,94.6,ok,IK move-exit,True
+plate_y_hole_142_h+,plate_y_hole_142,horizontal,94.6,IK move-exit,IK move-exit,False
+plate_y_hole_142_h-,plate_y_hole_142,horizontal,94.6,IK move-entry,IK move-entry,False
+plate_y_hole_142_v+,plate_y_hole_142,vertical,94.6,IK move-entry,ok,True
+plate_y_hole_142_v-,plate_y_hole_142,vertical,94.6,ok,IK move-exit,True
+plate_y_hole_143_h+,plate_y_hole_143,horizontal,94.6,IK move-exit,IK move-exit,False
+plate_y_hole_143_h-,plate_y_hole_143,horizontal,94.6,IK move-entry,IK move-entry,False
+plate_y_hole_143_v+,plate_y_hole_143,vertical,94.6,IK move-entry,ok,True
+plate_y_hole_143_v-,plate_y_hole_143,vertical,94.6,ok,IK move-exit,True
+plate_y_hole_144_h+,plate_y_hole_144,horizontal,94.6,IK move-exit,IK move-exit,False
+plate_y_hole_144_h-,plate_y_hole_144,horizontal,94.6,IK move-entry,IK move-entry,False
+plate_y_hole_144_v+,plate_y_hole_144,vertical,94.6,IK move-entry,ok,True
+plate_y_hole_144_v-,plate_y_hole_144,vertical,94.6,ok,IK move-exit,True
+plate_y_hole_145_h+,plate_y_hole_145,horizontal,94.6,IK move-exit,IK move-exit,False
+plate_y_hole_145_h-,plate_y_hole_145,horizontal,94.6,IK move-entry,IK move-entry,False
+plate_y_hole_145_v+,plate_y_hole_145,vertical,94.6,IK move-entry,ok,True
+plate_y_hole_145_v-,plate_y_hole_145,vertical,94.6,IK thread-needle-through,IK move-exit,False
+plate_y_hole_146_h+,plate_y_hole_146,horizontal,94.6,IK move-exit,IK thread-needle-through,False
+plate_y_hole_146_h-,plate_y_hole_146,horizontal,94.6,ok,IK move-entry,True
+plate_y_hole_146_v+,plate_y_hole_146,vertical,94.6,IK move-entry,ok,True
+plate_y_hole_146_v-,plate_y_hole_146,vertical,94.6,IK thread-needle-through,IK move-exit,False
+plate_y_hole_147_h+,plate_y_hole_147,horizontal,94.6,IK move-exit,ok,True
+plate_y_hole_147_h-,plate_y_hole_147,horizontal,94.6,ok,IK move-entry,True
+plate_y_hole_147_v+,plate_y_hole_147,vertical,94.6,IK move-entry,ok,True
+plate_y_hole_147_v-,plate_y_hole_147,vertical,94.6,IK thread-needle-through,IK move-exit,False
+plate_y_hole_148_h+,plate_y_hole_148,horizontal,94.6,IK move-exit,ok,True
+plate_y_hole_148_h-,plate_y_hole_148,horizontal,94.6,ok,IK move-entry,True
+plate_y_hole_148_v+,plate_y_hole_148,vertical,94.6,IK move-entry,ok,True
+plate_y_hole_148_v-,plate_y_hole_148,vertical,94.6,IK thread-needle-through,IK move-exit,False
+plate_y_hole_149_h+,plate_y_hole_149,horizontal,94.6,IK move-exit,ok,True
+plate_y_hole_149_h-,plate_y_hole_149,horizontal,94.6,ok,IK move-entry,True
+plate_y_hole_149_v+,plate_y_hole_149,vertical,94.6,IK move-entry,ok,True
+plate_y_hole_149_v-,plate_y_hole_149,vertical,94.6,IK thread-needle-through,IK move-exit,False
+plate_y_hole_150_h+,plate_y_hole_150,horizontal,94.6,IK move-entry,ok,True
+plate_y_hole_150_h-,plate_y_hole_150,horizontal,94.6,ok,IK move-entry,True
+plate_y_hole_150_v+,plate_y_hole_150,vertical,94.6,IK move-entry,ok,True
+plate_y_hole_150_v-,plate_y_hole_150,vertical,94.6,IK thread-needle-through,IK move-exit,False
+plate_y_hole_151_h+,plate_y_hole_151,horizontal,94.6,IK move-entry,ok,True
+plate_y_hole_151_h-,plate_y_hole_151,horizontal,94.6,ok,IK move-entry,True
+plate_y_hole_151_v+,plate_y_hole_151,vertical,94.6,IK move-entry,ok,True
+plate_y_hole_151_v-,plate_y_hole_151,vertical,94.6,IK thread-needle-through,IK move-exit,False
+plate_y_hole_152_h+,plate_y_hole_152,horizontal,94.6,IK move-entry,ok,True
+plate_y_hole_152_h-,plate_y_hole_152,horizontal,94.6,ok,IK move-entry,True
+plate_y_hole_152_v+,plate_y_hole_152,vertical,94.6,IK move-entry,ok,True
+plate_y_hole_152_v-,plate_y_hole_152,vertical,94.6,IK thread-needle-through,IK move-exit,False
+plate_y_hole_153_h+,plate_y_hole_153,horizontal,94.6,IK move-entry,ok,True
+plate_y_hole_153_h-,plate_y_hole_153,horizontal,94.6,ok,IK move-entry,True
+plate_y_hole_153_v+,plate_y_hole_153,vertical,94.6,IK move-entry,ok,True
+plate_y_hole_153_v-,plate_y_hole_153,vertical,94.6,IK thread-needle-through,IK move-exit,False
+plate_y_hole_154_h+,plate_y_hole_154,horizontal,103.1,IK move-exit,IK move-exit,False
+plate_y_hole_154_h-,plate_y_hole_154,horizontal,103.1,IK move-entry,IK move-entry,False
+plate_y_hole_154_v+,plate_y_hole_154,vertical,103.1,IK move-entry,ok,True
+plate_y_hole_154_v-,plate_y_hole_154,vertical,103.1,ok,IK move-exit,True
+plate_y_hole_155_h+,plate_y_hole_155,horizontal,103.1,IK move-exit,IK move-exit,False
+plate_y_hole_155_h-,plate_y_hole_155,horizontal,103.1,IK move-entry,IK move-entry,False
+plate_y_hole_155_v+,plate_y_hole_155,vertical,103.1,IK move-entry,ok,True
+plate_y_hole_155_v-,plate_y_hole_155,vertical,103.1,ok,IK move-exit,True
+plate_y_hole_156_h+,plate_y_hole_156,horizontal,103.1,IK move-exit,IK move-exit,False
+plate_y_hole_156_h-,plate_y_hole_156,horizontal,103.1,IK move-entry,IK move-entry,False
+plate_y_hole_156_v+,plate_y_hole_156,vertical,103.1,IK move-entry,ok,True
+plate_y_hole_156_v-,plate_y_hole_156,vertical,103.1,ok,IK move-exit,True
+plate_y_hole_157_h+,plate_y_hole_157,horizontal,103.1,IK move-exit,IK move-exit,False
+plate_y_hole_157_h-,plate_y_hole_157,horizontal,103.1,IK move-entry,IK move-entry,False
+plate_y_hole_157_v+,plate_y_hole_157,vertical,103.1,IK move-entry,ok,True
+plate_y_hole_157_v-,plate_y_hole_157,vertical,103.1,ok,IK move-exit,True
+plate_y_hole_158_h+,plate_y_hole_158,horizontal,103.1,IK move-exit,IK move-exit,False
+plate_y_hole_158_h-,plate_y_hole_158,horizontal,103.1,IK move-entry,IK move-entry,False
+plate_y_hole_158_v+,plate_y_hole_158,vertical,103.1,IK move-entry,ok,True
+plate_y_hole_158_v-,plate_y_hole_158,vertical,103.1,ok,IK move-exit,True
+plate_y_hole_159_h+,plate_y_hole_159,horizontal,103.1,IK move-exit,IK move-exit,False
+plate_y_hole_159_h-,plate_y_hole_159,horizontal,103.1,IK move-entry,IK move-entry,False
+plate_y_hole_159_v+,plate_y_hole_159,vertical,103.1,IK move-entry,ok,True
+plate_y_hole_159_v-,plate_y_hole_159,vertical,103.1,ok,IK move-exit,True
+plate_y_hole_160_h+,plate_y_hole_160,horizontal,103.1,IK move-exit,IK thread-needle-through,False
+plate_y_hole_160_h-,plate_y_hole_160,horizontal,103.1,ok,IK move-entry,True
+plate_y_hole_160_v+,plate_y_hole_160,vertical,103.1,IK move-entry,ok,True
+plate_y_hole_160_v-,plate_y_hole_160,vertical,103.1,ok,IK move-exit,True
+plate_y_hole_161_h+,plate_y_hole_161,horizontal,103.1,IK move-exit,IK thread-needle-through,False
+plate_y_hole_161_h-,plate_y_hole_161,horizontal,103.1,ok,IK move-entry,True
+plate_y_hole_161_v+,plate_y_hole_161,vertical,103.1,IK move-entry,ok,True
+plate_y_hole_161_v-,plate_y_hole_161,vertical,103.1,ok,IK move-exit,True
+plate_y_hole_162_h+,plate_y_hole_162,horizontal,103.1,IK move-exit,ok,True
+plate_y_hole_162_h-,plate_y_hole_162,horizontal,103.1,ok,IK move-entry,True
+plate_y_hole_162_v+,plate_y_hole_162,vertical,103.1,IK move-entry,ok,True
+plate_y_hole_162_v-,plate_y_hole_162,vertical,103.1,ok,IK move-exit,True
+plate_y_hole_163_h+,plate_y_hole_163,horizontal,103.1,IK move-exit,ok,True
+plate_y_hole_163_h-,plate_y_hole_163,horizontal,103.1,ok,IK move-entry,True
+plate_y_hole_163_v+,plate_y_hole_163,vertical,103.1,IK move-entry,ok,True
+plate_y_hole_163_v-,plate_y_hole_163,vertical,103.1,ok,IK move-exit,True
+plate_y_hole_164_h+,plate_y_hole_164,horizontal,103.1,IK move-entry,ok,True
+plate_y_hole_164_h-,plate_y_hole_164,horizontal,103.1,ok,IK move-entry,True
+plate_y_hole_164_v+,plate_y_hole_164,vertical,103.1,IK move-entry,ok,True
+plate_y_hole_164_v-,plate_y_hole_164,vertical,103.1,ok,IK move-exit,True
+plate_y_hole_165_h+,plate_y_hole_165,horizontal,103.1,IK move-entry,ok,True
+plate_y_hole_165_h-,plate_y_hole_165,horizontal,103.1,ok,IK move-entry,True
+plate_y_hole_165_v+,plate_y_hole_165,vertical,103.1,IK move-entry,ok,True
+plate_y_hole_165_v-,plate_y_hole_165,vertical,103.1,IK thread-needle-through,IK move-exit,False
+plate_y_hole_166_h+,plate_y_hole_166,horizontal,103.1,IK move-entry,ok,True
+plate_y_hole_166_h-,plate_y_hole_166,horizontal,103.1,ok,IK move-entry,True
+plate_y_hole_166_v+,plate_y_hole_166,vertical,103.1,IK move-entry,ok,True
+plate_y_hole_166_v-,plate_y_hole_166,vertical,103.1,IK thread-needle-through,IK move-exit,False
+plate_y_hole_167_h+,plate_y_hole_167,horizontal,103.1,IK move-entry,ok,True
+plate_y_hole_167_h-,plate_y_hole_167,horizontal,103.1,ok,IK move-entry,True
+plate_y_hole_167_v+,plate_y_hole_167,vertical,103.1,IK move-entry,ok,True
+plate_y_hole_167_v-,plate_y_hole_167,vertical,103.1,ok,IK move-exit,True
+plate_y_hole_168_h+,plate_y_hole_168,horizontal,111.5,IK move-exit,IK move-exit,False
+plate_y_hole_168_h-,plate_y_hole_168,horizontal,111.5,IK move-entry,IK move-entry,False
+plate_y_hole_168_v+,plate_y_hole_168,vertical,111.5,IK move-entry,ok,True
+plate_y_hole_168_v-,plate_y_hole_168,vertical,111.5,ok,IK move-exit,True
+plate_y_hole_169_h+,plate_y_hole_169,horizontal,111.5,IK move-exit,IK move-exit,False
+plate_y_hole_169_h-,plate_y_hole_169,horizontal,111.5,IK move-entry,IK move-entry,False
+plate_y_hole_169_v+,plate_y_hole_169,vertical,111.5,IK move-entry,ok,True
+plate_y_hole_169_v-,plate_y_hole_169,vertical,111.5,ok,IK move-exit,True
+plate_y_hole_170_h+,plate_y_hole_170,horizontal,111.5,IK move-exit,IK move-exit,False
+plate_y_hole_170_h-,plate_y_hole_170,horizontal,111.5,IK move-entry,IK move-entry,False
+plate_y_hole_170_v+,plate_y_hole_170,vertical,111.5,IK move-entry,ok,True
+plate_y_hole_170_v-,plate_y_hole_170,vertical,111.5,ok,IK move-exit,True
+plate_y_hole_171_h+,plate_y_hole_171,horizontal,111.5,IK move-exit,IK move-exit,False
+plate_y_hole_171_h-,plate_y_hole_171,horizontal,111.5,IK move-entry,IK move-entry,False
+plate_y_hole_171_v+,plate_y_hole_171,vertical,111.5,IK move-entry,ok,True
+plate_y_hole_171_v-,plate_y_hole_171,vertical,111.5,ok,IK move-exit,True
+plate_y_hole_172_h+,plate_y_hole_172,horizontal,111.5,IK move-exit,IK move-exit,False
+plate_y_hole_172_h-,plate_y_hole_172,horizontal,111.5,IK move-entry,IK move-entry,False
+plate_y_hole_172_v+,plate_y_hole_172,vertical,111.5,IK move-entry,ok,True
+plate_y_hole_172_v-,plate_y_hole_172,vertical,111.5,ok,IK move-exit,True
+plate_y_hole_173_h+,plate_y_hole_173,horizontal,111.5,IK move-exit,IK move-exit,False
+plate_y_hole_173_h-,plate_y_hole_173,horizontal,111.5,IK move-entry,IK move-entry,False
+plate_y_hole_173_v+,plate_y_hole_173,vertical,111.5,IK move-entry,ok,True
+plate_y_hole_173_v-,plate_y_hole_173,vertical,111.5,ok,IK move-exit,True
+plate_y_hole_174_h+,plate_y_hole_174,horizontal,111.5,IK move-exit,IK move-exit,False
+plate_y_hole_174_h-,plate_y_hole_174,horizontal,111.5,IK move-entry,IK move-entry,False
+plate_y_hole_174_v+,plate_y_hole_174,vertical,111.5,IK move-entry,ok,True
+plate_y_hole_174_v-,plate_y_hole_174,vertical,111.5,ok,IK move-exit,True
+plate_y_hole_175_h+,plate_y_hole_175,horizontal,111.5,IK move-exit,IK thread-needle-through,False
+plate_y_hole_175_h-,plate_y_hole_175,horizontal,111.5,ok,IK move-entry,True
+plate_y_hole_175_v+,plate_y_hole_175,vertical,111.5,IK move-entry,ok,True
+plate_y_hole_175_v-,plate_y_hole_175,vertical,111.5,ok,IK move-exit,True
+plate_y_hole_176_h+,plate_y_hole_176,horizontal,111.5,IK move-exit,ok,True
+plate_y_hole_176_h-,plate_y_hole_176,horizontal,111.5,ok,IK move-entry,True
+plate_y_hole_176_v+,plate_y_hole_176,vertical,111.5,IK move-entry,ok,True
+plate_y_hole_176_v-,plate_y_hole_176,vertical,111.5,ok,IK move-exit,True
+plate_y_hole_177_h+,plate_y_hole_177,horizontal,111.5,IK move-exit,ok,True
+plate_y_hole_177_h-,plate_y_hole_177,horizontal,111.5,ok,IK move-entry,True
+plate_y_hole_177_v+,plate_y_hole_177,vertical,111.5,IK move-entry,ok,True
+plate_y_hole_177_v-,plate_y_hole_177,vertical,111.5,ok,IK move-exit,True
+plate_y_hole_178_h+,plate_y_hole_178,horizontal,111.5,IK move-entry,ok,True
+plate_y_hole_178_h-,plate_y_hole_178,horizontal,111.5,ok,IK move-entry,True
+plate_y_hole_178_v+,plate_y_hole_178,vertical,111.5,IK move-entry,ok,True
+plate_y_hole_178_v-,plate_y_hole_178,vertical,111.5,ok,IK move-exit,True
+plate_y_hole_179_h+,plate_y_hole_179,horizontal,111.5,IK move-entry,ok,True
+plate_y_hole_179_h-,plate_y_hole_179,horizontal,111.5,ok,IK move-entry,True
+plate_y_hole_179_v+,plate_y_hole_179,vertical,111.5,IK move-entry,ok,True
+plate_y_hole_179_v-,plate_y_hole_179,vertical,111.5,ok,IK move-exit,True
+plate_y_hole_180_h+,plate_y_hole_180,horizontal,111.5,IK move-entry,ok,True
+plate_y_hole_180_h-,plate_y_hole_180,horizontal,111.5,ok,IK move-entry,True
+plate_y_hole_180_v+,plate_y_hole_180,vertical,111.5,IK move-entry,ok,True
+plate_y_hole_180_v-,plate_y_hole_180,vertical,111.5,ok,IK move-exit,True
+plate_y_hole_181_h+,plate_y_hole_181,horizontal,111.5,IK move-entry,ok,True
+plate_y_hole_181_h-,plate_y_hole_181,horizontal,111.5,ok,IK move-entry,True
+plate_y_hole_181_v+,plate_y_hole_181,vertical,111.5,IK move-entry,ok,True
+plate_y_hole_181_v-,plate_y_hole_181,vertical,111.5,ok,IK move-exit,True
+plate_y_hole_182_h+,plate_y_hole_182,horizontal,120.0,IK move-exit,IK move-exit,False
+plate_y_hole_182_h-,plate_y_hole_182,horizontal,120.0,IK move-entry,IK move-entry,False
+plate_y_hole_182_v+,plate_y_hole_182,vertical,120.0,IK move-entry,ok,True
+plate_y_hole_182_v-,plate_y_hole_182,vertical,120.0,ok,IK move-exit,True
+plate_y_hole_183_h+,plate_y_hole_183,horizontal,120.0,IK move-exit,IK move-exit,False
+plate_y_hole_183_h-,plate_y_hole_183,horizontal,120.0,IK move-entry,IK move-entry,False
+plate_y_hole_183_v+,plate_y_hole_183,vertical,120.0,IK move-entry,ok,True
+plate_y_hole_183_v-,plate_y_hole_183,vertical,120.0,ok,IK move-exit,True
+plate_y_hole_184_h+,plate_y_hole_184,horizontal,120.0,IK move-exit,IK move-exit,False
+plate_y_hole_184_h-,plate_y_hole_184,horizontal,120.0,IK move-entry,IK move-entry,False
+plate_y_hole_184_v+,plate_y_hole_184,vertical,120.0,IK move-entry,ok,True
+plate_y_hole_184_v-,plate_y_hole_184,vertical,120.0,ok,IK move-exit,True
+plate_y_hole_185_h+,plate_y_hole_185,horizontal,120.0,IK move-exit,IK move-exit,False
+plate_y_hole_185_h-,plate_y_hole_185,horizontal,120.0,IK move-entry,IK move-entry,False
+plate_y_hole_185_v+,plate_y_hole_185,vertical,120.0,IK move-entry,ok,True
+plate_y_hole_185_v-,plate_y_hole_185,vertical,120.0,ok,IK move-exit,True
+plate_y_hole_186_h+,plate_y_hole_186,horizontal,120.0,IK move-exit,IK move-exit,False
+plate_y_hole_186_h-,plate_y_hole_186,horizontal,120.0,IK move-entry,IK move-entry,False
+plate_y_hole_186_v+,plate_y_hole_186,vertical,120.0,IK move-entry,ok,True
+plate_y_hole_186_v-,plate_y_hole_186,vertical,120.0,ok,IK move-exit,True
+plate_y_hole_187_h+,plate_y_hole_187,horizontal,120.0,IK move-exit,IK move-exit,False
+plate_y_hole_187_h-,plate_y_hole_187,horizontal,120.0,IK move-entry,IK move-entry,False
+plate_y_hole_187_v+,plate_y_hole_187,vertical,120.0,IK move-entry,ok,True
+plate_y_hole_187_v-,plate_y_hole_187,vertical,120.0,ok,IK move-exit,True
+plate_y_hole_188_h+,plate_y_hole_188,horizontal,120.0,IK move-exit,IK move-exit,False
+plate_y_hole_188_h-,plate_y_hole_188,horizontal,120.0,IK move-entry,IK move-entry,False
+plate_y_hole_188_v+,plate_y_hole_188,vertical,120.0,IK move-entry,ok,True
+plate_y_hole_188_v-,plate_y_hole_188,vertical,120.0,ok,IK move-exit,True
+plate_y_hole_189_h+,plate_y_hole_189,horizontal,120.0,IK move-exit,IK thread-needle-through,False
+plate_y_hole_189_h-,plate_y_hole_189,horizontal,120.0,ok,IK move-entry,True
+plate_y_hole_189_v+,plate_y_hole_189,vertical,120.0,IK move-entry,ok,True
+plate_y_hole_189_v-,plate_y_hole_189,vertical,120.0,ok,IK move-exit,True
+plate_y_hole_190_h+,plate_y_hole_190,horizontal,120.0,IK move-exit,ok,True
+plate_y_hole_190_h-,plate_y_hole_190,horizontal,120.0,ok,IK move-entry,True
+plate_y_hole_190_v+,plate_y_hole_190,vertical,120.0,IK move-entry,ok,True
+plate_y_hole_190_v-,plate_y_hole_190,vertical,120.0,ok,IK move-exit,True
+plate_y_hole_191_h+,plate_y_hole_191,horizontal,120.0,IK move-exit,ok,True
+plate_y_hole_191_h-,plate_y_hole_191,horizontal,120.0,ok,IK move-entry,True
+plate_y_hole_191_v+,plate_y_hole_191,vertical,120.0,IK move-entry,ok,True
+plate_y_hole_191_v-,plate_y_hole_191,vertical,120.0,ok,IK move-exit,True
+plate_y_hole_192_h+,plate_y_hole_192,horizontal,120.0,IK move-entry,ok,True
+plate_y_hole_192_h-,plate_y_hole_192,horizontal,120.0,ok,IK move-entry,True
+plate_y_hole_192_v+,plate_y_hole_192,vertical,120.0,IK move-entry,ok,True
+plate_y_hole_192_v-,plate_y_hole_192,vertical,120.0,ok,IK move-entry,True
+plate_y_hole_193_h+,plate_y_hole_193,horizontal,120.0,IK move-entry,ok,True
+plate_y_hole_193_h-,plate_y_hole_193,horizontal,120.0,ok,IK move-entry,True
+plate_y_hole_193_v+,plate_y_hole_193,vertical,120.0,IK move-entry,ok,True
+plate_y_hole_193_v-,plate_y_hole_193,vertical,120.0,ok,IK move-entry,True
+plate_y_hole_194_h+,plate_y_hole_194,horizontal,120.0,IK move-entry,ok,True
+plate_y_hole_194_h-,plate_y_hole_194,horizontal,120.0,ok,IK move-entry,True
+plate_y_hole_194_v+,plate_y_hole_194,vertical,120.0,IK move-entry,ok,True
+plate_y_hole_194_v-,plate_y_hole_194,vertical,120.0,ok,IK move-entry,True
+plate_y_hole_195_h+,plate_y_hole_195,horizontal,120.0,IK move-entry,ok,True
+plate_y_hole_195_h-,plate_y_hole_195,horizontal,120.0,ok,IK move-entry,True
+plate_y_hole_195_v+,plate_y_hole_195,vertical,120.0,IK move-entry,ok,True
+plate_y_hole_195_v-,plate_y_hole_195,vertical,120.0,ok,IK move-entry,True

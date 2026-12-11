@@ -1,0 +1,37 @@
+[
+ {
+  "noise_mm": 0.0,
+  "handoffs": {},
+  "min_ring_clearance_mm": {
+   "psm1-needle1": [
+    2.9222252642087225,
+    "jaw"
+   ],
+   "psm1-needle2": [
+    43.40115718727674,
+    "jaw"
+   ],
+   "psm1-needle3": [
+    78.25757647603035,
+    "jaw"
+   ],
+   "psm2-needle1": [
+    7.565571006328063,
+    "jaw"
+   ],
+   "psm2-needle2": [
+    7.429630104907731,
+    "wrist"
+   ],
+   "psm2-needle3": [
+    50.910395924500754,
+    "shaft"
+   ]
+  },
+  "error": "action 1 {'action': 'move-entry', 'parameters': ['psm1', 'needle3']}: No collision-free path for move-entry (psm1)",
+  "completed": false,
+  "time_s": 120.18084540999553,
+  "eyes_threaded": 0,
+  "success": false
+ }
+]
