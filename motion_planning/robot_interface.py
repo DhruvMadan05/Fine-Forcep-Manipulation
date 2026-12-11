@@ -33,6 +33,8 @@ class RobotInterface:
 
         self.jaw_angles = {"psm1": 0.0, "psm2": 0.0} #jaw opening (rad) applied on every joint command; 0 = closed
 
+        self.object_handles = {} #scene object handles (eye hooks, thread), see get_object_transform
+
     def connect(self, timeout = 10.0):
         self.client.connect() #Connects to ambf
 
@@ -133,6 +135,36 @@ class RobotInterface:
 
         return position, orientation#Orientation is in quaternion form
     
+
+    def get_object_transform(self, object_name, timeout=5.0): # Returns the 4x4 object-to-world transform of a scene object, e.g. "task1/Eye Hook"
+
+        object_name = object_name.replace(" ", "") #AMBF publishes body names without spaces
+
+        if object_name not in self.object_handles:
+
+            deadline = time.monotonic() + timeout
+            handle = self.client.get_obj_handle(object_name)
+
+            while handle is None and time.monotonic() < deadline:
+                time.sleep(0.2)
+                handle = self.client.get_obj_handle(object_name)
+
+            if handle is None:
+                raise RuntimeError(f"could not find object {object_name}")
+
+            time.sleep(0.5) #the simulator only starts publishing the pose once the handle is requested
+
+            self.object_handles[object_name] = handle
+
+        handle = self.object_handles[object_name]
+
+        pos = handle.get_pos()
+        rot = handle.get_rot()
+
+        rotation_matrix = quaternion_to_rotation_matrix(np.array([rot.x, rot.y, rot.z, rot.w]))
+
+        return create_homogeneous_transformation_matrix(np.array([pos.x, pos.y, pos.z]), rotation_matrix)
+
 
     def get_link_transform(self, arm_id, linkname):# Returns the 4x4 homogeneous transformation matrix from the specified link frame to the world frame.
 
