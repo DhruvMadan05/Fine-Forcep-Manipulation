@@ -266,6 +266,38 @@ class TaskPlanner:
     
 
 
+    def get_action_target(self, action_name, parameters, needle, direction):
+
+        # returns the moving arm and its Cartesian destination for a motion action
+        if action_name == "move-entry":
+            arm = parameters[0]
+            destination = needle.get_entry_point(reverse=direction)
+
+        elif action_name == "move-exit":
+            arm = parameters[0]
+            destination = needle.get_exit_point(reverse=direction)
+
+        elif action_name == "push":
+            arm = parameters[0]
+            destination = self.get_insertion_point(needle, direction)
+
+        elif action_name == "thread-needle-through":
+            arm = parameters[1]
+            destination = self.get_pull_through_point(needle, direction)
+
+        elif action_name == "move-back-pushing":
+            arm = parameters[0]
+            destination = self.get_pushing_retreat_point(needle, direction)
+
+        elif action_name == "move-back-receiving":
+            arm = parameters[0]
+            destination = self.get_receiving_retreat_point(needle, direction)
+
+        else:
+            raise ValueError(f"Unknown action: {action_name}")
+
+        return arm, destination
+
     def calculate_plan_cost(self, parsed_plan, direction_combination):
 
         # stores initial positions of each arm
@@ -305,32 +337,7 @@ class TaskPlanner:
             direction = needle_directions[needle_name]
 
             # determines destination and moving arm
-            if action_name == "move-entry":
-                arm = parameters[0]
-                destination = needle.get_entry_point(reverse=direction)
-
-            elif action_name == "move-exit":
-                arm = parameters[0]
-                destination = needle.get_exit_point(reverse=direction)
-
-            elif action_name == "push":
-                arm = parameters[0]
-                destination = self.get_insertion_point(needle, direction)
-
-            elif action_name == "thread-needle-through":
-                arm = parameters[1]
-                destination = self.get_pull_through_point(needle, direction)
-
-            elif action_name == "move-back-pushing":
-                arm = parameters[0]
-                destination = self.get_pushing_retreat_point(needle, direction)
-
-            elif action_name == "move-back-receiving":
-                arm = parameters[0]
-                destination = self.get_receiving_retreat_point(needle, direction)
-
-            else:
-                raise ValueError(f"Unknown action: {action_name}")
+            arm, destination = self.get_action_target(action_name, parameters, needle, direction)
 
             # calculates distance traveled by PSM1
             if arm == "psm1":
@@ -437,29 +444,29 @@ if __name__ == "__main__":
         needle_order=None
     )
 
-# initializes task planner
-task_planner = TaskPlanner(environment)
+    # initializes task planner
+    task_planner = TaskPlanner(environment)
 
 
-# selects best task plan
-best_configuration = task_planner.select_best_plan()
+    # selects best task plan
+    best_configuration = task_planner.select_best_plan()
 
-if best_configuration is None:
+    if best_configuration is None:
 
-    print("No feasible plan found")
+        print("No feasible plan found")
 
-else:
+    else:
 
-    print("\nBest needle order:")
-    print(best_configuration["needle_order"])
+        print("\nBest needle order:")
+        print(best_configuration["needle_order"])
 
-    print("\nBest threading directions:")
-    print(best_configuration["direction_combination"])
+        print("\nBest threading directions:")
+        print(best_configuration["direction_combination"])
 
-    print("\nBest plan cost:")
-    print(f"{best_configuration['cost']:.4f} meters")
+        print("\nBest plan cost:")
+        print(f"{best_configuration['cost']:.4f} meters")
 
-    print("\nBest task plan:")
+        print("\nBest task plan:")
 
-    for action in best_configuration["plan"]:
-        print(action)
+        for action in best_configuration["plan"]:
+            print(action)

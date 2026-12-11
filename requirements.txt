@@ -1,1 +1,9 @@
 pyyaml
+numpy
+scipy
+matplotlib
+pillow
+ompl
+pyperplan
+pytest
+# ambf_client is not on PyPI: it comes from the built AMBF workspace (source its setup files, see README)
