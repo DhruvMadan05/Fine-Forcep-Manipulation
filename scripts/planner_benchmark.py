@@ -161,12 +161,13 @@ def setup_for(query): # planner, collision checker and kinematics for one query 
     from motion_planning.scene_obstacles import SceneObstacles
     from motion_planning.inverse_kinematics import PSMKinematics
 
-    if "scene" not in _cache:
+    if "scene" not in _cache: #built once per process: SceneObstacles reads and measures the hook mesh, which is slow
         _cache["scene"] = json.loads(SCENE_FILE.read_text())
         _cache["model"] = PSMKinematics.load()
+        _cache["obstacles"] = SceneObstacles(StandInRobot(_cache["scene"]))
     robot = StandInRobot(_cache["scene"])
     robot.q[query["other"]] = np.array(query["q_other"])
-    checker = CollisionChecker(robot, query["arm"], query["other"], scene=SceneObstacles(robot))
+    checker = CollisionChecker(robot, query["arm"], query["other"], scene=_cache["obstacles"])
     return MotionPlanner(), checker, robot
 
 
