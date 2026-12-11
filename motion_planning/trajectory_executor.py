@@ -12,13 +12,15 @@ class TrajectoryExecutor:
         self.configSpace = ConfigurationSpace()
         self.rate = 25.0 #Hz
         self.dt = 1/self.rate #Time between commands
+        # AMBF's joint controllers respond with a ~1.7 s time constant, so the arm trails a moving command by about
+        # velocity * 1.7 s; these limits keep that lag (and the shortcut it takes off the planned path) small
         self.max_velocity = np.array([ #joint velocity limits (rad/s or m/s)
-            0.2,    # yaw
-            0.2,    # pitch
-            0.02,   # insertion
-            0.2,    # roll
-            0.2,    # wrist pitch
-            0.2     # wrist yaw
+            0.1,    # yaw
+            0.1,    # pitch
+            0.01,   # insertion
+            0.1,    # roll
+            0.1,    # wrist pitch
+            0.1     # wrist yaw
         ])
 
           # Acceptable final joint errors (rad or m)
@@ -26,7 +28,7 @@ class TrajectoryExecutor:
             0.01, 0.01, 0.001, 0.01, 0.01, 0.01
         ])
 
-        self.settle_timeout = 2.0 #seconds to wait for the robot to reach the end of the path
+        self.settle_timeout = 8.0 #seconds to wait for the robot to reach the end of the path (~5 s to settle in AMBF)
 
     def execute_path(self, arm_id, joint_path): #moves arm for a planned task
 
