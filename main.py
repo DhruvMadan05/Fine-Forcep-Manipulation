@@ -5,6 +5,7 @@ Start the simulator first (scripts/launch_sim.sh), then from the repo root:  pyt
 '''
 
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -17,7 +18,8 @@ from action_interface import ActionInterface, make_physical_verifier, get_target
 from state_machine import StateMachine
 
 from motion_planning.robot_interface import RobotInterface
-from motion_planning.task_interface import TaskMotionInterface, APPROACH_CONE_DEG
+from motion_planning.task_interface import TaskMotionInterface, APPROACH_CONE_DEG, RETREAT_ACTIONS, RETREAT_CONE_DEG
+from motion_planning.inverse_kinematics import LIMIT_MARGIN
 
 # False: go through every motion without the thread. Grasp/release only move the jaws, and push/pull-through
 # only check that the arm reached its target. True needs thread attachment and contact feedback (not written yet).
@@ -25,6 +27,9 @@ THREAD_IN_HAND = False
 
 POSITION_TOLERANCE = 0.003 #m, jaw tip vs target when verifying a move (the executor accepts 0.01 rad per joint, ~2 mm at the tip)
 ORIENTATION_TOLERANCE = np.deg2rad(APPROACH_CONE_DEG + 2.0) #the IK may tilt the jaw up to APPROACH_CONE_DEG off the request
+RETREAT_ORIENTATION_TOLERANCE = np.deg2rad(RETREAT_CONE_DEG + 2.0) #retreats use a looser cone
+
+HOME = np.array([0.0, 0.0, 0.05, 0.0, 0.0, 0.0]) #tool retracted with a straight wrist; both arms start the task here
 
 
 def main():
@@ -32,7 +37,44 @@ def main():
     robot = RobotInterface()
     robot.connect()
 
+    try:
+        return run_task(robot)
+    finally:
+        robot.disconnect()
+
+
+def run_task(robot):
+
     interface = TaskMotionInterface(robot)
+
+    # Uncommanded arms sag under gravity, which would move them between planning and execution: hold both where they are
+    config_space = interface.planner.configSpace
+    q_hold = {}
+    for arm in ("psm1", "psm2"):
+        q_hold[arm] = np.clip(robot.get_planner_joint_positions(arm), config_space.lower_bounds + LIMIT_MARGIN, config_space.upper_bounds - LIMIT_MARGIN)
+        if not config_space.is_wrist_clear_of_cannula(q_hold[arm]): #straighten a wrist left bent inside the cannula
+            q_hold[arm][4:6] = 0.0
+        robot.set_planner_joint_positions(arm, q_hold[arm])
+
+    deadline = time.monotonic() + 10.0 #a sagged or jammed arm can take a few seconds to come back
+    def settled(arm):
+        q = robot.get_planner_joint_positions(arm)
+        return config_space.is_within_bounds(q) and config_space.is_wrist_clear_of_cannula(q)
+    while time.monotonic() < deadline and not all(settled(arm) for arm in q_hold):
+        time.sleep(0.1)
+    time.sleep(1.0)
+
+    # Home both arms so every run starts the same way, whatever pose the last one left them in:
+    # straighten the wrist, pull the tool back, then swing to HOME
+    for arm in ("psm1", "psm2"):
+        q_now = robot.get_planner_joint_positions(arm)
+        q_straight = q_now.copy()
+        q_straight[4:6] = 0.0
+        q_retracted = q_straight.copy()
+        q_retracted[2] = min(q_retracted[2], HOME[2])
+        if not interface.executor.execute_path(arm, np.array([q_now, q_straight, q_retracted, HOME])):
+            print(f"Could not home {arm}")
+            return False
 
     # Needle poses are placeholders until read from the simulator below
     needles = [Needle(f"needle{i}", [0.0, 0.0, 0.0], [1.0, 0.0, 0.0]) for i in (1, 2, 3)]
@@ -52,11 +94,17 @@ def main():
         request = step.get("request")
         return request is None or verify_physical_action.check_tool_pose(request)
 
-    verify_physical_action = make_physical_verifier(
+    verifiers = {tolerance: make_physical_verifier(
         interface.read_tool_pose,
         verify_contact_action=None if THREAD_IN_HAND else verify_without_thread,
         position_tolerance=POSITION_TOLERANCE,
-        orientation_tolerance=ORIENTATION_TOLERANCE)
+        orientation_tolerance=tolerance) for tolerance in (ORIENTATION_TOLERANCE, RETREAT_ORIENTATION_TOLERANCE)}
+
+    def verify_physical_action(action, step): # retreats are checked against their looser cone
+        tolerance = RETREAT_ORIENTATION_TOLERANCE if action["action"] in RETREAT_ACTIONS else ORIENTATION_TOLERANCE
+        return verifiers[tolerance](action, step)
+
+    verify_physical_action.check_tool_pose = verifiers[ORIENTATION_TOLERANCE].check_tool_pose
 
     actions = ActionInterface(
         task_planner, best_configuration, get_target_orientation,
