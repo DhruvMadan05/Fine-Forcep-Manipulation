@@ -239,15 +239,15 @@ def make_physical_verifier(read_tool_pose, verify_contact_action=None, position_
         # Calculate Cartesian position error in meters.
         position_error = np.linalg.norm(desired_position - actual_position)
 
-        # Calculate the shortest angular distance between XYZW quaternions.
+        # Calculate the angle between the desired and actual approach (z) axes of the XYZW quaternions.
+        # Roll about the approach axis is left free by the planner's IK, so it is not compared.
         desired_norm = np.linalg.norm(desired_orientation)
         actual_norm = np.linalg.norm(actual_orientation)
         if not np.isfinite(desired_norm) or not np.isfinite(actual_norm) or desired_norm == 0 or actual_norm == 0:
             return False
-        desired_orientation = desired_orientation / desired_norm
-        actual_orientation = actual_orientation / actual_norm
-        dot_product = np.abs(np.dot(desired_orientation, actual_orientation))
-        orientation_error = 2 * np.arccos(np.clip(dot_product, 0, 1))
+        desired_axis = Rotation.from_quat(desired_orientation).as_matrix()[:, 2]
+        actual_axis = Rotation.from_quat(actual_orientation).as_matrix()[:, 2]
+        orientation_error = np.arccos(np.clip(np.dot(desired_axis, actual_axis), -1, 1))
         print(f"Position error: {position_error * 1000:.3f} mm")
         print(f"Orientation error: {np.rad2deg(orientation_error):.3f} degrees")
         return bool(position_error <= position_tolerance and orientation_error <= orientation_tolerance)
@@ -265,6 +265,9 @@ def make_physical_verifier(read_tool_pose, verify_contact_action=None, position_
                 return False
             return ActionInterface.check_success(verify_contact_action(action, step))
         return False
+
+    # Exposed so a caller can check a step's tool pose directly (e.g. a run without the thread)
+    verify_physical_action.check_tool_pose = check_tool_pose
 
     return verify_physical_action
 
