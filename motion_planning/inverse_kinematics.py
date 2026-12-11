@@ -16,6 +16,8 @@ from psm_kinematics import PSMKinematics  # noqa: E402
 # Added to every IK insertion; measure it in the sim for an exact value.
 AMBF_INSERTION_OFFSET = 0.007
 
+LIMIT_MARGIN = 0.005 #rad or m kept inside the joint limits
+
 
 class InverseKinematics:
 
@@ -29,6 +31,7 @@ class InverseKinematics:
 
         self.limits = np.column_stack([self.configSpace.lower_bounds, self.configSpace.upper_bounds]) #Solve within the planner's joint limits
         self.limits[2, 1] -= AMBF_INSERTION_OFFSET #Leaves room for the insertion offset
+        self.limits += [LIMIT_MARGIN, -LIMIT_MARGIN] #Keeps goals off the limits, where tracking error would read as out of bounds
 
         self.max_position_error = 0.001 #m
         self.max_angle_error = 1.0 #deg outside the approach cone
