@@ -19,6 +19,8 @@ AMBF_JOINT_NAMES = [
     "yawlink-pitchbacklink"
 ]
 
+GRIPPER_LIMIT = 1.5708 #AMBF limit of each gripper joint (rad)
+
 class RobotInterface:
     def __init__(self):
 
@@ -64,6 +66,11 @@ class RobotInterface:
                 raise RuntimeError(f"{arm_id} is missing joints {sorted(missing)}")
             
             print(f"connected to arm{arm_id}")
+
+    def disconnect(self): #Stops the AMBF client cleanly (without it the process aborts on exit)
+
+        self.client.clean_up()
+        self.client.get_ral().shutdown()
 
 
     def get_joint_names(self,arm_id, timeout = 10 ): #returns all the joints belonging to a specific arm 
@@ -139,6 +146,9 @@ class RobotInterface:
     def get_object_transform(self, object_name, timeout=5.0): # Returns the 4x4 object-to-world transform of a scene object, e.g. "task1/Eye Hook"
 
         object_name = object_name.replace(" ", "") #AMBF publishes body names without spaces
+
+        if not object_name.startswith("/"): #full name: AMBF matches partial names as substrings, so "task1/EyeHook" also matches EyeHook2/3
+            object_name = "/ambf/env/" + object_name
 
         if object_name not in self.object_handles:
 
@@ -224,7 +234,10 @@ class RobotInterface:
         wrist_pitch = q_mp[4]
         wrist_yaw = q_mp[5]
 
-        # gripper2's joint axis is flipped in AMBF, so g1 = w, g2 = -w is closed jaws yawed by w; each jaw then opens by half the jaw angle
+        # gripper2's joint axis is flipped in AMBF, so g1 = w, g2 = -w is closed jaws yawed by w; each jaw then opens by half the jaw angle.
+        # Near the wrist yaw limits a full opening would push one gripper past its AMBF limit, so open only as far as both can go.
+        jaw_angle = max(0.0, min(jaw_angle, 2 * (GRIPPER_LIMIT - abs(wrist_yaw))))
+
         gripper_1 = wrist_yaw + jaw_angle / 2
         gripper_2 = -wrist_yaw + jaw_angle / 2
 
