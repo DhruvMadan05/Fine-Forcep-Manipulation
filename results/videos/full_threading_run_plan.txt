@@ -1,0 +1,25 @@
+Needle order ['needle3', 'needle2', 'needle1'], directions (False, True, True)
+Action 1/24: {'action': 'move-entry', 'parameters': ['psm1', 'needle3']}
+Action 2/24: {'action': 'move-exit', 'parameters': ['psm2', 'needle3']}
+Action 3/24: {'action': 'push', 'parameters': ['psm1', 'psm2', 'needle3']}
+Action 4/24: {'action': 'grasp', 'parameters': ['psm1', 'psm2', 'needle3']}
+Action 5/24: {'action': 'release', 'parameters': ['psm1', 'psm2', 'needle3']}
+Action 6/24: {'action': 'thread-needle-through', 'parameters': ['psm1', 'psm2', 'needle3']}
+Action 7/24: {'action': 'move-back-pushing', 'parameters': ['psm1', 'needle3']}
+Action 8/24: {'action': 'move-back-receiving', 'parameters': ['psm2', 'needle3']}
+Action 9/24: {'action': 'advance-needle', 'parameters': ['psm2', 'psm1', 'needle3', 'needle2']}
+Action 10/24: {'action': 'move-entry', 'parameters': ['psm2', 'needle2']}
+Action 11/24: {'action': 'move-exit', 'parameters': ['psm1', 'needle2']}
+Action 12/24: {'action': 'push', 'parameters': ['psm2', 'psm1', 'needle2']}
+Action 13/24: {'action': 'grasp', 'parameters': ['psm2', 'psm1', 'needle2']}
+Action 14/24: {'action': 'release', 'parameters': ['psm2', 'psm1', 'needle2']}
+Action 15/24: {'action': 'thread-needle-through', 'parameters': ['psm2', 'psm1', 'needle2']}
+Action 16/24: {'action': 'move-back-pushing', 'parameters': ['psm2', 'needle2']}
+Action 17/24: {'action': 'move-back-receiving', 'parameters': ['psm1', 'needle2']}
+Action 18/24: {'action': 'advance-needle', 'parameters': ['psm2', 'psm1', 'needle2', 'needle1']}
+Action 19/24: {'action': 'move-entry', 'parameters': ['psm1', 'needle1']}
+Action 20/24: {'action': 'move-exit', 'parameters': ['psm2', 'needle1']}
+Action 21/24: {'action': 'push', 'parameters': ['psm1', 'psm2', 'needle1']}
+Action 22/24: {'action': 'grasp', 'parameters': ['psm1', 'psm2', 'needle1']}
+Action 23/24: {'action': 'release', 'parameters': ['psm1', 'psm2', 'needle1']}
+Action 24/24: {'action': 'thread-needle-through', 'parameters': ['psm1', 'psm2', 'needle1']}
